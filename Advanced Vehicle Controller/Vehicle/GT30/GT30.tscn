@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=4 uid="uid://bat0h5s3lfqru"]
 
-[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/advanced_vehicle_controller.gd" id="1_y5skb"]
+[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/AVC.gd" id="1_y5skb"]
 [ext_resource type="Material" uid="uid://bsncupea80ovf" path="res://Advanced Vehicle Controller/Vehicle/GT30/GT30_Details.tres" id="2_jlfqj"]
 [ext_resource type="PackedScene" uid="uid://b7cfummcx3hkk" path="res://Advanced Vehicle Controller/Vehicle/GT30/GT30_Wheel.tscn" id="4_woi1i"]
 [ext_resource type="PackedScene" uid="uid://ojw67kgcwe61" path="res://Advanced Vehicle Controller/Vehicle/NightSky/Tire_smoke.tscn" id="5_omr6a"]

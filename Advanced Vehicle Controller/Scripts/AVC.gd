@@ -1,5 +1,6 @@
 @icon("res://Advanced Vehicle Controller/Textures/MVehicleBody3D.png")
 extends VehicleBody3D
+class_name AVC
 
 ## Vehicle Body with advanced settings and lots of customisation!
 #////////////////////////////////////////////////////////////////////////////////////////////////#
@@ -50,7 +51,6 @@ extends VehicleBody3D
 # NOTE: Setup for shifter and steering wheel is not provided since it is individual to ones devices!
 #////////////////////////////////////////////////////////////////////////////////////////////////#
 
-class_name MVehicle3D # Class name for easy access in other scripts and in create node window
 
 @export_group("Vehicle settings")
 @export var veh_name : String # Sets vehicle name. Treat it as ID for custom body mods and decals. It is not necessary to use but makes it easier to restrict exclusive mods or decals for specific vehicle so they don't look missplaced
@@ -108,6 +108,9 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 # Quando pronto il controller setta la variabile ai_controller_3d
 @onready var ai_controller_3d: Node3D = $AIController3D
 
+# Obs
+@onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
+
 # -------------------------------------------------------------------
 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
@@ -118,6 +121,10 @@ var can_reset : bool = true # Switch to allow player to reset vehicle and set co
 var energy : float # Variable in which we store vehicle energy or fuel and exports it to progress bar in UI scene
 var camera_scene : = preload("res://Advanced Vehicle Controller/Scenes/cam_holder.tscn").instantiate() # We Instantiate our vehicle main camera and add it to our vehicle as a child node
 var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.tscn").instantiate() # We Instantiate our Minimap Scene and add it to our vehicle as a child node, this will create camera above our car and add necessary markers to id also adds smal display for our minimap
+
+
+var rays = []
+var ray_length = 10.0
 
 # Everything that needs to be set when our car is initiated
 func _ready() -> void: # Tipo l'init
@@ -137,6 +144,10 @@ func _ready() -> void: # Tipo l'init
 		
 		for x in all_wheels: # Sets the default grip for all the wheels that are in variable
 				x.wheel_friction_slip = wheel_grip
+				
+		rays = ray_cast_sensor_3d.rays
+
+
 
 # Everything that is triggered on Physical CPU Ticks
 func _physics_process(delta: float) -> void:
@@ -187,19 +198,6 @@ func _physics_process(delta: float) -> void:
 			if acceleration != 0.0:
 				energy -= energy_consumption_rate # We gonna decrease energy by its consumption rate every physical frame we are making our car drive
 		
-		"""
-		# Some On Screen debug stats to track whats going on with our car
-		Ui.get_node("VBoxContainer/Acceleration").text = "Acceleration: " + str(acceleration)
-		if gear == -1: # This one checks if our gear is -1 "Reverse" and if soo then change icon to R, otherwise display gears properly
-			Ui.get_node("VBoxContainer/Gear Shaft").text = "Gear: R"
-		elif gear == 0: 
-			Ui.get_node("VBoxContainer/Gear Shaft").text = "Gear: N"
-		else: Ui.get_node("VBoxContainer/Gear Shaft").text = "Gear: " + str(gear)
-		Ui.get_node("VBoxContainer/Absolute RPM").text = "Absolute RPM: " + str(roundi(veh_speed)) + " KMPH"
-		Ui.get_node("VBoxContainer/Max RPM").text = "Current Engine Force: " + str(engine_force) + " Multiplied by: " + str(gear_ratio[gear])
-		Ui.get_node("VBoxContainer/Info").text = "Current RPM: " + str(rpm_calclated)
-		Ui.get_node("ProgressBar").value = energy
-		"""
 		engine_sound.pitch_scale = speed/engine_pitch_modifier + 0.1 # Sets the pitch of our vehicle engine sound based on its velocity
 		
 		#//////////////////////////////////////////////////////////////////////////////////////////#
@@ -385,7 +383,34 @@ func _physics_process(delta: float) -> void:
 		_apply_torque() # Kicks in the function to apply engine power
 		lights_switch() # Calls our light switch
 		reset_vehicle() # Allows player to reset vehicle if needed
-		
+	
+	
+# --------------- FUNZIONI PER LE OSSERVAZIONI DELL'AGENTE ---------------- #
+func get_observation() -> Array: # Façade per l'osservazione
+	return self.calculate_raycasts()
+
+func calculate_raycasts() -> Array: 
+	# Calcola per ogni raggio la distanza dall'oggetto in cui collide
+	var result = []
+	for ray in rays:
+		ray.set_enabled(true) # Attiva il raggio
+		ray.force_raycast_update() # forza l'update all'engine
+		var distance = _get_raycast_distance(ray) 
+		# calcola la distanza dall'oggetto
+		result.append(distance)
+		# Aggiungi alla lista delle obs
+		ray.set_enabled(false) # Disattiva il raggio
+	return result
+
+func _get_raycast_distance(ray : RayCast3D) -> float : 
+	if !ray.is_colliding():
+		return 0.0
+	var distance = (global_transform.origin - ray.get_collision_point()).length()
+	distance = clamp(distance, 0.0, ray_length)
+	return (ray_length - distance) / ray_length
+
+
+# --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
 func _apply_torque() -> void:
 	

@@ -1,13 +1,14 @@
-[gd_scene load_steps=12 format=4 uid="uid://d1d0adnny67ho"]
+[gd_scene load_steps=13 format=4 uid="uid://d1d0adnny67ho"]
 
-[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/advanced_vehicle_controller.gd" id="1_v3wvo"]
+[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/AVC.gd" id="1_v3wvo"]
 [ext_resource type="Material" uid="uid://iqf08jtbxlde" path="res://Advanced Vehicle Controller/Vehicle/Muscle/Muscle TXT/Muscle Body.tres" id="2_0gskm"]
 [ext_resource type="Material" uid="uid://c4raulc1so1ph" path="res://Advanced Vehicle Controller/Vehicle/Muscle/Muscle TXT/Muscle Details.tres" id="3_xw4ej"]
 [ext_resource type="PackedScene" uid="uid://cl7ae8f6sti0r" path="res://Advanced Vehicle Controller/Vehicle/Muscle/New Muscle Wheel.tscn" id="4_150k6"]
 [ext_resource type="PackedScene" uid="uid://ojw67kgcwe61" path="res://Advanced Vehicle Controller/Vehicle/NightSky/Tire_smoke.tscn" id="5_7lkey"]
 [ext_resource type="AudioStream" uid="uid://lwrq5l0gacr4" path="res://Advanced Vehicle Controller/Vehicle/NightSky/Car Engine.mp3" id="6_j1nnm"]
 [ext_resource type="AudioStream" uid="uid://c721hburp5xh5" path="res://Advanced Vehicle Controller/Vehicle/NightSky/rubber_sound.mp3" id="7_gtwtr"]
-[ext_resource type="Script" uid="uid://btaiqdt4dfuuv" path="res://Advanced Vehicle Controller/Vehicle/Muscle/ai_controller_3d.gd" id="8_d2atq"]
+[ext_resource type="Script" uid="uid://btaiqdt4dfuuv" path="res://Advanced Vehicle Controller/Scripts/ai_controller_3d.gd" id="8_d2atq"]
+[ext_resource type="Script" uid="uid://l72i7x1pa270" path="res://addons/godot_rl_agents/sensors/sensors_3d/RaycastSensor3D.gd" id="9_b5y6g"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yu63s"]
 points = PackedVector3Array(-0.882814, 0.661055, 1.23131, 0.898045, 0.5364, -1.85366, 0.234358, 1.28798, -0.103913, -0.897181, 0.246794, -1.44795, -0.723383, 0.883724, -1.73754, -0.913301, 0.325041, 1.44002, 0.89204, 0.227641, -0.6484, 0.84005, 0.883724, 1.44795, -0.723383, 0.883724, 1.56371, 0.724247, 0.883724, -1.73754, -0.598966, 1.2371, -0.208371, 0.893091, 0.227004, 0.649164, 0.41733, 0.378848, 1.72399, -0.892227, 0.227004, 0.649164, 0.898045, 0.246794, -1.44795, -0.955176, 0.5364, -1.21642, 0.599658, 1.23696, -0.208311, 0.0784156, 1.28841, 0.207998, -0.806888, 0.433991, -1.78236, 0.376838, 0.883724, 1.67984, 0.95604, 0.5364, -1.21642, -0.128404, 1.23236, -0.567396, 0.84005, 0.883724, -1.27376, -0.839186, 0.883724, 1.44795, -0.839186, 0.883724, -1.27376, -0.416492, 0.378824, 1.7241, 0.434646, 0.941668, -1.73754, 0.913963, 0.325139, 1.4397, -0.191669, 0.768063, 1.75753, -0.536664, 1.22843, 0.204522, -0.433783, 0.941668, -1.73754, 0.500569, 1.18927, -0.684716)
@@ -191,3 +192,39 @@ volume_db = -15.0
 [node name="AIController3D" type="Node3D" parent="."]
 script = ExtResource("8_d2atq")
 metadata/_custom_type_script = "uid://damttumiofbqu"
+
+[node name="RayCastSensor3D" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.999465, 0.0327191, 0, -0.0327191, 0.999465, 0, 1.21652, 0.370682)
+script = ExtResource("9_b5y6g")
+n_rays_width = 3.0
+n_rays_height = 3.0
+cone_width = 90.0
+cone_height = 20.0
+metadata/_custom_type_script = "uid://l72i7x1pa270"
+
+[node name="@RayCast3D@89034" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-4.96619, -1.16093, 8.6017)
+
+[node name="@RayCast3D@89035" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-5, 1.55016e-16, 8.66025)
+
+[node name="@RayCast3D@89036" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-4.96619, 1.16093, 8.6017)
+
+[node name="@RayCast3D@89037" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, -1.16093, 9.93238)
+
+[node name="@RayCast3D@89038" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, 1.55016e-16, 10)
+
+[node name="@RayCast3D@89039" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, 1.16093, 9.93238)
+
+[node name="@RayCast3D@89040" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(4.96619, -1.16093, 8.6017)
+
+[node name="@RayCast3D@89041" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(5, 1.55016e-16, 8.66025)
+
+[node name="@RayCast3D@89042" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(4.96619, 1.16093, 8.6017)

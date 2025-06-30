@@ -14,8 +14,10 @@ material_override = SubResource("StandardMaterial3D_0xm2m")
 use_collision = true
 size = Vector3(126.1, 0.154297, 326.305)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -0.190997, 0.981591, 0, -0.981591, -0.190997, 0, 5.04305, 0)
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17, 9, -20)
+use_collision = true
+size = Vector3(53, 19, 1)
 
 [node name="Muscle Car" parent="." instance=ExtResource("1_ig7tw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3319, 0.862138, -25.7879)
@@ -23,3 +25,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3319, 0.862138, -25.7879)
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("2_0xm2m")
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 25, 0)

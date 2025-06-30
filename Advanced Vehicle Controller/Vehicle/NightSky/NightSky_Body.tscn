@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=4 uid="uid://drtkaugr7kqas"]
 
-[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/advanced_vehicle_controller.gd" id="1_ho4fo"]
+[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/AVC.gd" id="1_ho4fo"]
 [ext_resource type="Material" uid="uid://bg64ka54o05w2" path="res://Advanced Vehicle Controller/Vehicle/NightSky/NS_Comp.tres" id="2_8gvh2"]
 [ext_resource type="Material" uid="uid://b2yqn7x6bqlj5" path="res://Advanced Vehicle Controller/Vehicle/NightSky/NS_Body.tres" id="3_y0ebh"]
 [ext_resource type="PackedScene" uid="uid://i5lfu84yoc3h" path="res://Advanced Vehicle Controller/Vehicle/NightSky/NightSky_Wheel.tscn" id="4_h1fbf"]

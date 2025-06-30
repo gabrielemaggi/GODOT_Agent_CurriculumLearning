@@ -1,11 +1,14 @@
 extends AIController3D
-
+class_name ControllerRL
 var move_action : float = 0.0
 var accel_action : float = 0.0
 
+@onready var muscle_car: AVC = $".."
+
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:
-	return {"obs":[]}
+	var oss = muscle_car.get_observation()
+	return {"obs": oss}
 
 func get_reward() -> float:	
 	return 0.0

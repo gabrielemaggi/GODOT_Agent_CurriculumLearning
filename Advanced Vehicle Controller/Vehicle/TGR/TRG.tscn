@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=4 uid="uid://bo0sxuk33kxaa"]
 
-[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/advanced_vehicle_controller.gd" id="1_dqu01"]
+[ext_resource type="Script" uid="uid://bbhuci2yxbttx" path="res://Advanced Vehicle Controller/Scripts/AVC.gd" id="1_dqu01"]
 [ext_resource type="Material" uid="uid://1ngebcmdw4nk" path="res://Advanced Vehicle Controller/Vehicle/TGR/TRG_Glass_And_Details.tres" id="2_toh6a"]
 [ext_resource type="Material" uid="uid://c3f4kaiqpblyy" path="res://Advanced Vehicle Controller/Textures/Veh_Body_Material.tres" id="3_6ovs8"]
 [ext_resource type="PackedScene" uid="uid://ojw67kgcwe61" path="res://Advanced Vehicle Controller/Vehicle/NightSky/Tire_smoke.tscn" id="4_j0kpw"]
