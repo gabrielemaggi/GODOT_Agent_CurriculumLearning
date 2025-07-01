@@ -194,37 +194,48 @@ script = ExtResource("8_d2atq")
 metadata/_custom_type_script = "uid://damttumiofbqu"
 
 [node name="RayCastSensor3D" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.999465, 0.0327191, 0, -0.0327191, 0.999465, 0, 1.21652, 0.370682)
+transform = Transform3D(1, 0, 0, 0, 0.993881, 0.110463, 0, -0.110463, 0.993881, 0, 1.21652, 0.370682)
 script = ExtResource("9_b5y6g")
 n_rays_width = 3.0
 n_rays_height = 3.0
+ray_length = 50.0
 cone_width = 90.0
 cone_height = 20.0
+collide_with_areas = true
 metadata/_custom_type_script = "uid://l72i7x1pa270"
 
-[node name="@RayCast3D@89034" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(-4.96619, -1.16093, 8.6017)
+[node name="@RayCast3D@102067" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-24.831, -5.80465, 43.0085)
+collide_with_areas = true
 
-[node name="@RayCast3D@89035" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(-5, 1.55016e-16, 8.66025)
+[node name="@RayCast3D@102068" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-25, 7.75082e-16, 43.3013)
+collide_with_areas = true
 
-[node name="@RayCast3D@89036" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(-4.96619, 1.16093, 8.6017)
+[node name="@RayCast3D@102069" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(-24.831, 5.80465, 43.0085)
+collide_with_areas = true
 
-[node name="@RayCast3D@89037" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(0, -1.16093, 9.93238)
+[node name="@RayCast3D@102070" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, -5.80465, 49.6619)
+collide_with_areas = true
 
-[node name="@RayCast3D@89038" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(0, 1.55016e-16, 10)
+[node name="@RayCast3D@102071" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, 7.75082e-16, 50)
+collide_with_areas = true
 
-[node name="@RayCast3D@89039" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(0, 1.16093, 9.93238)
+[node name="@RayCast3D@102072" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(0, 5.80465, 49.6619)
+collide_with_areas = true
 
-[node name="@RayCast3D@89040" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(4.96619, -1.16093, 8.6017)
+[node name="@RayCast3D@102073" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(24.831, -5.80465, 43.0085)
+collide_with_areas = true
 
-[node name="@RayCast3D@89041" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(5, 1.55016e-16, 8.66025)
+[node name="@RayCast3D@102074" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(25, 7.75082e-16, 43.3013)
+collide_with_areas = true
 
-[node name="@RayCast3D@89042" type="RayCast3D" parent="RayCastSensor3D"]
-target_position = Vector3(4.96619, 1.16093, 8.6017)
+[node name="@RayCast3D@102075" type="RayCast3D" parent="RayCastSensor3D"]
+target_position = Vector3(24.831, 5.80465, 43.0085)
+collide_with_areas = true

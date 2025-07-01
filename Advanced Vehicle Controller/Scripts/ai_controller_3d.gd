@@ -7,11 +7,19 @@ var accel_action : float = 0.0
 
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:
-	var oss = muscle_car.get_observation()
+	var oss = [] 
+	var ray_sens = muscle_car.get_observation(); # Cosa vede il veicolo
+	
+	oss.append_array(ray_sens["Tipo"])
+	oss.append_array(ray_sens["Distanze"])
+	oss.append(muscle_car.veh_speed) # Velocità del veicolo
+	
+	print(oss)
+	#print(muscle_car.veh_speed)
 	return {"obs": oss}
 
 func get_reward() -> float:	
-	return 0.0
+	return reward
 	
 func get_action_space() -> Dictionary:
 	return {

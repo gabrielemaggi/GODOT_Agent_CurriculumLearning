@@ -111,6 +111,9 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 # Obs
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
 
+# Spawn Point della mappa
+@onready var spawn_point: Node3D = $"../SpawnPoint"
+
 # -------------------------------------------------------------------
 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
@@ -124,7 +127,7 @@ var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.
 
 
 var rays = []
-var ray_length = 10.0
+var ray_length = 50.0
 
 # Everything that needs to be set when our car is initiated
 func _ready() -> void: # Tipo l'init
@@ -157,6 +160,8 @@ func _physics_process(delta: float) -> void:
 	var rpm_calclated # Calculated RPM reference
 	acceleration = 0.0 # We will be setting acceleration to 0.0 on every physical tick just in case
 	
+	# Test di aggiunta reward negativa per ogni tick dove non tocca reward 
+	ai_controller_3d.reward += -0.1
 	
 	#//////////////////////////////////////////////////////////////////////////////////////////////#
 
@@ -386,10 +391,10 @@ func _physics_process(delta: float) -> void:
 	
 	
 # --------------- FUNZIONI PER LE OSSERVAZIONI DELL'AGENTE ---------------- #
-func get_observation() -> Array: # Façade per l'osservazione
+func get_observation() -> Dictionary: # Façade per l'osservazione
 	return self.calculate_raycasts()
 
-func calculate_raycasts() -> Array: 
+func calculate_raycasts_2() -> Array: 
 	# Calcola per ogni raggio la distanza dall'oggetto in cui collide
 	var result = []
 	for ray in rays:
@@ -398,9 +403,34 @@ func calculate_raycasts() -> Array:
 		var distance = _get_raycast_distance(ray) 
 		# calcola la distanza dall'oggetto
 		result.append(distance)
+		print(_get_raycast_type(ray))
 		# Aggiungi alla lista delle obs
 		ray.set_enabled(false) # Disattiva il raggio
 	return result
+	
+func calculate_raycasts() -> Dictionary:
+	var result = {"Tipo": [], "Distanze": []}
+	for ray in rays:
+		ray.set_enabled(true)
+		ray.force_raycast_update()
+		
+		var distance = _get_raycast_distance(ray)
+		var ray_type = _get_raycast_type(ray)
+
+		# var ray_res = {"Tipo": ray_type, "Distanze": distance}
+		if str(ray_type) == "Target":
+			result["Tipo"].append(1)
+		elif  str(ray_type) == "":
+			result["Tipo"].append(0)
+		else:
+			result["Tipo"].append(-1)	
+			
+		result["Distanze"].append(distance)	
+		ray.set_enabled(false)
+		
+	print(result)
+	return result
+
 
 func _get_raycast_distance(ray : RayCast3D) -> float : 
 	if !ray.is_colliding():
@@ -408,6 +438,18 @@ func _get_raycast_distance(ray : RayCast3D) -> float :
 	var distance = (global_transform.origin - ray.get_collision_point()).length()
 	distance = clamp(distance, 0.0, ray_length)
 	return (ray_length - distance) / ray_length
+
+func _get_raycast_type(ray: RayCast3D):
+	var coll = ""
+	if ray.is_colliding():
+		coll = ray.get_collider().get("name")
+	return coll
+	
+# --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
+func _on_target_body_entered(body: Node3D) -> void:
+	if body.name == veh_name: 
+		self.respawn_vehicle_at_spawn_point()
+		ai_controller_3d.reward += 10 # se è la macchina assegno il reward
 
 
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
@@ -440,7 +482,6 @@ func lights_switch() -> void:
 
 # Resets player vehicle 
 func reset_vehicle() -> void:
-	
 		# Flips car if Reset button was pressed, Default Button: R
 	if Input.is_action_pressed("Reset") and can_reset and is_current_veh:
 		can_reset = !can_reset # Switches if player can reset or not
@@ -462,3 +503,14 @@ func play_tyre_sound() -> void:
 #func _unhandled_input(event: InputEvent) -> void: # Debug purpose use only to check what Imput device is in what order
 	#print(Input.get_joy_name(1))
 	#pass
+
+func respawn_vehicle_at_spawn_point() -> void:
+	if spawn_point:
+		self.set_linear_velocity(Vector3.ZERO)
+		self.set_angular_velocity(Vector3.ZERO)
+		# Teleport the vehicle to the spawn point's position and rotation
+		self.global_transform.origin = spawn_point.global_transform.origin
+		self.global_transform.basis = spawn_point.global_transform.basis
+		print("Vehicle '%s' respawned at spawn point." % veh_name)
+	else:
+		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
