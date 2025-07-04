@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3eha5qf3v6ns"
+path="res://.godot/imported/Track_Striped_Curve_Single_3x3.obj-dcc89fd665f0550f00c32f743f08241e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Track_Striped_Curve_Single_3x3.obj-dcc89fd665f0550f00c32f743f08241e.mesh"]
+
+source_file="res://Assets/modular_racekart_track_collection_hilly_terrain/Track_Striped_Curve_Single_3x3.obj"
+dest_files=["res://.godot/imported/Track_Striped_Curve_Single_3x3.obj-dcc89fd665f0550f00c32f743f08241e.mesh", "res://.godot/imported/Track_Striped_Curve_Single_3x3.obj-dcc89fd665f0550f00c32f743f08241e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://blsp3ecu8ord1"
+path="res://.godot/imported/Terrain_Cliff_Middle_Corner_Inner_2x2.obj-5bfa7320301f6bc70f66b667e096e85b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Terrain_Cliff_Middle_Corner_Inner_2x2.obj-5bfa7320301f6bc70f66b667e096e85b.mesh"]
+
+source_file="res://Assets/modular_racekart_track_collection_hilly_terrain/Terrain_Cliff_Middle_Corner_Inner_2x2.obj"
+dest_files=["res://.godot/imported/Terrain_Cliff_Middle_Corner_Inner_2x2.obj-5bfa7320301f6bc70f66b667e096e85b.mesh", "res://.godot/imported/Terrain_Cliff_Middle_Corner_Inner_2x2.obj-5bfa7320301f6bc70f66b667e096e85b.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

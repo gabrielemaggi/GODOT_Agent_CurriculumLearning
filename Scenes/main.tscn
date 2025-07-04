@@ -1,0 +1,66 @@
+[gd_scene load_steps=8 format=3 uid="uid://c1gjxgl47xcnm"]
+
+[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Advanced Vehicle Controller/Vehicle/Muscle/Muscle Car.tscn" id="1_bo1nx"]
+[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scenes/main.gd" id="1_jjvhh"]
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Mappa_rettilineo1.tscn" id="3_8gbba"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
+size = Vector3(42.1842, 24.7432, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gbba"]
+size = Vector3(7, 10, 263)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
+size = Vector3(47, 16, 1)
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_jjvhh")
+
+[node name="Muscle Car" parent="." instance=ExtResource("1_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3319, -2.53786, -104.906)
+veh_name = "Muscle Car"
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("2_8gbba")
+speed_up = 3.0
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 25, -19.8398)
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -92.8996)
+
+[node name="Traguardo" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="Target" type="Area3D" parent="Traguardo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.5921, 11.8716, -31.3222)
+shape = SubResource("BoxShape3D_0xm2m")
+debug_color = Color(1, 0, 0.966667, 0.419608)
+
+[node name="Mappa" parent="." instance=ExtResource("3_8gbba")]
+transform = Transform3D(-3.49691e-07, 0, 14.755, 0, 8, 0, -8, 0, -6.44962e-07, 9.02647, -7.75028, -26.9319)
+
+[node name="InvisibleWall" type="Node3D" parent="."]
+
+[node name="Dx" type="Area3D" parent="InvisibleWall"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InvisibleWall/Dx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 1.3, -14.3)
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="InvisibleWall/Dx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.5, 0.8, -14.8)
+shape = SubResource("BoxShape3D_8gbba")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="InvisibleWall/Dx"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -144)
+shape = SubResource("BoxShape3D_jjvhh")
+
+[connection signal="body_entered" from="Traguardo/Target" to="Muscle Car" method="_on_target_body_entered"]
+[connection signal="body_entered" from="InvisibleWall/Dx" to="Muscle Car" method="_on_dx_body_entered"]

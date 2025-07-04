@@ -147,7 +147,9 @@ func _ready() -> void: # Tipo l'init
 		
 		for x in all_wheels: # Sets the default grip for all the wheels that are in variable
 				x.wheel_friction_slip = wheel_grip
-				
+		
+		ai_controller_3d.init(self)
+		ai_controller_3d.set_reset_after(3000)
 		rays = ray_cast_sensor_3d.rays
 
 
@@ -160,8 +162,7 @@ func _physics_process(delta: float) -> void:
 	var rpm_calclated # Calculated RPM reference
 	acceleration = 0.0 # We will be setting acceleration to 0.0 on every physical tick just in case
 	
-	# Test di aggiunta reward negativa per ogni tick dove non tocca reward 
-	ai_controller_3d.reward += -0.1
+
 	
 	#//////////////////////////////////////////////////////////////////////////////////////////////#
 
@@ -403,7 +404,7 @@ func calculate_raycasts_2() -> Array:
 		var distance = _get_raycast_distance(ray) 
 		# calcola la distanza dall'oggetto
 		result.append(distance)
-		print(_get_raycast_type(ray))
+		# print(_get_raycast_type(ray))
 		# Aggiungi alla lista delle obs
 		ray.set_enabled(false) # Disattiva il raggio
 	return result
@@ -428,7 +429,7 @@ func calculate_raycasts() -> Dictionary:
 		result["Distanze"].append(distance)	
 		ray.set_enabled(false)
 		
-	print(result)
+	# print(result)
 	return result
 
 
@@ -448,10 +449,19 @@ func _get_raycast_type(ray: RayCast3D):
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
 func _on_target_body_entered(body: Node3D) -> void:
 	if body.name == veh_name: 
+		print("Target!")
 		self.respawn_vehicle_at_spawn_point()
 		ai_controller_3d.reward += 10 # se è la macchina assegno il reward
+		ai_controller_3d.done = true
 
-
+func _on_dx_body_entered(body: Node3D) -> void:
+	if body.name == veh_name: 
+		print("Wall :(")
+		self.respawn_vehicle_at_spawn_point()
+		ai_controller_3d.reward += -5 # se è la macchina assegno il reward
+		ai_controller_3d.done = true
+		ai_controller_3d.reset()
+	
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
 func _apply_torque() -> void:

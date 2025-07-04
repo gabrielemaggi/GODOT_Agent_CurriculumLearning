@@ -1,10 +1,24 @@
 extends AIController3D
 class_name ControllerRL
+
 var move_action : float = 0.0
 var accel_action : float = 0.0
 
 @onready var muscle_car: AVC = $".."
 
+
+func _physics_process(delta):
+		# Test di aggiunta reward negativa per ogni tick dove non tocca reward 
+	reward += -0.000001 # con -0.1 si suicida troppo
+	
+	n_steps += 1
+	if n_steps > reset_after:
+		print("Reset")
+		reset()
+		
+func set_reset_after(steps: int):
+	reset_after = steps
+	
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:
 	var oss = [] 
@@ -14,7 +28,7 @@ func get_obs() -> Dictionary:
 	oss.append_array(ray_sens["Distanze"])
 	oss.append(muscle_car.veh_speed) # Velocità del veicolo
 	
-	print(oss)
+	# print(oss)
 	#print(muscle_car.veh_speed)
 	return {"obs": oss}
 
