@@ -107,12 +107,12 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 # -------------------------------------------------------------------
 # Quando pronto il controller setta la variabile ai_controller_3d
 @onready var ai_controller_3d: Node3D = $AIController3D
-
 # Obs
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
-
 # Spawn Point della mappa
 @onready var spawn_point: Node3D = $"../SpawnPoint"
+
+
 
 # -------------------------------------------------------------------
 
@@ -125,10 +125,21 @@ var energy : float # Variable in which we store vehicle energy or fuel and expor
 var camera_scene : = preload("res://Advanced Vehicle Controller/Scenes/cam_holder.tscn").instantiate() # We Instantiate our vehicle main camera and add it to our vehicle as a child node
 var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.tscn").instantiate() # We Instantiate our Minimap Scene and add it to our vehicle as a child node, this will create camera above our car and add necessary markers to id also adds smal display for our minimap
 
-
+# --- Setup Agente RL --- #
 var rays = []
 var ray_length = 50.0
 
+func reset():
+	self.respawn_vehicle_at_spawn_point()
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
+	ai_controller_3d.reset()
+	# GameManager.reset_waypoints(self)
+	# best_goal_distance = position.distance_to(GameManager.get_next_waypoint(self).position)
+	
+	
+
+# ---------------------- #
 # Everything that needs to be set when our car is initiated
 func _ready() -> void: # Tipo l'init
 
@@ -450,18 +461,17 @@ func _get_raycast_type(ray: RayCast3D):
 func _on_target_body_entered(body: Node3D) -> void:
 	if body.name == veh_name: 
 		print("Target!")
-		self.respawn_vehicle_at_spawn_point()
-		ai_controller_3d.reward += 10 # se è la macchina assegno il reward
+		ai_controller_3d.reward += 100 # se è la macchina assegno il reward
 		ai_controller_3d.done = true
+		self.respawn_vehicle_at_spawn_point()
 
 func _on_dx_body_entered(body: Node3D) -> void:
 	if body.name == veh_name: 
 		print("Wall :(")
-		self.respawn_vehicle_at_spawn_point()
 		ai_controller_3d.reward += -5 # se è la macchina assegno il reward
 		ai_controller_3d.done = true
-		ai_controller_3d.reset()
-	
+		reset()
+
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
 func _apply_torque() -> void:
@@ -518,9 +528,11 @@ func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		self.set_linear_velocity(Vector3.ZERO)
 		self.set_angular_velocity(Vector3.ZERO)
+		
 		# Teleport the vehicle to the spawn point's position and rotation
 		self.global_transform.origin = spawn_point.global_transform.origin
 		self.global_transform.basis = spawn_point.global_transform.basis
+		
 		print("Vehicle '%s' respawned at spawn point." % veh_name)
 	else:
 		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
