@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://dewlcyk2bc3fl"]
+
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="1_pkyfe"]
+[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Game.tscn" id="2_nxpru"]
+
+[node name="Train" type="Node3D"]
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("1_pkyfe")
+speed_up = 3.0
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
+
+[node name="Game" parent="." instance=ExtResource("2_nxpru")]

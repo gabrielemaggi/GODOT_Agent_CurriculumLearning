@@ -1,0 +1,792 @@
+.
+├── addons
+│   └── godot_rl_agents
+│       ├── controller
+│       │   ├── ai_controller_2d.gd
+│       │   ├── ai_controller_2d.gd.uid
+│       │   ├── ai_controller_3d.gd
+│       │   └── ai_controller_3d.gd.uid
+│       ├── godot_rl_agents.gd
+│       ├── godot_rl_agents.gd.uid
+│       ├── icon.png
+│       ├── icon.png.import
+│       ├── onnx
+│       │   ├── csharp
+│       │   │   ├── docs
+│       │   │   │   ├── ONNXInference.xml
+│       │   │   │   └── SessionConfigurator.xml
+│       │   │   ├── ONNXInference.cs
+│       │   │   └── SessionConfigurator.cs
+│       │   └── wrapper
+│       │       ├── ONNX_wrapper.gd
+│       │       └── ONNX_wrapper.gd.uid
+│       ├── plugin.cfg
+│       ├── sensors
+│       │   ├── sensors_2d
+│       │   │   ├── ExampleRaycastSensor2D.tscn
+│       │   │   ├── GridSensor2D.gd
+│       │   │   ├── GridSensor2D.gd.uid
+│       │   │   ├── ISensor2D.gd
+│       │   │   ├── ISensor2D.gd.uid
+│       │   │   ├── RaycastSensor2D.gd
+│       │   │   ├── RaycastSensor2D.gd.uid
+│       │   │   └── RaycastSensor2D.tscn
+│       │   └── sensors_3d
+│       │       ├── ExampleRaycastSensor3D.tscn
+│       │       ├── GridSensor3D.gd
+│       │       ├── GridSensor3D.gd.uid
+│       │       ├── ISensor3D.gd
+│       │       ├── ISensor3D.gd.uid
+│       │       ├── RaycastSensor3D.gd
+│       │       ├── RaycastSensor3D.gd.uid
+│       │       ├── RaycastSensor3D.tscn
+│       │       ├── RGBCameraSensor3D.gd
+│       │       ├── RGBCameraSensor3D.gd.uid
+│       │       └── RGBCameraSensor3D.tscn
+│       ├── sync.gd
+│       └── sync.gd.uid
+├── Advanced Vehicle Controller
+│   ├── Bus
+│   │   └── Vehicle_Sounds.tres
+│   ├── Debug content
+│   │   ├── Black Box.tres
+│   │   ├── Emission White Box.tres
+│   │   ├── Red Box.tres
+│   │   ├── texture_02.png
+│   │   ├── texture_02.png.import
+│   │   ├── texture_03.png
+│   │   ├── texture_03.png.import
+│   │   ├── texture_03_Red.png
+│   │   ├── texture_03_Red.png.import
+│   │   └── White Box.tres
+│   ├── Scenes
+│   │   ├── cam_holder.tscn
+│   │   ├── Debug_Map.tscn
+│   │   ├── Debug_Map.tscn3080368810.tmp
+│   │   ├── Debug_Map.tscn961183674.tmp
+│   │   ├── MinimapCamera.tscn
+│   │   └── ui.tscn
+│   ├── Scripts
+│   │   ├── ai_controller_3d.gd
+│   │   ├── ai_controller_3d.gd.uid
+│   │   ├── AVC.gd
+│   │   ├── AVC.gd.uid
+│   │   ├── Cam_Holder.gd
+│   │   ├── Cam_Holder.gd.uid
+│   │   ├── minimap.gd
+│   │   ├── minimap.gd.uid
+│   │   ├── Path_Follow_Setup.gd
+│   │   ├── Path_Follow_Setup.gd.uid
+│   │   ├── Race_follow_AI.gd
+│   │   ├── Race_follow_AI.gd.uid
+│   │   ├── Race_NaviAgent_AI.gd
+│   │   └── Race_NaviAgent_AI.gd.uid
+│   ├── Textures
+│   │   ├── Map_indicator1.png
+│   │   ├── Map_indicator1.png.import
+│   │   ├── Map_indicator2.png
+│   │   ├── Map_indicator2.png.import
+│   │   ├── MVehicleBody3DAI.png
+│   │   ├── MVehicleBody3DAI.png.import
+│   │   ├── MVehicleBody3D.png
+│   │   ├── MVehicleBody3D.png.import
+│   │   └── Veh_Body_Material.tres
+│   └── Vehicle
+│       ├── AI_Vehicles
+│       │   ├── AI_Muscle_Body.tres
+│       │   ├── AI_Muscle_Car.tscn
+│       │   ├── AI_NightSky.tscn
+│       │   └── AI_NS_Body.tres
+│       ├── GT30
+│       │   ├── GT30
+│       │   │   ├── GT30_GlassAndDeco_BaseColor.png
+│       │   │   ├── GT30_GlassAndDeco_BaseColor.png.import
+│       │   │   ├── GT30_Wheel_GT30_Wheel_BaseColor.png
+│       │   │   └── GT30_Wheel_GT30_Wheel_BaseColor.png.import
+│       │   ├── GT30_Details.tres
+│       │   ├── GT30.fbx
+│       │   ├── GT30.fbx.import
+│       │   ├── GT30.tres
+│       │   ├── GT30.tscn
+│       │   ├── GT30_Wheel.fbx
+│       │   ├── GT30_Wheel.fbx.import
+│       │   ├── GT30_Wheel.tres
+│       │   └── GT30_Wheel.tscn
+│       ├── Muscle
+│       │   ├── Muscle Car.tscn
+│       │   ├── Muscle TXT
+│       │   │   ├── Bodykit_Base_Color.png
+│       │   │   ├── Bodykit_Base_Color.png.import
+│       │   │   ├── Details_2D_View.png
+│       │   │   ├── Details_2D_View.png.import
+│       │   │   ├── Muscle Body.tres
+│       │   │   ├── Muscle Details.tres
+│       │   │   ├── Muscle Wheels.tres
+│       │   │   ├── Wheel_2D_View.png
+│       │   │   └── Wheel_2D_View.png.import
+│       │   ├── New Muscle Body.fbx
+│       │   ├── New Muscle Body.fbx.import
+│       │   ├── New Muscle Wheel.fbx
+│       │   ├── New Muscle Wheel.fbx.import
+│       │   └── New Muscle Wheel.tscn
+│       ├── NightSky
+│       │   ├── Car Engine.mp3
+│       │   ├── Car Engine.mp3.import
+│       │   ├── NightSky_Body0.bin
+│       │   ├── NightSky_Body.gltf
+│       │   ├── NightSky_Body.gltf.import
+│       │   ├── NightSky_Body.tscn
+│       │   ├── Night_Sky.mtl
+│       │   ├── Night_Sky.obj
+│       │   ├── Night_Sky.obj.import
+│       │   ├── NightSky_Wheel0.bin
+│       │   ├── NightSky_Wheel.gltf
+│       │   ├── NightSky_Wheel.gltf.import
+│       │   ├── NightSky_Wheel.tscn
+│       │   ├── NS_Body.tres
+│       │   ├── NS_Comp.tres
+│       │   ├── NS_Tire.tres
+│       │   ├── rubber_sound.mp3
+│       │   ├── rubber_sound.mp3.import
+│       │   ├── Skyline_Body_Body_BaseColor.png
+│       │   ├── Skyline_Body_Body_BaseColor.png.import
+│       │   ├── Skyline_Body_Glass_BaseColor.png
+│       │   ├── Skyline_Body_Glass_BaseColor.png.import
+│       │   ├── Skyline_Wheel_Wheel_BaseColor.png
+│       │   ├── Skyline_Wheel_Wheel_BaseColor.png.import
+│       │   └── Tire_smoke.tscn
+│       └── TGR
+│           ├── TGR TXT
+│           │   ├── TRG_GlassAndDeco_BaseColor.png
+│           │   ├── TRG_GlassAndDeco_BaseColor.png.import
+│           │   ├── TRG_Wheel_Wheel_BaseColor.png
+│           │   └── TRG_Wheel_Wheel_BaseColor.png.import
+│           ├── TRG_Glass_And_Details.tres
+│           ├── TRG.tscn
+│           ├── TRG_Wheel.tres
+│           └── TRG_Wheel.tscn
+├── Assets
+│   └── modular_racekart_track_collection_hilly_terrain
+│       ├── Prop_Decorative_Fence_Curve_1x1.mtl
+│       ├── Prop_Decorative_Fence_Curve_2x2.mtl
+│       ├── Prop_Decorative_Fence_Curve_3x3.mtl
+│       ├── Prop_Decorative_Fence_Curve_3x4.mtl
+│       ├── Prop_Decorative_Fence_Curve_4x4.mtl
+│       ├── Prop_Decorative_Fence_Curve_4x5.mtl
+│       ├── Prop_Decorative_Fence_Curve_5x5.mtl
+│       ├── Prop_Decorative_Fence_Curve_5x6.mtl
+│       ├── Prop_Decorative_Fence_Esse_2x3.mtl
+│       ├── Prop_Decorative_Fence_Gate_1.mtl
+│       ├── Prop_Decorative_Fence_Gate_2.mtl
+│       ├── Prop_Decorative_Fence_Hill.mtl
+│       ├── Prop_Decorative_Fence_Post.mtl
+│       ├── Prop_Decorative_Fence_Railing.mtl
+│       ├── Prop_Decorative_Hay_Bale_Barrel.mtl
+│       ├── Prop_Decorative_Hay_Bale_Box.mtl
+│       ├── Prop_Decorative_Hay_Pile.mtl
+│       ├── Prop_Decorative_Hay_Pile_Pitchfork.mtl
+│       ├── Prop_Decorative_Hay_Pitchfork.mtl
+│       ├── Prop_Decorative_Lighthouse.mtl
+│       ├── Prop_Decorative_Rock_1.mtl
+│       ├── Prop_Decorative_Rock_2.mtl
+│       ├── Prop_Decorative_Rock_3.mtl
+│       ├── Prop_Decorative_Rock_4.mtl
+│       ├── Prop_Decorative_Rock_5.mtl
+│       ├── Prop_Decorative_Rock_6.mtl
+│       ├── Prop_Decorative_Rock_7.mtl
+│       ├── Prop_Decorative_Rock_8.mtl
+│       ├── Prop_Decorative_Tree_Cedar_1.mtl
+│       ├── Prop_Decorative_Tree_Cedar_2.mtl
+│       ├── Prop_Decorative_Tree_Cedar_3.mtl
+│       ├── Prop_Decorative_Tree_Elm_1.mtl
+│       ├── Prop_Decorative_Tree_Elm_2.mtl
+│       ├── Prop_Decorative_Tree_Elm_3.mtl
+│       ├── Prop_Decorative_Tree_Elm_4.mtl
+│       ├── Prop_Decorative_Tree_Elm_5.mtl
+│       ├── Prop_Decorative_Tree_Elm_6.mtl
+│       ├── Prop_Decorative_Tree_Elm_7.mtl
+│       ├── Prop_Decorative_Windmill_Building_1.mtl
+│       ├── Prop_Decorative_Windmill_Building_2.mtl
+│       ├── Prop_Decorative_Windmill.mtl
+│       ├── Prop_Obstacle_Hammer_Housing_Double.mtl
+│       ├── Prop_Obstacle_Hammer_Housing_Single.mtl
+│       ├── Prop_Obstacle_Hammer.mtl
+│       ├── Prop_Track_Arch_1x4.mtl
+│       ├── Prop_Track_Banner_Finish_Line_Double_Blank.mtl
+│       ├── Prop_Track_Banner_Finish_Line_Double_Checkered.mtl
+│       ├── Prop_Track_Banner_Finish_Line_Single_Blank.mtl
+│       ├── Prop_Track_Banner_Finish_Line_Single_Checkered.mtl
+│       ├── Prop_Track_Bump_Small_Round.mtl
+│       ├── Prop_Track_Bump_Small_Row_End.mtl
+│       ├── Prop_Track_Bump_Small_Row.mtl
+│       ├── Prop_Track_Ramp.mtl
+│       ├── Prop_Track_Ramp_Railing.mtl
+│       ├── Prop_Track_Ramp_Speed_Boost.mtl
+│       ├── Prop_Track_Ramp_Support.mtl
+│       ├── Prop_Track_Sign_Blank.mtl
+│       ├── Prop_Track_Sign_On_Curve_Blank.mtl
+│       ├── Prop_Track_Sign_On_Curve.mtl
+│       ├── Prop_Track_Sign_Upcoming_Curve_180.mtl
+│       ├── Prop_Track_Sign_Upcoming_Curve_90.mtl
+│       ├── Prop_Track_Sign_Upcoming_Esse.mtl
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_1_Tall_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_1_Tall_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_1_Tall_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_1_Tall_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_1_Tall_Side.mtl
+│       ├── Terrain_Cliff_1_Tall_Side.obj
+│       ├── Terrain_Cliff_1_Tall_Side.obj.import
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_2_Tall_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_2_Tall_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_2_Tall_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_2_Tall_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_2_Tall_Side.mtl
+│       ├── Terrain_Cliff_2_Tall_Side.obj
+│       ├── Terrain_Cliff_2_Tall_Side.obj.import
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_3_Tall_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_3_Tall_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_3_Tall_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_3_Tall_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_3_Tall_Side.mtl
+│       ├── Terrain_Cliff_3_Tall_Side.obj
+│       ├── Terrain_Cliff_3_Tall_Side.obj.import
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_Bottom_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_Bottom_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_Bottom_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_Bottom_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_Bottom_Side.mtl
+│       ├── Terrain_Cliff_Bottom_Side.obj
+│       ├── Terrain_Cliff_Bottom_Side.obj.import
+│       ├── Terrain_Cliff_Middle_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_Middle_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_Middle_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_Middle_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_Middle_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_Middle_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_Middle_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_Middle_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_Middle_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_Middle_Side.mtl
+│       ├── Terrain_Cliff_Middle_Side.obj
+│       ├── Terrain_Cliff_Middle_Side.obj.import
+│       ├── Terrain_Cliff_Top_Corner_Inner_1x1.mtl
+│       ├── Terrain_Cliff_Top_Corner_Inner_1x1.obj
+│       ├── Terrain_Cliff_Top_Corner_Inner_1x1.obj.import
+│       ├── Terrain_Cliff_Top_Corner_Inner_2x2.mtl
+│       ├── Terrain_Cliff_Top_Corner_Inner_2x2.obj
+│       ├── Terrain_Cliff_Top_Corner_Inner_2x2.obj.import
+│       ├── Terrain_Cliff_Top_Corner_Outer_1x1.mtl
+│       ├── Terrain_Cliff_Top_Corner_Outer_1x1.obj
+│       ├── Terrain_Cliff_Top_Corner_Outer_1x1.obj.import
+│       ├── Terrain_Cliff_Top_Side.mtl
+│       ├── Terrain_Cliff_Top_Side.obj
+│       ├── Terrain_Cliff_Top_Side.obj.import
+│       ├── Terrain_Grass_Flat_1x1.mtl
+│       ├── Terrain_Grass_Flat_1x1.obj
+│       ├── Terrain_Grass_Flat_1x1.obj.import
+│       ├── Terrain_Hill_Corner_Inner_3x3.mtl
+│       ├── Terrain_Hill_Corner_Inner_3x3.obj
+│       ├── Terrain_Hill_Corner_Inner_3x3.obj.import
+│       ├── Terrain_Hill_Corner_Inner_4x4.mtl
+│       ├── Terrain_Hill_Corner_Inner_4x4.obj
+│       ├── Terrain_Hill_Corner_Inner_4x4.obj.import
+│       ├── Terrain_Hill_Corner_Inner_5x5.mtl
+│       ├── Terrain_Hill_Corner_Inner_5x5.obj
+│       ├── Terrain_Hill_Corner_Inner_5x5.obj.import
+│       ├── Terrain_Hill_Corner_Outer_3x3.mtl
+│       ├── Terrain_Hill_Corner_Outer_3x3.obj
+│       ├── Terrain_Hill_Corner_Outer_3x3.obj.import
+│       ├── Terrain_Hill_Corner_Outer_4x4.mtl
+│       ├── Terrain_Hill_Corner_Outer_4x4.obj
+│       ├── Terrain_Hill_Corner_Outer_4x4.obj.import
+│       ├── Terrain_Hill_Corner_Outer_5x5.mtl
+│       ├── Terrain_Hill_Corner_Outer_5x5.obj
+│       ├── Terrain_Hill_Corner_Outer_5x5.obj.import
+│       ├── Terrain_Hill_Esse_3x4.mtl
+│       ├── Terrain_Hill_Esse_3x4.obj
+│       ├── Terrain_Hill_Esse_3x4.obj.import
+│       ├── Terrain_Hill_Esse_4x5.mtl
+│       ├── Terrain_Hill_Esse_4x5.obj
+│       ├── Terrain_Hill_Esse_4x5.obj.import
+│       ├── Terrain_Hill_Side_1x3.mtl
+│       ├── Terrain_Hill_Side_1x3.obj
+│       ├── Terrain_Hill_Side_1x3.obj.import
+│       ├── Terrain_Water_Flat_Circle.mtl
+│       ├── Terrain_Water_Flat_Circle.obj
+│       ├── Terrain_Water_Flat_Circle.obj.import
+│       ├── Track_Bridge_Curve_3x3_Collider.mtl
+│       ├── Track_Bridge_Curve_3x3_Collider.obj
+│       ├── Track_Bridge_Curve_3x3_Collider.obj.import
+│       ├── Track_Bridge_Curve_3x3.mtl
+│       ├── Track_Bridge_Curve_3x3.obj
+│       ├── Track_Bridge_Curve_3x3.obj.import
+│       ├── Track_Bridge_Curve_3x3_Piers.mtl
+│       ├── Track_Bridge_Curve_3x3_Piers.obj
+│       ├── Track_Bridge_Curve_3x3_Piers.obj.import
+│       ├── Track_Bridge_Flat_Collider.mtl
+│       ├── Track_Bridge_Flat_Collider.obj
+│       ├── Track_Bridge_Flat_Collider.obj.import
+│       ├── Track_Bridge_Flat_Floating.mtl
+│       ├── Track_Bridge_Flat_Floating.obj
+│       ├── Track_Bridge_Flat_Floating.obj.import
+│       ├── Track_Bridge_Flat_Supported.mtl
+│       ├── Track_Bridge_Flat_Supported.obj
+│       ├── Track_Bridge_Flat_Supported.obj.import
+│       ├── Track_Bridge_Incline_Flat_Gentle_Collider.mtl
+│       ├── Track_Bridge_Incline_Flat_Gentle_Collider.obj
+│       ├── Track_Bridge_Incline_Flat_Gentle_Collider.obj.import
+│       ├── Track_Bridge_Incline_Flat_Gentle_Floating.mtl
+│       ├── Track_Bridge_Incline_Flat_Gentle_Floating.obj
+│       ├── Track_Bridge_Incline_Flat_Gentle_Floating.obj.import
+│       ├── Track_Bridge_Incline_Flat_Gentle_Supported.mtl
+│       ├── Track_Bridge_Incline_Flat_Gentle_Supported.obj
+│       ├── Track_Bridge_Incline_Flat_Gentle_Supported.obj.import
+│       ├── Track_Bridge_Incline_Flat_Sharp_Collider.mtl
+│       ├── Track_Bridge_Incline_Flat_Sharp_Collider.obj
+│       ├── Track_Bridge_Incline_Flat_Sharp_Collider.obj.import
+│       ├── Track_Bridge_Incline_Flat_Sharp_Floating.mtl
+│       ├── Track_Bridge_Incline_Flat_Sharp_Floating.obj
+│       ├── Track_Bridge_Incline_Flat_Sharp_Floating.obj.import
+│       ├── Track_Bridge_Incline_Flat_Sharp_Supported.mtl
+│       ├── Track_Bridge_Incline_Flat_Sharp_Supported.obj
+│       ├── Track_Bridge_Incline_Flat_Sharp_Supported.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Collider.mtl
+│       ├── Track_Bridge_Incline_Gentle_Collider.obj
+│       ├── Track_Bridge_Incline_Gentle_Collider.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Flat_Collider.mtl
+│       ├── Track_Bridge_Incline_Gentle_Flat_Collider.obj
+│       ├── Track_Bridge_Incline_Gentle_Flat_Collider.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Flat_Floating.mtl
+│       ├── Track_Bridge_Incline_Gentle_Flat_Floating.obj
+│       ├── Track_Bridge_Incline_Gentle_Flat_Floating.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Flat_Supported.mtl
+│       ├── Track_Bridge_Incline_Gentle_Flat_Supported.obj
+│       ├── Track_Bridge_Incline_Gentle_Flat_Supported.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Floating.mtl
+│       ├── Track_Bridge_Incline_Gentle_Floating.obj
+│       ├── Track_Bridge_Incline_Gentle_Floating.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Collider.mtl
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Collider.obj
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Collider.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Floating.mtl
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Floating.obj
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Floating.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Supported.mtl
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Supported.obj
+│       ├── Track_Bridge_Incline_Gentle_Sharp_Supported.obj.import
+│       ├── Track_Bridge_Incline_Gentle_Supported.mtl
+│       ├── Track_Bridge_Incline_Gentle_Supported.obj
+│       ├── Track_Bridge_Incline_Gentle_Supported.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Collider.mtl
+│       ├── Track_Bridge_Incline_Sharp_Collider.obj
+│       ├── Track_Bridge_Incline_Sharp_Collider.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Flat_Collider.mtl
+│       ├── Track_Bridge_Incline_Sharp_Flat_Collider.obj
+│       ├── Track_Bridge_Incline_Sharp_Flat_Collider.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Flat_Floating.mtl
+│       ├── Track_Bridge_Incline_Sharp_Flat_Floating.obj
+│       ├── Track_Bridge_Incline_Sharp_Flat_Floating.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Flat_Supported.mtl
+│       ├── Track_Bridge_Incline_Sharp_Flat_Supported.obj
+│       ├── Track_Bridge_Incline_Sharp_Flat_Supported.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Floating.mtl
+│       ├── Track_Bridge_Incline_Sharp_Floating.obj
+│       ├── Track_Bridge_Incline_Sharp_Floating.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Collider.mtl
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Collider.obj
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Collider.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Floating.mtl
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Floating.obj
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Floating.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Supported.mtl
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Supported.obj
+│       ├── Track_Bridge_Incline_Sharp_Gentle_Supported.obj.import
+│       ├── Track_Bridge_Incline_Sharp_Supported.mtl
+│       ├── Track_Bridge_Incline_Sharp_Supported.obj
+│       ├── Track_Bridge_Incline_Sharp_Supported.obj.import
+│       ├── Track_Bridge_Piers.mtl
+│       ├── Track_Bridge_Piers.obj
+│       ├── Track_Bridge_Piers.obj.import
+│       ├── Track_Bridge_Start_Collider.mtl
+│       ├── Track_Bridge_Start_Collider.obj
+│       ├── Track_Bridge_Start_Collider.obj.import
+│       ├── Track_Bridge_Start_Flat_to_Gentle.mtl
+│       ├── Track_Bridge_Start_Flat_to_Gentle.obj
+│       ├── Track_Bridge_Start_Flat_to_Gentle.obj.import
+│       ├── Track_Bridge_Start_Flat_to_Sharp.mtl
+│       ├── Track_Bridge_Start_Flat_to_Sharp.obj
+│       ├── Track_Bridge_Start_Flat_to_Sharp.obj.import
+│       ├── Track_Bridge_Start.mtl
+│       ├── Track_Bridge_Start.obj
+│       ├── Track_Bridge_Start.obj.import
+│       ├── Track_Cliff_Curve_Standard_Double_5x5.mtl
+│       ├── Track_Cliff_Curve_Standard_Double_5x5.obj
+│       ├── Track_Cliff_Curve_Standard_Double_5x5.obj.import
+│       ├── Track_Cliff_Curve_Standard_Double_6x6.mtl
+│       ├── Track_Cliff_Curve_Standard_Double_6x6.obj
+│       ├── Track_Cliff_Curve_Standard_Double_6x6.obj.import
+│       ├── Track_Cliff_Curve_Standard_Single_4x4.mtl
+│       ├── Track_Cliff_Curve_Standard_Single_4x4.obj
+│       ├── Track_Cliff_Curve_Standard_Single_4x4.obj.import
+│       ├── Track_Cliff_Curve_Standard_Single_5x5.mtl
+│       ├── Track_Cliff_Curve_Standard_Single_5x5.obj
+│       ├── Track_Cliff_Curve_Standard_Single_5x5.obj.import
+│       ├── Track_Cliff_Curve_Standard_Single_6x6.mtl
+│       ├── Track_Cliff_Curve_Standard_Single_6x6.obj
+│       ├── Track_Cliff_Curve_Standard_Single_6x6.obj.import
+│       ├── Track_Cliff_Curve_Striped_Double_5x5.mtl
+│       ├── Track_Cliff_Curve_Striped_Double_5x5.obj
+│       ├── Track_Cliff_Curve_Striped_Double_5x5.obj.import
+│       ├── Track_Cliff_Curve_Striped_Double_6x6.mtl
+│       ├── Track_Cliff_Curve_Striped_Double_6x6.obj
+│       ├── Track_Cliff_Curve_Striped_Double_6x6.obj.import
+│       ├── Track_Cliff_Curve_Striped_Single_4x4.mtl
+│       ├── Track_Cliff_Curve_Striped_Single_4x4.obj
+│       ├── Track_Cliff_Curve_Striped_Single_4x4.obj.import
+│       ├── Track_Cliff_Curve_Striped_Single_5x5.mtl
+│       ├── Track_Cliff_Curve_Striped_Single_5x5.obj
+│       ├── Track_Cliff_Curve_Striped_Single_5x5.obj.import
+│       ├── Track_Cliff_Curve_Striped_Single_6x6.mtl
+│       ├── Track_Cliff_Curve_Striped_Single_6x6.obj
+│       ├── Track_Cliff_Curve_Striped_Single_6x6.obj.import
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Standard_1_Tall_Single.obj.import
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Standard_2_Tall_Single.obj.import
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Standard_3_Tall_Single.obj.import
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Striped_1_Tall_Single.obj.import
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Striped_2_Tall_Single.obj.import
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Double.mtl
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Double.obj
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Double.obj.import
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Single.mtl
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Single.obj
+│       ├── Track_Cliff_Edge_Striped_3_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Standard_1_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Standard_2_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Standard_3_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Striped_1_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Striped_2_Tall_Single.obj.import
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Double.mtl
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Double.obj
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Double.obj.import
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Single.mtl
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Single.obj
+│       ├── Track_Cliff_Incline_Striped_3_Tall_Single.obj.import
+│       ├── Track_Standard_Curve_Double_4x4.mtl
+│       ├── Track_Standard_Curve_Double_4x4.obj
+│       ├── Track_Standard_Curve_Double_4x4.obj.import
+│       ├── Track_Standard_Curve_Double_5x5.mtl
+│       ├── Track_Standard_Curve_Double_5x5.obj
+│       ├── Track_Standard_Curve_Double_5x5.obj.import
+│       ├── Track_Standard_Curve_Single_3x3.mtl
+│       ├── Track_Standard_Curve_Single_3x3.obj
+│       ├── Track_Standard_Curve_Single_3x3.obj.import
+│       ├── Track_Standard_Curve_Single_4x4.mtl
+│       ├── Track_Standard_Curve_Single_4x4.obj
+│       ├── Track_Standard_Curve_Single_4x4.obj.import
+│       ├── Track_Standard_Curve_Single_5x5.mtl
+│       ├── Track_Standard_Curve_Single_5x5.obj
+│       ├── Track_Standard_Curve_Single_5x5.obj.import
+│       ├── Track_Standard_Curve_Widening_3x4.mtl
+│       ├── Track_Standard_Curve_Widening_3x4.obj
+│       ├── Track_Standard_Curve_Widening_3x4.obj.import
+│       ├── Track_Standard_Curve_Widening_4x5.mtl
+│       ├── Track_Standard_Curve_Widening_4x5.obj
+│       ├── Track_Standard_Curve_Widening_4x5.obj.import
+│       ├── Track_Standard_Curve_Widening_5x6.mtl
+│       ├── Track_Standard_Curve_Widening_5x6.obj
+│       ├── Track_Standard_Curve_Widening_5x6.obj.import
+│       ├── Track_Standard_Esse_Double.mtl
+│       ├── Track_Standard_Esse_Double.obj
+│       ├── Track_Standard_Esse_Double.obj.import
+│       ├── Track_Standard_Esse_Single.mtl
+│       ├── Track_Standard_Esse_Single.obj
+│       ├── Track_Standard_Esse_Single.obj.import
+│       ├── Track_Standard_Finish_Line_Double_Blank.mtl
+│       ├── Track_Standard_Finish_Line_Double_Blank.obj
+│       ├── Track_Standard_Finish_Line_Double_Blank.obj.import
+│       ├── Track_Standard_Finish_Line_Double_Checkered.mtl
+│       ├── Track_Standard_Finish_Line_Double_Checkered.obj
+│       ├── Track_Standard_Finish_Line_Double_Checkered.obj.import
+│       ├── Track_Standard_Finish_Line_Single_Blank.mtl
+│       ├── Track_Standard_Finish_Line_Single_Blank.obj
+│       ├── Track_Standard_Finish_Line_Single_Blank.obj.import
+│       ├── Track_Standard_Finish_Line_Single_Checkered.mtl
+│       ├── Track_Standard_Finish_Line_Single_Checkered.obj
+│       ├── Track_Standard_Finish_Line_Single_Checkered.obj.import
+│       ├── Track_Standard_Incline_Double.mtl
+│       ├── Track_Standard_Incline_Double.obj
+│       ├── Track_Standard_Incline_Double.obj.import
+│       ├── Track_Standard_Incline_Single.mtl
+│       ├── Track_Standard_Incline_Single.obj
+│       ├── Track_Standard_Incline_Single.obj.import
+│       ├── Track_Standard_Straight_Double.mtl
+│       ├── Track_Standard_Straight_Double.obj
+│       ├── Track_Standard_Straight_Double.obj.import
+│       ├── Track_Standard_Straight_Single.mtl
+│       ├── Track_Standard_Straight_Single.obj
+│       ├── Track_Standard_Straight_Single.obj.import
+│       ├── Track_Standard_Straight_Widening.mtl
+│       ├── Track_Standard_Straight_Widening.obj
+│       ├── Track_Standard_Straight_Widening.obj.import
+│       ├── Track_Striped_Curve_Double_4x4.mtl
+│       ├── Track_Striped_Curve_Double_4x4.obj
+│       ├── Track_Striped_Curve_Double_4x4.obj.import
+│       ├── Track_Striped_Curve_Double_5x5.mtl
+│       ├── Track_Striped_Curve_Double_5x5.obj
+│       ├── Track_Striped_Curve_Double_5x5.obj.import
+│       ├── Track_Striped_Curve_Single_3x3.mtl
+│       ├── Track_Striped_Curve_Single_3x3.obj
+│       ├── Track_Striped_Curve_Single_3x3.obj.import
+│       ├── Track_Striped_Curve_Single_4x4.mtl
+│       ├── Track_Striped_Curve_Single_4x4.obj
+│       ├── Track_Striped_Curve_Single_4x4.obj.import
+│       ├── Track_Striped_Curve_Single_5x5.mtl
+│       ├── Track_Striped_Curve_Single_5x5.obj
+│       ├── Track_Striped_Curve_Single_5x5.obj.import
+│       ├── Track_Striped_Curve_Widening_3x4.mtl
+│       ├── Track_Striped_Curve_Widening_3x4.obj
+│       ├── Track_Striped_Curve_Widening_3x4.obj.import
+│       ├── Track_Striped_Curve_Widening_4x5.mtl
+│       ├── Track_Striped_Curve_Widening_4x5.obj
+│       ├── Track_Striped_Curve_Widening_4x5.obj.import
+│       ├── Track_Striped_Curve_Widening_5x6.mtl
+│       ├── Track_Striped_Curve_Widening_5x6.obj
+│       ├── Track_Striped_Curve_Widening_5x6.obj.import
+│       ├── Track_Striped_End_Straight_Double.mtl
+│       ├── Track_Striped_End_Straight_Double.obj
+│       ├── Track_Striped_End_Straight_Double.obj.import
+│       ├── Track_Striped_End_Straight_Single.mtl
+│       ├── Track_Striped_End_Straight_Single.obj
+│       ├── Track_Striped_End_Straight_Single.obj.import
+│       ├── Track_Striped_Esse_Double.mtl
+│       ├── Track_Striped_Esse_Double.obj
+│       ├── Track_Striped_Esse_Double.obj.import
+│       ├── Track_Striped_Esse_Single.mtl
+│       ├── Track_Striped_Esse_Single.obj
+│       ├── Track_Striped_Esse_Single.obj.import
+│       ├── Track_Striped_Finish_Line_Double_Blank.mtl
+│       ├── Track_Striped_Finish_Line_Double_Blank.obj
+│       ├── Track_Striped_Finish_Line_Double_Blank.obj.import
+│       ├── Track_Striped_Finish_Line_Double_Checkered.mtl
+│       ├── Track_Striped_Finish_Line_Double_Checkered.obj
+│       ├── Track_Striped_Finish_Line_Double_Checkered.obj.import
+│       ├── Track_Striped_Finish_Line_Single_Blank.mtl
+│       ├── Track_Striped_Finish_Line_Single_Blank.obj
+│       ├── Track_Striped_Finish_Line_Single_Blank.obj.import
+│       ├── Track_Striped_Finish_Line_Single_Checkered.mtl
+│       ├── Track_Striped_Finish_Line_Single_Checkered.obj
+│       ├── Track_Striped_Finish_Line_Single_Checkered.obj.import
+│       ├── Track_Striped_Incline_Double.mtl
+│       ├── Track_Striped_Incline_Double.obj
+│       ├── Track_Striped_Incline_Double.obj.import
+│       ├── Track_Striped_Incline_Single.mtl
+│       ├── Track_Striped_Incline_Single.obj
+│       ├── Track_Striped_Incline_Single.obj.import
+│       ├── Track_Striped_Straight_Double.mtl
+│       ├── Track_Striped_Straight_Double.obj
+│       ├── Track_Striped_Straight_Double.obj.import
+│       ├── Track_Striped_Straight_Single.mtl
+│       ├── Track_Striped_Straight_Single.obj
+│       ├── Track_Striped_Straight_Single.obj.import
+│       ├── Track_Striped_Straight_Widening.mtl
+│       ├── Track_Striped_Straight_Widening.obj
+│       └── Track_Striped_Straight_Widening.obj.import
+├── folder_dir
+├── Godot RL Agents.csproj
+├── Godot RL Agents.sln
+├── icon.svg
+├── icon.svg.import
+├── LICENSE
+├── logs
+│   └── sb3
+│       ├── exp1_1
+│       │   └── events.out.tfevents.1751635395.ryzen-pc.89869.0
+│       ├── exp1_checkpoints
+│       ├── exp2_1
+│       │   └── events.out.tfevents.1751635608.ryzen-pc.90281.0
+│       ├── exp2_checkpoints
+│       ├── exp3_1
+│       │   └── events.out.tfevents.1751635704.ryzen-pc.90585.0
+│       ├── exp3_checkpoints
+│       ├── experiment_1
+│       │   └── events.out.tfevents.1751290940.ryzen-pc.38512.0
+│       ├── experiment_10
+│       │   └── events.out.tfevents.1751297699.ryzen-pc.52041.0
+│       ├── experiment_11
+│       │   └── events.out.tfevents.1751297892.ryzen-pc.52474.0
+│       ├── experiment_12
+│       │   └── events.out.tfevents.1751382476.ryzen-pc.106712.0
+│       ├── experiment_13
+│       │   └── events.out.tfevents.1751382521.ryzen-pc.107021.0
+│       ├── experiment_14
+│       │   └── events.out.tfevents.1751382558.ryzen-pc.107517.0
+│       ├── experiment_15
+│       │   └── events.out.tfevents.1751382616.ryzen-pc.107956.0
+│       ├── experiment_16
+│       │   └── events.out.tfevents.1751383887.ryzen-pc.117226.0
+│       ├── experiment_17
+│       │   └── events.out.tfevents.1751384068.ryzen-pc.118629.0
+│       ├── experiment_18
+│       │   └── events.out.tfevents.1751385059.ryzen-pc.126020.0
+│       ├── experiment_19
+│       │   └── events.out.tfevents.1751385130.ryzen-pc.126633.0
+│       ├── experiment_2
+│       │   └── events.out.tfevents.1751291012.ryzen-pc.38751.0
+│       ├── experiment_20
+│       │   └── events.out.tfevents.1751385584.ryzen-pc.130106.0
+│       ├── experiment_21
+│       │   └── events.out.tfevents.1751385658.ryzen-pc.130775.0
+│       ├── experiment_22
+│       │   └── events.out.tfevents.1751385748.ryzen-pc.131551.0
+│       ├── experiment_23
+│       │   └── events.out.tfevents.1751386012.ryzen-pc.133667.0
+│       ├── experiment_24
+│       │   └── events.out.tfevents.1751386733.ryzen-pc.138947.0
+│       ├── experiment_25
+│       │   └── events.out.tfevents.1751386808.ryzen-pc.139634.0
+│       ├── experiment_26
+│       │   └── events.out.tfevents.1751387139.ryzen-pc.142231.0
+│       ├── experiment_27
+│       │   └── events.out.tfevents.1751387211.ryzen-pc.142802.0
+│       ├── experiment_28
+│       │   └── events.out.tfevents.1751388556.ryzen-pc.153312.0
+│       ├── experiment_29
+│       │   └── events.out.tfevents.1751388652.ryzen-pc.154185.0
+│       ├── experiment_3
+│       │   └── events.out.tfevents.1751291129.ryzen-pc.39030.0
+│       ├── experiment_30
+│       │   └── events.out.tfevents.1751388894.ryzen-pc.156082.0
+│       ├── experiment_31
+│       │   └── events.out.tfevents.1751388992.ryzen-pc.156905.0
+│       ├── experiment_32
+│       │   └── events.out.tfevents.1751389071.ryzen-pc.157600.0
+│       ├── experiment_33
+│       │   └── events.out.tfevents.1751389179.ryzen-pc.158530.0
+│       ├── experiment_34
+│       │   └── events.out.tfevents.1751633919.ryzen-pc.86604.0
+│       ├── experiment_35
+│       │   └── events.out.tfevents.1751634622.ryzen-pc.87840.0
+│       ├── experiment_36
+│       │   └── events.out.tfevents.1751634991.ryzen-pc.88854.0
+│       ├── experiment_37
+│       │   └── events.out.tfevents.1751636146.ryzen-pc.91758.0
+│       ├── experiment_38
+│       │   └── events.out.tfevents.1751638271.ryzen-pc.95494.0
+│       ├── experiment_39
+│       │   └── events.out.tfevents.1751638481.ryzen-pc.95987.0
+│       ├── experiment_4
+│       │   └── events.out.tfevents.1751291687.ryzen-pc.39998.0
+│       ├── experiment_40
+│       │   └── events.out.tfevents.1751639632.ryzen-pc.98632.0
+│       ├── experiment_41
+│       │   └── events.out.tfevents.1751640225.ryzen-pc.99659.0
+│       ├── experiment_42
+│       │   └── events.out.tfevents.1751890587.ryzen-pc.221952.0
+│       ├── experiment_5
+│       │   └── events.out.tfevents.1751291795.ryzen-pc.40238.0
+│       ├── experiment_6
+│       │   └── events.out.tfevents.1751291840.ryzen-pc.40422.0
+│       ├── experiment_7
+│       │   └── events.out.tfevents.1751296308.ryzen-pc.48706.0
+│       ├── experiment_8
+│       │   └── events.out.tfevents.1751296471.ryzen-pc.49310.0
+│       ├── experiment_9
+│       │   └── events.out.tfevents.1751296590.ryzen-pc.49607.0
+│       └── experiment_checkpoints
+├── model.onnx
+├── model.zip
+├── project.godot
+├── Python_training
+│   ├── clean_rl_example.py
+│   ├── clean_rl_pqn_example.py
+│   ├── rllib_config.yaml
+│   ├── rllib_example.py
+│   ├── sample_factory_example.py
+│   ├── sb3_imitation.py
+│   ├── stable_baselines3_example.py
+│   └── stable_baselines3_hp_tuning.py
+├── README.md
+├── Scenes
+│   ├── Game.gd
+│   ├── Game.gd.uid
+│   ├── Game.tscn
+│   ├── Map_lib_2.tres
+│   ├── map_library.tscn
+│   ├── Mappa_rettilineo1.tscn
+│   └── train.tscn
+└── script_templates
+    └── AIController
+        ├── controller_template.gd
+        └── controller_template.gd.uid
+
+83 directories, 707 files
