@@ -112,8 +112,7 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 @onready var spawn_point: Node3D = $"../SpawnPoint"
 
 
-# -------------------------------------------------------------------
-
+# --------- Parametri macchina---------------- # 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
 var veh_speed : float # Displays Vehicle speed, not very accurate but can be adjusted below
 const speed_modifier : float = 2.8 # Modifies actuall speed to be more accurate on speed o metter
@@ -121,23 +120,24 @@ var gear : int = 0 # Displays current gear based on gear_ratio
 var can_reset : bool = true # Switch to allow player to reset vehicle and set cooldown to prevent spamming it
 var energy : float # Variable in which we store vehicle energy or fuel and exports it to progress bar in UI scene
 # var camera_scene : = preload("res://Advanced Vehicle Controller/Scenes/cam_holder.tscn").instantiate() # We Instantiate our vehicle main camera and add it to our vehicle as a child node
-var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.tscn").instantiate() # We Instantiate our Minimap Scene and add it to our vehicle as a child node, this will create camera above our car and add necessary markers to id also adds smal display for our minimap
+# var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.tscn").instantiate() # We Instantiate our Minimap Scene and add it to our vehicle as a child node, this will create camera above our car and add necessary markers to id also adds smal display for our minimap
 
 # --------------- Setup Agente RL ------------ #
 var rays = []
 var ray_length = 50.0
+var checkpoints = []
 
 func reset():
 	self.respawn_vehicle_at_spawn_point()
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	reset_checkpoint()
 	# ai_controller_3d.reset()
 	# n_steps = 0
 
 # ---------------------- #
 # Everything that needs to be set when our car is initiated
 func _ready() -> void: # Tipo l'init
-
 	if allow_color_change and veh_mesh.get_surface_override_material(material_id): # If player is allowed to change colour of this specific vehicle
 		veh_mesh.get_surface_override_material(material_id).albedo_color = veh_color # We get our material that controlls vehicle color and change its albed to our albedo value
 	
@@ -147,15 +147,16 @@ func _ready() -> void: # Tipo l'init
 		# otherwise camera will not be attached
 		energy = max_energy # We set vehicle energy to its max limit soo it is full
 		# Ui.get_node("ProgressBar").max_value = max_energy
+		
 		# self.add_child(camera_scene) # Adds preloaded and instantiated camera scene to our car
-		self.add_child(minimap) # Adds Minimap to the vehicle we controll
+		# self.add_child(minimap) # Adds Minimap to the vehicle we controll
 		engine_sound.playing = false
 		
 		for x in all_wheels: # Sets the default grip for all the wheels that are in variable
 				x.wheel_friction_slip = wheel_grip
 		
 		ai_controller_3d.init(self)
-		ai_controller_3d.set_max_step(3000)
+		ai_controller_3d.set_max_step(5000)
 	
 		rays = ray_cast_sensor_3d.rays
 
@@ -397,7 +398,6 @@ func _physics_process(delta: float) -> void:
 
 # -------- #
 
-	
 func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		self.set_linear_velocity(Vector3.ZERO)
@@ -470,21 +470,31 @@ func _get_raycast_type(ray: RayCast3D):
 	
 	
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
-func _on_target_body_entered(body: Node3D) -> void:
-	if body.name == veh_name: 
-		print("Target!")
-		ai_controller_3d.reward += 100 # se è la macchina assegno il reward
-		ai_controller_3d.done = true
-		self.respawn_vehicle_at_spawn_point()
-
-func _on_dx_body_entered(body: Node3D) -> void:
-	if body.name == veh_name: 
-		print("Wall :(")
-		ai_controller_3d.reward += -5 # se è la macchina assegno il reward
-		ai_controller_3d.reset()
+func passed_goal():
+	""" Funzione che viene attivata quando si passa il traguardo """
+	print("Target!")
+	ai_controller_3d.reward += 100 # se è la macchina assegno il reward
+	ai_controller_3d.done = true
+	self.respawn_vehicle_at_spawn_point()
+	self.reset_checkpoint()
 
 
 
+func passed_checkpoint(id):
+	""" Funzione che viene attivata quando si passa un checkpoint """
+	if not (id in checkpoints):
+		print("check", id)
+		ai_controller_3d.reward += 20
+		checkpoints.append(id)
+		
+func reset_checkpoint():
+	checkpoints = []
+	
+# colpisco il muro
+func hit_obstacle() -> void:
+	ai_controller_3d.reward += -5 # se è la macchina assegno il reward
+	ai_controller_3d.reset()
+	
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
 func _apply_torque() -> void:
