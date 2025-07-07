@@ -1,13 +1,52 @@
-[gd_scene load_steps=3 format=3 uid="uid://dewlcyk2bc3fl"]
+[gd_scene load_steps=4 format=3 uid="uid://dewlcyk2bc3fl"]
 
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="1_pkyfe"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_0hk28"]
 [ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Game.tscn" id="2_nxpru"]
 
 [node name="Train" type="Node3D"]
+
+[node name="Game" parent="." instance=ExtResource("2_nxpru")]
+
+[node name="Game2" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, 0)
+
+[node name="Game3" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, 0)
+
+[node name="Game4" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 0)
+
+[node name="Game5" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 85)
+
+[node name="Game6" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, 85)
+
+[node name="Game7" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, 85)
+
+[node name="Game8" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 85)
+
+[node name="Game9" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 170)
+
+[node name="Game10" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86, 0, 170)
+
+[node name="Game11" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43, 0, 170)
+
+[node name="Game12" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43, 0, 170)
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-4.35451e-08, -0.999461, -0.0328237, -3.8097e-09, -0.0328237, 0.999461, -1, 4.36466e-08, -2.37834e-09, -41, 118.129, -18)
+current = true
+script = ExtResource("2_0hk28")
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("1_pkyfe")
 speed_up = 3.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
-
-[node name="Game" parent="." instance=ExtResource("2_nxpru")]

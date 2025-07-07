@@ -16,7 +16,6 @@ transform = Transform3D(-1, 8.3791e-09, -8.70203e-08, 0, 0.995396, 0.0958458, 8.
 
 [node name="P_Cam" type="Camera3D" parent="Cam_Holder/Cam_Pose1"]
 cull_mask = 1048063
-current = true
 
 [node name="Cam_Pose2" type="Marker3D" parent="Cam_Holder"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 1.42813, -3.31354)

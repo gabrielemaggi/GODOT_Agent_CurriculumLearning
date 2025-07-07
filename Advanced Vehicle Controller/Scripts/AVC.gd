@@ -51,7 +51,6 @@ class_name AVC
 # NOTE: Setup for shifter and steering wheel is not provided since it is individual to ones devices!
 #////////////////////////////////////////////////////////////////////////////////////////////////#
 
-
 @export_group("Vehicle settings")
 @export var veh_name : String # Sets vehicle name. Treat it as ID for custom body mods and decals. It is not necessary to use but makes it easier to restrict exclusive mods or decals for specific vehicle so they don't look missplaced
 @export var is_current_veh : bool = false # Sets vehicle to be the current vehicle, sets camera and allow player to controll vehicle that has this checked on, works similar to the car swith in Need For Speed Mostwanted from 2012
@@ -113,7 +112,6 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 @onready var spawn_point: Node3D = $"../SpawnPoint"
 
 
-
 # -------------------------------------------------------------------
 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
@@ -122,10 +120,10 @@ const speed_modifier : float = 2.8 # Modifies actuall speed to be more accurate 
 var gear : int = 0 # Displays current gear based on gear_ratio
 var can_reset : bool = true # Switch to allow player to reset vehicle and set cooldown to prevent spamming it
 var energy : float # Variable in which we store vehicle energy or fuel and exports it to progress bar in UI scene
-var camera_scene : = preload("res://Advanced Vehicle Controller/Scenes/cam_holder.tscn").instantiate() # We Instantiate our vehicle main camera and add it to our vehicle as a child node
+# var camera_scene : = preload("res://Advanced Vehicle Controller/Scenes/cam_holder.tscn").instantiate() # We Instantiate our vehicle main camera and add it to our vehicle as a child node
 var minimap : = preload("res://Advanced Vehicle Controller/Scenes/MinimapCamera.tscn").instantiate() # We Instantiate our Minimap Scene and add it to our vehicle as a child node, this will create camera above our car and add necessary markers to id also adds smal display for our minimap
 
-# --- Setup Agente RL --- #
+# --------------- Setup Agente RL ------------ #
 var rays = []
 var ray_length = 50.0
 
@@ -133,11 +131,8 @@ func reset():
 	self.respawn_vehicle_at_spawn_point()
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
-	ai_controller_3d.reset()
-	# GameManager.reset_waypoints(self)
-	# best_goal_distance = position.distance_to(GameManager.get_next_waypoint(self).position)
-	
-	
+	# ai_controller_3d.reset()
+	# n_steps = 0
 
 # ---------------------- #
 # Everything that needs to be set when our car is initiated
@@ -152,7 +147,7 @@ func _ready() -> void: # Tipo l'init
 		# otherwise camera will not be attached
 		energy = max_energy # We set vehicle energy to its max limit soo it is full
 		# Ui.get_node("ProgressBar").max_value = max_energy
-		self.add_child(camera_scene) # Adds preloaded and instantiated camera scene to our car
+		# self.add_child(camera_scene) # Adds preloaded and instantiated camera scene to our car
 		self.add_child(minimap) # Adds Minimap to the vehicle we controll
 		engine_sound.playing = false
 		
@@ -160,23 +155,22 @@ func _ready() -> void: # Tipo l'init
 				x.wheel_friction_slip = wheel_grip
 		
 		ai_controller_3d.init(self)
-		ai_controller_3d.set_reset_after(3000)
+		ai_controller_3d.set_max_step(3000)
+	
 		rays = ray_cast_sensor_3d.rays
-
 
 
 # Everything that is triggered on Physical CPU Ticks
 func _physics_process(delta: float) -> void:
+	
+	ai_controller_3d.reward += -0.000001 # con -0.1 si suicida troppo
 	
 	var speed # Our Speed variable reference
 	var rpm # RPM reference
 	var rpm_calclated # Calculated RPM reference
 	acceleration = 0.0 # We will be setting acceleration to 0.0 on every physical tick just in case
 	
-
 	
-	#//////////////////////////////////////////////////////////////////////////////////////////////#
-
 	# Applies basic controlls and displays informations of currently driveable vehicle
 	# if vehicle is not selected as main one then it will not provide any info for player
 	# also player will not be able to controll it
@@ -192,21 +186,19 @@ func _physics_process(delta: float) -> void:
 			movement = Input.get_axis("Right", "Left")
 			acceleration = Input.get_axis("Brake", "Acceleration") 
 		else:
+			# Ai controller logic
+			ai_controller_3d.check_reset_condition()
+
 			movement = ai_controller_3d.move_action
 			acceleration = ai_controller_3d.accel_action
 		# ---------------------------------------------------- #
 		
 		steering = lerp(steering, movement * 0.4, 5 * delta) # Allows our vehicle to turn. Note: This already supports gamepad!
-		#print(Input.get_axis("Brake", "Acceleration"))
 		# acceleration = Input.get_axis("Brake", "Acceleration") # Allows our car to move forward and reverse. Controller supported!
 		veh_speed = speed * speed_modifier # Gets vehicle velocity and multiplies it to get semi accurate velocity display on speed o meter, adjustable
 		rpm = rpm_wheel.get_rpm() # Gets RPM from our selected wheel
 		rpm_calclated = clamp(rpm, -max_rpm * gear_ratio[gear], max_rpm * gear_ratio[gear]) # Gets our RPM and calculate it to have max negative RPM and positive RPM to limit our geabox and overall power
-		#print("My Steering: " + str(steering))
-		
-		
-		# if !use_energy: # We check if our vehicle uses energy and if not then Hide the bar
-		#	Ui.get_node("ProgressBar").visible = false
+
 		
 		# If we have more energy and our acceleration is not 0.0 then drain energy
 		# We check for acceleration to prevent car from loosing energy when in mid air
@@ -400,8 +392,25 @@ func _physics_process(delta: float) -> void:
 		_apply_torque() # Kicks in the function to apply engine power
 		lights_switch() # Calls our light switch
 		reset_vehicle() # Allows player to reset vehicle if needed
+
+
+
+# -------- #
+
 	
-	
+func respawn_vehicle_at_spawn_point() -> void:
+	if spawn_point:
+		self.set_linear_velocity(Vector3.ZERO)
+		self.set_angular_velocity(Vector3.ZERO)
+		
+		# Teleport the vehicle to the spawn point's position and rotation
+		self.global_transform.origin = spawn_point.global_transform.origin
+		self.global_transform.basis = spawn_point.global_transform.basis
+		
+		print("Vehicle '%s' respawned at spawn point." % veh_name)
+	else:
+		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
+		
 # --------------- FUNZIONI PER LE OSSERVAZIONI DELL'AGENTE ---------------- #
 func get_observation() -> Dictionary: # Façade per l'osservazione
 	return self.calculate_raycasts()
@@ -457,6 +466,9 @@ func _get_raycast_type(ray: RayCast3D):
 		coll = ray.get_collider().get("name")
 	return coll
 	
+	
+	
+	
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
 func _on_target_body_entered(body: Node3D) -> void:
 	if body.name == veh_name: 
@@ -469,8 +481,9 @@ func _on_dx_body_entered(body: Node3D) -> void:
 	if body.name == veh_name: 
 		print("Wall :(")
 		ai_controller_3d.reward += -5 # se è la macchina assegno il reward
-		ai_controller_3d.done = true
-		reset()
+		ai_controller_3d.reset()
+
+
 
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
@@ -519,20 +532,3 @@ func reset_vehicle() -> void:
 func play_tyre_sound() -> void:
 	if tyre_sound.is_playing() == false:
 		tyre_sound.playing = false
-
-#func _unhandled_input(event: InputEvent) -> void: # Debug purpose use only to check what Imput device is in what order
-	#print(Input.get_joy_name(1))
-	#pass
-
-func respawn_vehicle_at_spawn_point() -> void:
-	if spawn_point:
-		self.set_linear_velocity(Vector3.ZERO)
-		self.set_angular_velocity(Vector3.ZERO)
-		
-		# Teleport the vehicle to the spawn point's position and rotation
-		self.global_transform.origin = spawn_point.global_transform.origin
-		self.global_transform.basis = spawn_point.global_transform.basis
-		
-		print("Vehicle '%s' respawned at spawn point." % veh_name)
-	else:
-		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)

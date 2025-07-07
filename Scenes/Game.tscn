@@ -21,13 +21,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.3319, -2.53786, -104.906)
 veh_name = "Muscle Car"
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 25, -19.8398)
+transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, -0.898412, 25, -21.4587)
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0, -92.8996)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -17.6984, 0, -79.9065)
 
 [node name="Traguardo" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.898412, -5, -5.58685)
 
 [node name="Target" type="Area3D" parent="Traguardo"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
@@ -38,9 +38,10 @@ shape = SubResource("BoxShape3D_0xm2m")
 debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Mappa" parent="." instance=ExtResource("4_fgofq")]
-transform = Transform3D(-3.49691e-07, 0, 14.755, 0, 8, 0, -8, 0, -6.44962e-07, 9.02647, -7.75028, -26.9319)
+transform = Transform3D(-1.11901e-07, 0, 10.3285, 0, 8, 0, -2.56, 0, -4.51473e-07, 5.42012, -7.75028, -87.1324)
 
 [node name="InvisibleWall" type="Node3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.898412, 0, -5.58685)
 
 [node name="Dx" type="Area3D" parent="InvisibleWall"]
 

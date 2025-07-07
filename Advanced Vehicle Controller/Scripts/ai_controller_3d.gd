@@ -6,18 +6,21 @@ var accel_action : float = 0.0
 
 @onready var muscle_car: AVC = $".."
 
+func reset():
+	done = true
+	n_steps = 0
+	reward = 0.0
+	needs_reset = false
+	muscle_car.reset()
 
-func _physics_process(delta):
-		# Test di aggiunta reward negativa per ogni tick dove non tocca reward 
-	reward += -0.000001 # con -0.1 si suicida troppo
-	
+func check_reset_condition():
 	n_steps += 1
 	if n_steps > reset_after:
 		print("Reset")
 		reset()
 		
-func set_reset_after(steps: int):
-	reset_after = steps
+func set_max_step(max):
+	reset_after = max
 	
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:

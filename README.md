@@ -14,3 +14,5 @@ This libary provided this following functionaly:
 
 You can find out more about Godot RL agents in our AAAI-2022 Workshop [paper](https://arxiv.org/abs/2112.03636).
 
+Plot dei grafici: tensorboard --logdir ./logs/sb3/<Experiment>
+Run dello script: python Python_training/stable_baselines3_example.py --timesteps=100_000  --resume_model_path=./Models/model.zip --save_model_path=./Models/model.zip
