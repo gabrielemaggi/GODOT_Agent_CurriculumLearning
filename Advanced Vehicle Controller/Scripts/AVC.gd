@@ -126,11 +126,13 @@ var energy : float # Variable in which we store vehicle energy or fuel and expor
 var rays = []
 var ray_length = 50.0
 var checkpoints = []
+var ticks = 0
 
 func reset():
 	self.respawn_vehicle_at_spawn_point()
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
+	ticks = 0
 	reset_checkpoint()
 	# ai_controller_3d.reset()
 	# n_steps = 0
@@ -163,8 +165,14 @@ func _ready() -> void: # Tipo l'init
 
 # Everything that is triggered on Physical CPU Ticks
 func _physics_process(delta: float) -> void:
-	
+	ticks += 1
+	# ---- Fase di calcolo dei rewards ---- #
 	ai_controller_3d.reward += -0.000001 # con -0.1 si suicida troppo
+	
+	if ticks % 50 == 0:
+		ai_controller_3d.reward += computed_bonus_reward()
+		# rint(ai_controller_3d.reward)
+	# ----- #
 	
 	var speed # Our Speed variable reference
 	var rpm # RPM reference
@@ -178,8 +186,7 @@ func _physics_process(delta: float) -> void:
 	if is_current_veh:
 		var velocity_xz = Vector3(linear_velocity.x, 0, linear_velocity.z) # Gets linear velocity of our vehicle in X/Z axis to calculate speed NOTE: We are ignoring Y axis here soo no sound neither speed will be calculated when car will be falling off in Y axis only
 		speed = velocity_xz.length() # Calculates linear velocity of our vehicle to be used in Speed o meter and engine sound
-		# print(Input.get_axis("Right", "Left") * 0.4)
-		# print(ai_controller_3d.heuristic)
+
 		# ----------------- AI AGENT MOVEMENTS -------------- #
 		var movement : float
 		
@@ -234,11 +241,9 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_pressed("Hand Brake"):
 			brake = 3.0
 			engine_force = 0.0
-			
 			# Applies wet_grip value to make car more drifty when applying hand brake
 			for x in wheels:
 				x.wheel_friction_slip = wheel_grip - wet_grip
-			
 		else: # Same as above but sets wheel grip back to default when releasing hand brake
 			for x in all_wheels:
 				x.wheel_friction_slip = wheel_grip
@@ -394,10 +399,7 @@ func _physics_process(delta: float) -> void:
 		lights_switch() # Calls our light switch
 		reset_vehicle() # Allows player to reset vehicle if needed
 
-
-
 # -------- #
-
 func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		self.set_linear_velocity(Vector3.ZERO)
@@ -415,20 +417,6 @@ func respawn_vehicle_at_spawn_point() -> void:
 func get_observation() -> Dictionary: # Façade per l'osservazione
 	return self.calculate_raycasts()
 
-func calculate_raycasts_2() -> Array: 
-	# Calcola per ogni raggio la distanza dall'oggetto in cui collide
-	var result = []
-	for ray in rays:
-		ray.set_enabled(true) # Attiva il raggio
-		ray.force_raycast_update() # forza l'update all'engine
-		var distance = _get_raycast_distance(ray) 
-		# calcola la distanza dall'oggetto
-		result.append(distance)
-		# print(_get_raycast_type(ray))
-		# Aggiungi alla lista delle obs
-		ray.set_enabled(false) # Disattiva il raggio
-	return result
-	
 func calculate_raycasts() -> Dictionary:
 	var result = {"Tipo": [], "Distanze": []}
 	for ray in rays:
@@ -437,21 +425,21 @@ func calculate_raycasts() -> Dictionary:
 		
 		var distance = _get_raycast_distance(ray)
 		var ray_type = _get_raycast_type(ray)
-
+		
 		# var ray_res = {"Tipo": ray_type, "Distanze": distance}
 		if str(ray_type) == "Target":
 			result["Tipo"].append(1)
-		elif  str(ray_type) == "":
+		elif str(ray_type) == "Checkpoint":
+			result["Tipo"].append(2)
+		elif str(ray_type) == "":
 			result["Tipo"].append(0)
 		else:
-			result["Tipo"].append(-1)	
+			result["Tipo"].append(-1)
 			
 		result["Distanze"].append(distance)	
 		ray.set_enabled(false)
-		
 	# print(result)
 	return result
-
 
 func _get_raycast_distance(ray : RayCast3D) -> float : 
 	if !ray.is_colliding():
@@ -464,12 +452,35 @@ func _get_raycast_type(ray: RayCast3D):
 	var coll = ""
 	if ray.is_colliding():
 		coll = ray.get_collider().get("name")
+		if coll == "Checkpoint":
+			# Se c'è già il checkpoint nella lista è come se non lo vedesse
+			if ray.get_collider().get_id() in checkpoints:
+				return ""
 	return coll
 	
-	
-	
-	
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
+func computed_bonus_reward():
+	var o = get_observation() # Assume this returns a dictionary with "Tipo" and "Distanze"
+	var reward = 0.0
+	
+	var tipo = o["Tipo"]
+	var distanze = o["Distanze"]
+
+	for i in range(tipo.size()):
+		var t = tipo[i]
+		var d = distanze[i]
+		
+		if t == 0:
+			continue 
+		#elif t == 1:
+		#	reward += (1.0 - d)
+		elif t == -1:
+			reward -= (1.0 - d)
+		#elif t == 2:
+		#	reward += 0.5 * (1.0 - d)
+	return reward
+	
+	
 func passed_goal():
 	""" Funzione che viene attivata quando si passa il traguardo """
 	print("Target!")
@@ -477,8 +488,6 @@ func passed_goal():
 	ai_controller_3d.done = true
 	self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
-
-
 
 func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """
@@ -493,14 +502,12 @@ func reset_checkpoint():
 # colpisco il muro
 func hit_obstacle() -> void:
 	ai_controller_3d.reward += -5 # se è la macchina assegno il reward
-	ai_controller_3d.reset()
-	
+	# ai_controller_3d.reset()
+
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
 # Here is where we give our car some force
 func _apply_torque() -> void:
-	
 	var torque : float = 0.0 # Default torque just to be safe
-	
 	if acceleration >= 0: # Checks if we are driving forward or reversing
 		# Here is where we multiplying our acceleration by our gear ratio picked by our
 		# current gear and again multiplied by our differential to give cars more power
@@ -508,14 +515,11 @@ func _apply_torque() -> void:
 			torque = acceleration * (gear_ratio[gear] / drain_penalty * differential[gear])
 		else: torque = acceleration * (gear_ratio[gear] * differential[gear]) # Apply normal gear_ratio when having sufficient energy
 		engine_force = torque # We apply our torque to our vehicle engine
-		
 	elif acceleration == -1: # Same as above but we only take our reverse ratio and multiplying it by 50 or whatever
 		torque = acceleration * (reverse_ratio * 50)
 		engine_force = torque
-
 # Our function that will make our front lights ON and OFF 
 func lights_switch() -> void:
-	
 	# Checks if we pressed button then checks if lights are already ON or OFF
 	if Input.is_action_just_pressed("lights"): # Default key: F
 		if front_light.visible == true: # If lights are visible then hide them

@@ -3,6 +3,7 @@ class_name ControllerRL
 
 var move_action : float = 0.0
 var accel_action : float = 0.0
+var step_wout_preward : int = 0
 # _player corrisponde alla muscle_car che sta guidando
 
 func reset():
@@ -10,11 +11,15 @@ func reset():
 	n_steps = 0
 	reward = 0.0
 	needs_reset = false
+	step_wout_preward = 0
 	_player.reset()
 
 func check_reset_condition():
 	n_steps += 1
 	if n_steps > reset_after:
+		print("Reset")
+		reset()
+	if step_wout_preward >= 200:
 		print("Reset")
 		reset()
 		
@@ -36,6 +41,11 @@ func get_obs() -> Dictionary:
 	return {"obs": oss}
 
 func get_reward() -> float:	
+	if reward < 0:
+		step_wout_preward += 1
+	else:
+		step_wout_preward -= 1
+		step_wout_preward = max(0, step_wout_preward)
 	return reward
 	
 func get_action_space() -> Dictionary:

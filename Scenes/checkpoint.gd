@@ -8,5 +8,8 @@ func _ready():
 func set_id(val):
 	id = val
 
+func get_id():
+	return id
+	
 func _on_body_entered(body: AVC) -> void:
 	body.passed_checkpoint(id)

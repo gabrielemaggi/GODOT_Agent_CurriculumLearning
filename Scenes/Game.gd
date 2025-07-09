@@ -1,6 +1,6 @@
 extends Node3D
 
-@export var speed_up = 1
+@export var speed_up = 8
 
 func _ready():
 	Engine.physics_ticks_per_second = speed_up * 60
