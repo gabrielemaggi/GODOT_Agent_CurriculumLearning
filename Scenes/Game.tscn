@@ -1,12 +1,12 @@
 [gd_scene load_steps=12 format=3 uid="uid://c1gjxgl47xcnm"]
 
-[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scenes/Game.gd" id="1_kldst"]
-[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Advanced Vehicle Controller/Vehicle/Muscle/Muscle Car.tscn" id="2_b2bpf"]
-[ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scenes/target.gd" id="3_b2bpf"]
+[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scripts/Game.gd" id="1_kldst"]
+[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_b2bpf"]
+[ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_b2bpf"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="3_fgofq"]
-[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Mappa_rettilineo1.tscn" id="4_fgofq"]
-[ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scenes/checkpoint.gd" id="4_kldst"]
-[ext_resource type="Script" uid="uid://icobexr1arfo" path="res://Scenes/wall.gd" id="5_7lihs"]
+[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Maps/Mappa_rettilineo1.tscn" id="4_fgofq"]
+[ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_kldst"]
+[ext_resource type="Script" uid="uid://icobexr1arfo" path="res://Scripts/wall.gd" id="5_7lihs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
 size = Vector3(42.1842, 15, 5)

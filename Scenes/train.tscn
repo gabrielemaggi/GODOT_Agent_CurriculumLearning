@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="1_pkyfe"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_0hk28"]
 [ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Game.tscn" id="2_nxpru"]
-[ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/kloppenheim_06_puresky_2k.hdr" id="4_mcim7"]
+[ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="4_mcim7"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_akv0e"]
 panorama = ExtResource("4_mcim7")
