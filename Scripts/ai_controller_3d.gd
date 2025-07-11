@@ -19,7 +19,7 @@ func check_reset_condition():
 	if n_steps > reset_after:
 		print("Reset")
 		reset()
-	if step_wout_preward >= 200:
+	if step_wout_preward >= Constants.STEP_WITHOUT_REWARD:
 		print("Reset")
 		reset()
 		

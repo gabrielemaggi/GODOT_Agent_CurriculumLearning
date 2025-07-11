@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="1_pkyfe"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_0hk28"]
-[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Game.tscn" id="2_nxpru"]
+[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Game_Rettilineo.tscn" id="2_nxpru"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="4_mcim7"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_akv0e"]
@@ -17,53 +17,53 @@ sky = SubResource("Sky_6m011")
 
 [node name="Train" type="Node3D"]
 
-[node name="Game" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 87)
-
-[node name="Game2" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 87)
-
 [node name="Game3" parent="." instance=ExtResource("2_nxpru")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 285)
 
 [node name="Game4" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, 0, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.992, 0, 285)
 
 [node name="Game5" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -339, 0, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260, 0, 285)
 
 [node name="Game6" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, 0, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -389.992, 0, 285)
 
 [node name="Game7" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -339, 0, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -519, 1, 286)
 
 [node name="Game8" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, 0, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -648.992, 1, 286)
 
 [node name="Game9" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -127, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -779, 1, 286)
 
 [node name="Game10" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, -127, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -908.992, 1, 286)
 
 [node name="Game11" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -127, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -110, 285)
 
 [node name="Game12" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 169, -127, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.992, -110, 285)
 
 [node name="Game13" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -339, -127, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -260, -110, 285)
 
 [node name="Game14" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, -127, 87)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -389.992, -110, 285)
 
 [node name="Game15" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -339, -127, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -519, -109, 286)
 
 [node name="Game16" parent="." instance=ExtResource("2_nxpru")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -170, -127, 285)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -648.992, -109, 286)
+
+[node name="Game17" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -779, -109, 286)
+
+[node name="Game18" parent="." instance=ExtResource("2_nxpru")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -908.992, -109, 286)
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("1_pkyfe")
@@ -74,7 +74,7 @@ metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 environment = SubResource("Environment_i3m7v")
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
-transform = Transform3D(-1, 8.44439e-08, -2.26267e-08, 0, 0.258819, 0.965926, 8.74228e-08, 0.965926, -0.258819, 0, 71, 0)
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, -507.432, 237.618, 0)
 current = true
 script = ExtResource("2_0hk28")
 metadata/_custom_type_script = "uid://drxp7g5halctp"

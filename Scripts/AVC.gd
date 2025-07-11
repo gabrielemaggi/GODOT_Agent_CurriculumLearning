@@ -162,7 +162,7 @@ func _ready() -> void: # Tipo l'init
 func _physics_process(delta: float) -> void:
 	ticks += 1
 	# ---- Fase di calcolo dei rewards ---- #
-	ai_controller_3d.reward += -0.000001 # con -0.1 si suicida troppo
+	ai_controller_3d.reward += Constants.TICK_REWARD # con -0.1 si suicida troppo
 	
 	if ticks % 50 == 0:
 		ai_controller_3d.reward += computed_bonus_reward()
@@ -460,16 +460,16 @@ func computed_bonus_reward():
 	
 	var tipo = o["Tipo"]
 	var distanze = o["Distanze"]
-
+	
 	for i in range(tipo.size()):
 		var t = tipo[i]
 		var d = distanze[i]
 		
 		if t == 0:
 			continue 
-
 		elif t == -1:
-			reward -= (1.0 - d)
+			if d > 0.75: # Se troppo vicino al muro tolgo reward
+				reward += Constants.WALL_SEE_REW
 		#elif t == 1:
 		#	reward += (1.0 - d)
 		#elif t == 2:
@@ -480,7 +480,7 @@ func computed_bonus_reward():
 func passed_goal():
 	""" Funzione che viene attivata quando si passa il traguardo """
 	print("Target!")
-	ai_controller_3d.reward += 100 # se è la macchina assegno il reward
+	ai_controller_3d.reward += Constants.REWARD_TARGET # se è la macchina assegno il reward
 	ai_controller_3d.done = true
 	self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
@@ -489,7 +489,7 @@ func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """
 	if not (id in checkpoints):
 		print("check", id)
-		ai_controller_3d.reward += 20
+		ai_controller_3d.reward += Constants.REWARD_CHK
 		checkpoints.append(id)
 		
 func reset_checkpoint():
@@ -497,7 +497,7 @@ func reset_checkpoint():
 	
 # colpisco il muro
 func hit_obstacle() -> void:
-	ai_controller_3d.reward += -5 # se è la macchina assegno il reward
+	ai_controller_3d.reward += Constants.REWARD_HIT_OBS # se è la macchina assegno il reward
 	# ai_controller_3d.reset()
 
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
