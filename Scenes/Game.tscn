@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_b2bpf"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_b2bpf"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="3_fgofq"]
-[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Maps/Mappa_rettilineo1.tscn" id="4_fgofq"]
+[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Maps/Mappa_Rettilineo.tscn" id="4_fgofq"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_kldst"]
 [ext_resource type="Script" uid="uid://icobexr1arfo" path="res://Scripts/wall.gd" id="5_7lihs"]
 
