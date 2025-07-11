@@ -1,0 +1,79 @@
+[gd_scene load_steps=8 format=3 uid="uid://dsj0aeqjdi3hn"]
+
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="2_423l1"]
+[ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="3_7wxxt"]
+[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Game_Curva.tscn" id="4_3nif7"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="4_j1cg3"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_akv0e"]
+panorama = ExtResource("3_7wxxt")
+
+[sub_resource type="Sky" id="Sky_6m011"]
+sky_material = SubResource("PanoramaSkyMaterial_akv0e")
+
+[sub_resource type="Environment" id="Environment_i3m7v"]
+background_mode = 2
+sky = SubResource("Sky_6m011")
+
+[node name="Train" type="Node3D"]
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("2_423l1")
+speed_up = 8.0
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_i3m7v")
+
+[node name="FreeLookCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, -507.432, 237.618, 0)
+current = true
+script = ExtResource("4_j1cg3")
+metadata/_custom_type_script = "uid://drxp7g5halctp"
+
+[node name="GameCurva" parent="." instance=ExtResource("4_3nif7")]
+
+[node name="GameCurva2" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.414, 0, 0)
+
+[node name="GameCurva3" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -429.806, 0, 0)
+
+[node name="GameCurva4" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -644.22, 0, 0)
+
+[node name="GameCurva5" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 173.519)
+
+[node name="GameCurva6" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.414, 0, 173.519)
+
+[node name="GameCurva7" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -429.806, 0, 173.519)
+
+[node name="GameCurva8" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -644.22, 0, 173.519)
+
+[node name="GameCurva9" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -93.9713, 0)
+
+[node name="GameCurva10" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.414, -93.9713, 0)
+
+[node name="GameCurva11" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -429.806, -93.9713, 0)
+
+[node name="GameCurva12" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -644.22, -93.9713, 0)
+
+[node name="GameCurva13" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -93.9713, 173.519)
+
+[node name="GameCurva14" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -214.414, -93.9713, 173.519)
+
+[node name="GameCurva15" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -429.806, -93.9713, 173.519)
+
+[node name="GameCurva16" parent="." instance=ExtResource("4_3nif7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -644.22, -93.9713, 173.519)

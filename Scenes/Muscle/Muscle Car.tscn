@@ -13,7 +13,7 @@ radius = 0.216817
 height = 1.75882
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nocmn"]
-radius = 0.195689
+radius = 0.445665
 height = 1.6612
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dxqf8"]
@@ -127,7 +127,7 @@ shape = SubResource("CapsuleShape3D_s33aq")
 debug_color = Color(0.893926, 0.000220439, 0.782747, 0.42)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, -0.0928638, -3.39713)
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.00675482, 0.0636843, -3.17783)
 shape = SubResource("CapsuleShape3D_nocmn")
 debug_color = Color(0.852367, 0.000835742, 0.89435, 0.42)
 
