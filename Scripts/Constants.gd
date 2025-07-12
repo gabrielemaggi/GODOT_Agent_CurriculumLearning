@@ -9,3 +9,5 @@ const WALL_SEE_REW = -1
 const REWARD_HIT_OBS = -5
 
 const STEP_WITHOUT_REWARD = 3000
+
+const MAX_STEPS_AGENT = 5000
