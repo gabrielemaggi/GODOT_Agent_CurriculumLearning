@@ -124,6 +124,8 @@ var rays = []
 var ray_length = 50.0
 var checkpoints = []
 var ticks = 0
+signal next_episode
+
 
 func reset():
 	self.respawn_vehicle_at_spawn_point()
@@ -483,6 +485,8 @@ func passed_goal():
 	ai_controller_3d.done = true
 	self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
+	
+	next_episode.emit()
 
 func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """

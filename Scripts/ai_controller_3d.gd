@@ -6,6 +6,7 @@ var accel_action : float = 0.0
 
 var step_wout_preward : int = 0
 
+
 # _player corrisponde alla muscle_car che sta guidando
 func reset():
 	done = true
@@ -66,6 +67,7 @@ func set_action(action) -> void:
 	move_action = clamp(action["move_action"][0], -1.0, 1.0)
 	accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
 
+	
 # -----------------------------------------------------------------------------#
 #-- Methods that can be overridden if needed --#
 

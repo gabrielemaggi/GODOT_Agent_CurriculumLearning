@@ -1,6 +1,7 @@
-[gd_scene load_steps=9 format=3 uid="uid://c2u4ptx1peaa7"]
+[gd_scene load_steps=10 format=3 uid="uid://c2u4ptx1peaa7"]
 
 [ext_resource type="Script" uid="uid://cv63v2ok7uh5h" path="res://Scripts/auto_train.gd" id="1_pqnah"]
+[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/Game_Rettilineo.tscn" id="2_kaqnt"]
 [ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Game_Curva.tscn" id="2_la4i0"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="3_ljerc"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="4_kaqnt"]
@@ -18,7 +19,7 @@ sky = SubResource("Sky_6m011")
 
 [node name="AutoTrain" type="Node3D"]
 script = ExtResource("1_pqnah")
-level = ExtResource("2_la4i0")
+levels = Array[PackedScene]([ExtResource("2_kaqnt"), ExtResource("2_la4i0")])
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("3_ljerc")

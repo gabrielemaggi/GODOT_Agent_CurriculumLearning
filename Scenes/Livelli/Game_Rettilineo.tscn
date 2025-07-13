@@ -18,11 +18,11 @@ size = Vector3(28, 10, 1)
 [node name="Game" type="Node3D"]
 script = ExtResource("1_kldst")
 
-[node name="Muscle Car" parent="." instance=ExtResource("2_b2bpf")]
+[node name="Player" parent="." instance=ExtResource("2_b2bpf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3319, -2.6959, -160.423)
 veh_name = "Muscle Car"
 
-[node name="FreeLookCamera" type="Camera3D" parent="Muscle Car"]
+[node name="FreeLookCamera" type="Camera3D" parent="Player"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
 script = ExtResource("3_fgofq")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
@@ -75,7 +75,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.5, -31)
 shape = SubResource("BoxShape3D_j5yw3")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
-[connection signal="body_entered" from="Traguardo/Target" to="Muscle Car" method="_on_target_body_entered"]
+[connection signal="body_entered" from="Traguardo/Target" to="Player" method="_on_target_body_entered"]
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch2/Checkpoint" to="Checkpoints/Ch2/Checkpoint" method="_on_body_entered"]

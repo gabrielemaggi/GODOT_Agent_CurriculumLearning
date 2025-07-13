@@ -16,13 +16,13 @@ size = Vector3(28, 10, 1)
 
 [node name="GameCurva" type="Node3D"]
 
-[node name="Muscle Car" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_fdm16")]
+[node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_fdm16")]
 transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 16.9324, 5.15858, 10.5706)
 veh_name = "Muscle Car"
 wheels = []
 all_wheels = []
 
-[node name="FreeLookCamera" type="Camera3D" parent="Muscle Car"]
+[node name="FreeLookCamera" type="Camera3D" parent="Player"]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
 script = ExtResource("2_xrvug")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
