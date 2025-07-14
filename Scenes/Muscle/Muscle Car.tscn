@@ -119,6 +119,7 @@ all_wheels = [NodePath("LF_Wheel"), NodePath("RF_Wheel"), NodePath("LB_Wheel"), 
 
 [node name="Area3D" type="Area3D" parent="."]
 transform = Transform3D(1.073, 0, 0, 0, 1.073, 0, 0, 0, 1.073, 0, 0.586597, 1.7552)
+visible = false
 script = ExtResource("2_nocmn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
@@ -185,6 +186,7 @@ suspension_stiffness = 50.0
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Aggiuntive" type="Node3D" parent="."]
+visible = false
 
 [node name="Front_Lights" type="Node3D" parent="Aggiuntive"]
 visible = false

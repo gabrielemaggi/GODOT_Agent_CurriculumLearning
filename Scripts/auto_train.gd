@@ -25,9 +25,10 @@ func connect_player_signal():
 	print("Connected to player signal.")
 
 func set_level():
-	clear_levels()
-	var level = levels[idx]
-	spawn_level_managers(level)
+	if idx < len(levels):
+		clear_levels()
+		var level = levels[idx]
+		spawn_level_managers(level)
 
 func spawn_level_managers(level) -> void:
 	for i in range(batch_size):

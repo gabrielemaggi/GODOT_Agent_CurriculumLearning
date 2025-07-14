@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_q24wy"]
 [ext_resource type="PackedScene" uid="uid://bgtt42ichie7e" path="res://Scenes/Maps/Curva.tscn" id="5_0knf6"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_mpefp"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pfbmk"]
 size = Vector3(42.1842, 15, 5)
@@ -31,7 +31,7 @@ metadata/_custom_type_script = "uid://drxp7g5halctp"
 transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 15.7448, 5.23686, 11.0749)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
-mesh = SubResource("CapsuleMesh_mpefp")
+mesh = SubResource("PlaneMesh_fdm16")
 
 [node name="Traguardo" type="Node3D" parent="."]
 transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.898412, -5, -5.58685)
