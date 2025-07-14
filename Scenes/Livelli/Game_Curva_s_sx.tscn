@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bs6spo2o4sl88"]
+[gd_scene load_steps=9 format=3 uid="uid://bdeir0oaxhdll"]
 
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="1_bly11"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_fxk5y"]
@@ -28,7 +28,7 @@ script = ExtResource("2_fxk5y")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(0.699717, 0, -0.0864731, 0, 1, 0, 0.0199116, 0, 3.03877, -11.3029, 5.23686, -3.13825)
+transform = Transform3D(0.699717, 0, -0.0864731, 0, 1, 0, 0.0199116, 0, 3.03877, -9.8029, 5.23686, -0.43825)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
 transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 7.10543e-15, 0, 1, -1.04538, 0, -0.962015)

@@ -108,6 +108,8 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 # Spawn Point della mappa
 @onready var spawn_point: Node3D = $"../SpawnPoint"
 
+# @onready var Map_path : Path3D = $"../Path3D"
+
 
 # --------- Parametri macchina---------------- # 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
@@ -124,8 +126,7 @@ var rays = []
 var ray_length = 50.0
 var checkpoints = []
 var ticks = 0
-signal next_episode
-
+var tot_ticks = 0
 
 func reset():
 	self.respawn_vehicle_at_spawn_point()
@@ -163,13 +164,21 @@ func _ready() -> void: # Tipo l'init
 func _physics_process(delta: float) -> void:
 	
 	# ---- Fase di calcolo dei rewards ---- #
+	tot_ticks += 1
 	ticks += 1
 	ai_controller_3d.reward += Constants.TICK_REWARD # con -0.1 si suicida troppo
 	
 	if ticks % 50 == 0:
 		# Reward calcolato sulla base dei raggi
 		ai_controller_3d.reward += computed_raysensor_reward()
-
+	
+	
+	if tot_ticks == Constants.CHANGE_MAP:
+		ai_controller_3d.change_map()
+		tot_ticks = 0
+		ai_controller_3d.reset()
+		
+	# calculate_position()
 	# ------------------------------------- #
 	
 	var speed # Our Speed variable reference
@@ -453,7 +462,20 @@ func _get_raycast_type(ray: RayCast3D):
 			if ray.get_collider().get_id() in checkpoints:
 				return ""
 	return coll
-	
+
+# func calculate_position():
+# 	var pos = find_closest_abs_pos(Map_path, self.position)
+#	print("Closest point on path:", pos)
+
+func find_closest_abs_pos(path: Path3D, global_pos: Vector3):
+	var curve: Curve3D = path.curve
+	var path_transform: Transform3D = path.global_transform
+	var local_pos: Vector3 = global_pos * path_transform
+	var offset: float = curve.get_closest_offset(local_pos)
+	var curve_pos: Vector3 = curve.sample_baked(offset, true)
+	curve_pos = path_transform * curve_pos
+	return curve_pos
+
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
 func computed_raysensor_reward():
 	var o = get_observation() # Assume this returns a dictionary with "Tipo" and "Distanze"
@@ -482,11 +504,11 @@ func passed_goal():
 	""" Funzione che viene attivata quando si passa il traguardo """
 	print("Target!")
 	ai_controller_3d.reward += Constants.REWARD_TARGET # se è la macchina assegno il reward
-	ai_controller_3d.done = true
-	self.respawn_vehicle_at_spawn_point()
+	ai_controller_3d.reset()
+	# ai_controller_3d.done = true
+	# self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
 	
-	next_episode.emit()
 
 func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """

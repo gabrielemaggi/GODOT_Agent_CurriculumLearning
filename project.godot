@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Constants="*res://Scripts/Constants.gd"
+GameManager="*res://Scripts/game_manager.gd"
 
 [editor_plugins]
 

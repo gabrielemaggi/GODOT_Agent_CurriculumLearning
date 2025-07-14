@@ -11,7 +11,7 @@ var current_level_idx: int = 0
 ## Called when the node enters the scene tree for the first time
 func _ready():
 	set_current_level()
-
+	
 ## Set current level for every level manager
 func set_current_level() -> void:
 	
@@ -23,6 +23,10 @@ func set_current_level() -> void:
 		current_level = levels_path[current_level_idx].instantiate()
 		add_child(current_level)
 		current_level_idx += 1
+		
 	else:
 		get_tree().quit()
+
+func next_level():
+	set_current_level()
 	

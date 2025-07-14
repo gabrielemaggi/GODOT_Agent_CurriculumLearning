@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://c1gjxgl47xcnm"]
 
-[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scripts/Game.gd" id="1_kldst"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_b2bpf"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_b2bpf"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="3_fgofq"]
 [ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Maps/Mappa_Rettilineo.tscn" id="4_fgofq"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_kldst"]
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="7_mlju2"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_v3mno"]
 
@@ -16,7 +16,6 @@ size = Vector3(42.1842, 15, 5)
 size = Vector3(28, 10, 1)
 
 [node name="Game" type="Node3D"]
-script = ExtResource("1_kldst")
 
 [node name="Player" parent="." instance=ExtResource("2_b2bpf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.3319, -2.6959, -160.423)
@@ -74,6 +73,10 @@ script = ExtResource("4_kldst")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0.5, -31)
 shape = SubResource("BoxShape3D_j5yw3")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("7_mlju2")
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [connection signal="body_entered" from="Traguardo/Target" to="Player" method="_on_target_body_entered"]
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]

@@ -6,6 +6,9 @@ var accel_action : float = 0.0
 
 var step_wout_preward : int = 0
 
+signal next_episode
+
+var last_step = 0
 
 # _player corrisponde alla muscle_car che sta guidando
 func reset():
@@ -18,15 +21,21 @@ func reset():
 
 func check_reset_condition():
 	n_steps += 1
+		
 	if n_steps > Constants.MAX_STEPS_AGENT:
+		reward += Constants.MAX_STEPS_REW
 		print("Reset")
 		reset()
 	if step_wout_preward >= Constants.STEP_WITHOUT_REWARD:
 		print("Reset")
 		reset()
-		
-func set_max_step(max):
-	reset_after = max
+	
+func change_map():
+	print("Emitted")
+	next_episode.emit()
+	
+func set_max_step(M):
+	reset_after = M
 	
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:
@@ -66,6 +75,7 @@ func get_action_space() -> Dictionary:
 func set_action(action) -> void:	
 	move_action = clamp(action["move_action"][0], -1.0, 1.0)
 	accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
+
 
 	
 # -----------------------------------------------------------------------------#

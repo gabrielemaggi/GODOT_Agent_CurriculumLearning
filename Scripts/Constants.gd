@@ -9,7 +9,11 @@ const TICK_REWARD = -0.000001
 const WALL_SEE_REW = -1
 const REWARD_HIT_OBS = -5
 
+const MAX_STEPS_REW = -50
+
 # Costanti di settaggio
 const STEP_WITHOUT_REWARD = 2000
 const MAX_STEPS_AGENT = 5000
-const LEVEL_BATCH_SIZE = 10
+const LEVEL_BATCH_SIZE = 1
+
+const CHANGE_MAP = 1000

@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://deb2ub1yll55u"]
+[gd_scene load_steps=10 format=3 uid="uid://hnsltcxvmiym"]
 
 [ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scripts/Game.gd" id="1_jbr2v"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_3lpsp"]
@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bl2fyucmaj66p" path="res://Scenes/Maps/Curva_s_dx.tscn" id="6_jbr2v"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="6_wedic"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_v3mno"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_qsetk"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
 size = Vector3(15.6314, 15, 5)
@@ -28,11 +28,11 @@ script = ExtResource("3_3inkx")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 3.04, 64.994, 5.38225, 62.4804)
+transform = Transform3D(9.17939e-08, 0, -3.04, 0, 1, 0, 0.7, 0, 3.98648e-07, 60.994, 5.08225, 62.4804)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.134499, -1.37905, -0.0551968)
-mesh = SubResource("CapsuleMesh_v3mno")
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0.134003, 0, -0.0550003)
+mesh = SubResource("PlaneMesh_qsetk")
 
 [node name="Traguardo" type="Node3D" parent="."]
 transform = Transform3D(2.64, 0, 0, 0, 1, 0, 0, 0, 0.8, 36.5607, -5.74164, -57.7251)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dh27st6mf357t"]
+[gd_scene load_steps=9 format=3 uid="uid://qwqba237rmhk"]
 
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="1_wwepd"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_fkfjy"]
@@ -17,7 +17,7 @@ size = Vector3(55.1416, 10, 1)
 [node name="GameCurva" type="Node3D"]
 
 [node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_wwepd")]
-transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 26.7306, 5.50902, -8.5927)
+transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 26.7306, 5.20902, -8.5927)
 veh_name = "Muscle Car"
 wheels = []
 all_wheels = []
@@ -56,7 +56,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -19)
 script = ExtResource("4_r5xgr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
-transform = Transform3D(0.623088, 0, -0.782152, 0, 1, 0, 0.782152, 0, 0.623088, -14.0568, 9.64581, 10.0976)
+transform = Transform3D(0.688886, 0, -0.72487, 0, 1, 0, 0.72487, 0, 0.688886, -18.5568, 9.64581, 10.0976)
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 

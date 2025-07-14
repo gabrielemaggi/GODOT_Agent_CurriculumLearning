@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bakr3usams8m7"]
+[gd_scene load_steps=11 format=3 uid="uid://bakr3usams8m7"]
 
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="1_fdm16"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_xrvug"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_6di3s"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_q24wy"]
 [ext_resource type="PackedScene" uid="uid://bgtt42ichie7e" path="res://Scenes/Maps/Curva_dx.tscn" id="5_0knf6"]
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="6_xrvug"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
 
@@ -12,20 +13,17 @@
 size = Vector3(42.1842, 15, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
-size = Vector3(28, 10, 1)
+size = Vector3(28, 10, 1.56738)
+
+[sub_resource type="Curve3D" id="Curve3D_fdm16"]
+bake_interval = 5.0
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -13.712, 0, -0.67, 0, 0, 0, 0, 0, 0, -34.211, 0, -1.841, 2.6, 0, 1.6, -2.6, 0, -1.6, -54.3142, -0.0917726, -5.02062, 0, 0, 0, 0, 0, 0, -64.8603, -0.420801, -23.9737, 0, 0, 0, 0, 0, 0, -65.6847, -0.420801, -41.9553, 0, 0, 0, 0, 0, 0, -66.0453, -0.420801, -65.7074),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 8
 
 [node name="GameCurva" type="Node3D"]
-
-[node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_fdm16")]
-transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 16.9324, 5.15858, 10.5706)
-veh_name = "Muscle Car"
-wheels = []
-all_wheels = []
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
-script = ExtResource("2_xrvug")
-metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 15.7448, 5.23686, 11.0749)
@@ -66,12 +64,31 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 14)
 script = ExtResource("4_q24wy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch2/Checkpoint"]
-transform = Transform3D(0.615318, 0, 0.788279, 0, 1, 0, -0.788279, 0, 0.615318, 2.56636, 8.25114, -16.0793)
+transform = Transform3D(0.657257, 0, 0.753666, 0, 1, 0, -0.753666, 0, 0.657257, 1.0326, 8.25114, -16.7972)
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="Curva" parent="." instance=ExtResource("5_0knf6")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3142, 6.39177, 9.42062)
+curve = SubResource("Curve3D_fdm16")
+
+[node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_fdm16")]
+transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 16.9324, 5.15858, 10.5706)
+veh_name = "Muscle Car"
+wheels = []
+all_wheels = []
+
+[node name="FreeLookCamera" type="Camera3D" parent="Player"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
+script = ExtResource("2_xrvug")
+metadata/_custom_type_script = "uid://drxp7g5halctp"
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("6_xrvug")
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
