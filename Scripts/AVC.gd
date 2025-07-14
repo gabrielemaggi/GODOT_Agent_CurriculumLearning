@@ -101,8 +101,10 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 # -------------------------------------------------------------------
 # Quando pronto il controller setta la variabile ai_controller_3d
 @onready var ai_controller_3d: Node3D = $AIController3D
+
 # Obs
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
+
 # Spawn Point della mappa
 @onready var spawn_point: Node3D = $"../SpawnPoint"
 
@@ -122,6 +124,8 @@ var rays = []
 var ray_length = 50.0
 var checkpoints = []
 var ticks = 0
+signal next_episode
+
 
 func reset():
 	self.respawn_vehicle_at_spawn_point()
@@ -143,31 +147,30 @@ func _ready() -> void: # Tipo l'init
 		# then we add it as a child node to our car but only if this is the car we want to drive
 		# otherwise camera will not be attached
 		energy = max_energy # We set vehicle energy to its max limit soo it is full
-		# Ui.get_node("ProgressBar").max_value = max_energy
-		
 		# self.add_child(camera_scene) # Adds preloaded and instantiated camera scene to our car
 		# self.add_child(minimap) # Adds Minimap to the vehicle we controll
 		engine_sound.playing = false
-		
 		for x in all_wheels: # Sets the default grip for all the wheels that are in variable
 				x.wheel_friction_slip = wheel_grip
 		
+		## ------ INIZIALIZZAZIONE AGENTE ----#
 		ai_controller_3d.init(self)
-		ai_controller_3d.set_max_step(5000)
-	
+		# ai_controller_3d.set_max_step()
 		rays = ray_cast_sensor_3d.rays
 
 
 # Everything that is triggered on Physical CPU Ticks
 func _physics_process(delta: float) -> void:
-	ticks += 1
+	
 	# ---- Fase di calcolo dei rewards ---- #
-	ai_controller_3d.reward += -0.000001 # con -0.1 si suicida troppo
+	ticks += 1
+	ai_controller_3d.reward += Constants.TICK_REWARD # con -0.1 si suicida troppo
 	
 	if ticks % 50 == 0:
-		ai_controller_3d.reward += computed_bonus_reward()
-		# rint(ai_controller_3d.reward)
-	# ----- #
+		# Reward calcolato sulla base dei raggi
+		ai_controller_3d.reward += computed_raysensor_reward()
+
+	# ------------------------------------- #
 	
 	var speed # Our Speed variable reference
 	var rpm # RPM reference
@@ -210,8 +213,6 @@ func _physics_process(delta: float) -> void:
 			if acceleration != 0.0:
 				energy -= energy_consumption_rate # We gonna decrease energy by its consumption rate every physical frame we are making our car drive
 		
-		engine_sound.pitch_scale = speed/engine_pitch_modifier + 0.1 # Sets the pitch of our vehicle engine sound based on its velocity
-		
 		#//////////////////////////////////////////////////////////////////////////////////////////#
 		# Applies break instead of reverse gear when Acceleration is negative and RPM's are high.
 		# Also prevents cars from being sling shooted when suddenly pressing reverse button.
@@ -221,8 +222,7 @@ func _physics_process(delta: float) -> void:
 		if acceleration <= -0.11 and rpm_calclated >= 0.00:
 			brake = 2.0
 		else: brake = 0.0
-		
-		
+				
 		#//////////////////////////////////////////////////////////////////////////////////////////#
 		# Checks if our Acceleration is at -0.11 "Just like with brakes" then turns rare lights
 		# ON and if Acceleration is above this value then turns it OFF
@@ -394,13 +394,14 @@ func _physics_process(delta: float) -> void:
 		lights_switch() # Calls our light switch
 		reset_vehicle() # Allows player to reset vehicle if needed
 
-# -------- #
+# ------------------------------------------------------------------------ #
 func respawn_vehicle_at_spawn_point() -> void:
+	"""Funzione che si occupa di respawnare il veicolo nella
+	 posizione definita dal checkpoint"""
 	if spawn_point:
 		self.set_linear_velocity(Vector3.ZERO)
 		self.set_angular_velocity(Vector3.ZERO)
 		
-		# Teleport the vehicle to the spawn point's position and rotation
 		self.global_transform.origin = spawn_point.global_transform.origin
 		self.global_transform.basis = spawn_point.global_transform.basis
 		
@@ -454,22 +455,22 @@ func _get_raycast_type(ray: RayCast3D):
 	return coll
 	
 # --------------- FUNZIONI PER IL REWARD DELL'AGENTE ---------------- #
-func computed_bonus_reward():
+func computed_raysensor_reward():
 	var o = get_observation() # Assume this returns a dictionary with "Tipo" and "Distanze"
 	var reward = 0.0
 	
 	var tipo = o["Tipo"]
 	var distanze = o["Distanze"]
-
+	
 	for i in range(tipo.size()):
 		var t = tipo[i]
 		var d = distanze[i]
 		
 		if t == 0:
 			continue 
-
 		elif t == -1:
-			reward -= (1.0 - d)
+			if d > 0.75: # Se troppo vicino al muro tolgo reward
+				reward += Constants.WALL_SEE_REW
 		#elif t == 1:
 		#	reward += (1.0 - d)
 		#elif t == 2:
@@ -480,16 +481,18 @@ func computed_bonus_reward():
 func passed_goal():
 	""" Funzione che viene attivata quando si passa il traguardo """
 	print("Target!")
-	ai_controller_3d.reward += 100 # se è la macchina assegno il reward
+	ai_controller_3d.reward += Constants.REWARD_TARGET # se è la macchina assegno il reward
 	ai_controller_3d.done = true
 	self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
+	
+	next_episode.emit()
 
 func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """
 	if not (id in checkpoints):
 		print("check", id)
-		ai_controller_3d.reward += 20
+		ai_controller_3d.reward += Constants.REWARD_CHK
 		checkpoints.append(id)
 		
 func reset_checkpoint():
@@ -497,7 +500,7 @@ func reset_checkpoint():
 	
 # colpisco il muro
 func hit_obstacle() -> void:
-	ai_controller_3d.reward += -5 # se è la macchina assegno il reward
+	ai_controller_3d.reward += Constants.REWARD_HIT_OBS # se è la macchina assegno il reward
 	# ai_controller_3d.reset()
 
 # --------------- FUNZIONI UTILI PER MOVIMENTO ---------------- #
@@ -540,5 +543,4 @@ func reset_vehicle() -> void:
 
 # Plays tyre sound when car is sliding and if sound does not play already
 func play_tyre_sound() -> void:
-	if tyre_sound.is_playing() == false:
-		tyre_sound.playing = false
+	pass
