@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_xrvug"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_6di3s"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_q24wy"]
-[ext_resource type="PackedScene" uid="uid://bgtt42ichie7e" path="res://Scenes/Maps/Curva.tscn" id="5_0knf6"]
+[ext_resource type="PackedScene" uid="uid://bgtt42ichie7e" path="res://Scenes/Maps/Curva_dx.tscn" id="5_0knf6"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
 

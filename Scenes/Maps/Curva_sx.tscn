@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://d34i10irrovb"]
+
+[ext_resource type="MeshLibrary" uid="uid://bxrdwsyoges7m" path="res://Assets/Models/Map_lib_2.tres" id="1_ntkk8"]
+
+[node name="CurvaSx" type="Node3D"]
+
+[node name="GridMap2" type="GridMap" parent="."]
+mesh_library = ExtResource("1_ntkk8")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(2, 65534, 4, 1, 65534, 7, 0, 65534, 7, 65535, 65534, 7, 65534, 65534, 7, 65533, 65534, 7, 65532, 65534, 7, 65529, 1, 1441793, 65529, 2, 1441799, 65529, 3, 1441799, 65529, 4, 1441799, 65529, 5, 1441799, 65529, 6, 1441799, 65529, 7, 1441797, 3, 65534, 2, 4, 65534, 2, 5, 65534, 2, 6, 65534, 2, 65529, 8, 1441799, 65529, 9, 1441799, 65529, 10, 1441799)
+}
