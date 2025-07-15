@@ -32,7 +32,6 @@ shape = SubResource("BoxShape3D_pfbmk")
 debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Checkpoints" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Ch1" type="Node3D" parent="Checkpoints"]
 transform = Transform3D(0.812907, 0, -0.582392, 0, 1, 0, 0.582392, 0, 0.812907, -59.303, 7.50013, -3.85415)

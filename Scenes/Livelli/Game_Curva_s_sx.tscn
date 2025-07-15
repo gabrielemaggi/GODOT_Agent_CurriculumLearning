@@ -17,40 +17,36 @@ size = Vector3(31.5551, 10, 1)
 script = ExtResource("1_vs4g3")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(0.699717, 0, -0.0864731, 0, 1, 0, 0.0199116, 0, 3.03877, -9.8029, 5.23686, -0.43825)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 3.04, -40.3821, 5.25979, -46.3658)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 7.10543e-15, 0, 1, -1.04538, 0, -0.962015)
 mesh = SubResource("PlaneMesh_fdm16")
 
 [node name="Traguardo" type="Node3D" parent="."]
-transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.898412, -5, -5.58685)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15.528, 13.3333, 9.81914)
 
 [node name="Target" type="Area3D" parent="Traguardo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 script = ExtResource("3_83exc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
-transform = Transform3D(-0.000436306, 0, 1, 0, 1, 0, -1, 0, -0.000436343, 61.2711, 15.8662, 109.768)
 shape = SubResource("BoxShape3D_pfbmk")
 debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Checkpoints" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.7362, -0.00620079, 4.2859)
 
 [node name="Ch1" type="Node3D" parent="Checkpoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -19)
+transform = Transform3D(0.764708, 0, 0.644377, 0, 1, 0, -0.644377, 0, 0.764708, -30.8555, 8.64748, 1.16043)
 
 [node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
 script = ExtResource("4_tasga")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
-transform = Transform3D(-0.691009, 0, -0.722846, 0, 1, 0, 0.722846, 0, -0.691009, 39.4426, 9.64581, 58.2589)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="CurvaSSx" parent="." instance=ExtResource("5_bly11")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 28.698, 0, 41.629)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]

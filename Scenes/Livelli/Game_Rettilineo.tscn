@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://c1gjxgl47xcnm"]
 
-[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_mlju2"]
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_kch3g"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_b2bpf"]
 [ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Maps/Mappa_Rettilineo.tscn" id="4_fgofq"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_kldst"]
@@ -21,7 +21,7 @@ _data = {
 point_count = 2
 
 [node name="Game" type="Node3D"]
-script = ExtResource("1_mlju2")
+script = ExtResource("1_kch3g")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 3.04, -15.5836, -3.64387, -161.065)
