@@ -36,7 +36,7 @@ debug_color = Color(1, 0, 0.966667, 0.419608)
 [node name="Checkpoints" type="Node3D" parent="."]
 
 [node name="Ch1" type="Node3D" parent="Checkpoints"]
-transform = Transform3D(0.674276, 0, -0.738479, 0, 1, 0, 0.738479, 0, 0.674276, -26.6504, 8.76799, 16.0374)
+transform = Transform3D(0.674276, 0, -0.738479, 0, 1, 0, 0.738479, 0, 0.674276, -31.5193, 8.76799, 18.366)
 
 [node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
 script = ExtResource("5_e44jf")
@@ -47,7 +47,7 @@ shape = SubResource("BoxShape3D_j5yw3")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="Ch2" type="Node3D" parent="Checkpoints"]
-transform = Transform3D(0.485588, 0, -0.874187, 0, 1, 0, 0.874187, 0, 0.485588, -50.9341, 7.56432, 63.7976)
+transform = Transform3D(0.725278, 0, -0.688456, 0, 1, 0, 0.688456, 0, 0.725278, -47.5471, 7.56432, 60.6222)
 
 [node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch2"]
 script = ExtResource("5_e44jf")

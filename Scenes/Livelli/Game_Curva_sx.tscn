@@ -22,7 +22,7 @@ transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 5.32907e-15, 0, 1, 0, 0, 0)
 mesh = SubResource("PlaneMesh_fdm16")
 
 [node name="Traguardo" type="Node3D" parent="."]
-transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -68.1295, 10.5728, 75.2342)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -70.0885, 10.5728, 74.7445)
 
 [node name="Target" type="Area3D" parent="Traguardo"]
 script = ExtResource("3_qe4w1")
