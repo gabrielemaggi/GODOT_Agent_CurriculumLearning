@@ -1,8 +1,5 @@
-[gd_scene load_steps=10 format=3 uid="uid://qwqba237rmhk"]
+[gd_scene load_steps=7 format=3 uid="uid://qwqba237rmhk"]
 
-[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_fkfjy"]
-[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="1_wwepd"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_fkfjy"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_qe4w1"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_r5xgr"]
 [ext_resource type="PackedScene" uid="uid://d34i10irrovb" path="res://Scenes/Maps/Curva_sx.tscn" id="5_wwepd"]
@@ -13,57 +10,43 @@
 size = Vector3(42.1842, 15, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
-size = Vector3(55.1416, 10, 1)
+size = Vector3(34.0049, 10, 1)
 
 [node name="GameCurva" type="Node3D"]
-script = ExtResource("1_fkfjy")
-
-[node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_wwepd")]
-transform = Transform3D(0.0117632, 0, -0.999931, 0, 1, 0, 0.999931, 0, 0.0117632, 26.7306, 5.20902, -8.5927)
-veh_name = "Muscle Car"
-wheels = []
-all_wheels = []
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
-script = ExtResource("2_fkfjy")
-metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 15.7448, 5.23686, -7.70281)
+transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 26.1075, 5.23686, -7.70281)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
-transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 5.32907e-15, 0, 1, -1.04538, 0, -3.195)
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 5.32907e-15, 0, 1, 0, 0, 0)
 mesh = SubResource("PlaneMesh_fdm16")
 
 [node name="Traguardo" type="Node3D" parent="."]
-transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -0.898412, -5, -5.58685)
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 0.8, -68.1295, 10.5728, 75.2342)
 
 [node name="Target" type="Area3D" parent="Traguardo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
 script = ExtResource("3_qe4w1")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -88.9693, 15.2698, 141.008)
 shape = SubResource("BoxShape3D_pfbmk")
 debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Checkpoints" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.7362, -0.00620079, 4.2859)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Ch1" type="Node3D" parent="Checkpoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, -19)
+transform = Transform3D(0.812907, 0, -0.582392, 0, 1, 0, 0.582392, 0, 0.812907, -59.303, 7.50013, -3.85415)
 
 [node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
 script = ExtResource("4_r5xgr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
-transform = Transform3D(0.688886, 0, -0.72487, 0, 1, 0, 0.72487, 0, 0.688886, -18.5568, 9.64581, 10.0976)
+transform = Transform3D(1, 0, -6.55651e-07, 0, 1, 0, 6.55651e-07, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="CurvaSx" parent="." instance=ExtResource("5_wwepd")]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 3.521, 0, 0.783)
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
