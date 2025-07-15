@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://b32hsnsmf7xaw"]
+[gd_scene load_steps=9 format=3 uid="uid://b32hsnsmf7xaw"]
 
 [ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_211fi"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_fvqyf"]
@@ -12,6 +12,13 @@ size = Vector3(43.3838, 15, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
 size = Vector3(29.0275, 10, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_211fi"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.160149, 9.77516e-05, 0.362076, 0, 0, 0, 0, 0, 0, 7.64094, 9.77516e-05, 0.195831, 0, 0, 0, 0, 0, 0, 15.6204, 9.77516e-05, 0.0295944, 0, 0, 0, 0, 0, 0, 20.1089, 9.77516e-05, 0.195831, 0, 0, 0, 0, 0, 0, 36.8991, 9.77516e-05, 0.0295944, 0, 0, 0, 0, 0, 0, 45.2111, 9.77516e-05, -1.96528, 0, 0, 0, 0, 0, 0, 49.3671, 9.77516e-05, -4.45888, 0, 0, 0, 0, 0, 0, 52.6919, 9.77516e-05, -7.11871, 0, 0, 0, 0, 0, 0, 55.6842, 9.77516e-05, -9.94479, 0, 0, 0, 0, 0, 0, 59.674, 9.77516e-05, -14.4333, 0, 0, 0, 0, 0, 0, 61.5026, 9.77516e-05, -18.5893, 0, 0, 0, 0, 0, 0, 62.1676, 9.77516e-05, -23.4102, 0, 0, 0, 0, 0, 0, 62.9988, 9.77516e-05, -28.7299, 0, 0, 0, 0, 0, 0, 65.1599, 9.77516e-05, -34.5483, 0, 0, 0, 0, 0, 0, 67.8197, 9.77516e-05, -40.6991, 0, 0, 0, 0, 0, 0, 71.1445, 9.77516e-05, -46.1851, 0, 0, 0, 0, 0, 0, 74.8018, 9.77516e-05, -50.1748, 0, 0, 0, 0, 0, 0, 81.2851, 9.77516e-05, -53.9983, 0, 0, 0, 0, 0, 0, 88.2672, 9.77516e-05, -56.6582, 0, 0, 0, 0, 0, 0, 94.9168, 9.77516e-05, -58.653, 0, 0, 0, 0, 0, 0, 102.73, 9.77516e-05, -59.8167, 0, 0, 0, 0, 0, 0, 120.684, 9.77516e-05, -59.983),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 22
 
 [node name="GameCurva" type="Node3D"]
 script = ExtResource("1_211fi")
@@ -58,6 +65,10 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="DCurve" parent="." instance=ExtResource("5_xct0e")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.064, 5.1, 69.987)
+curve = SubResource("Curve3D_211fi")
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]

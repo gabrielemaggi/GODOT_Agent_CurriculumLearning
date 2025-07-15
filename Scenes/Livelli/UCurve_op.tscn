@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bptxps5hrr3rm"]
+[gd_scene load_steps=9 format=3 uid="uid://bptxps5hrr3rm"]
 
 [ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_2ra8g"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_uwrn5"]
@@ -12,6 +12,13 @@ size = Vector3(42.1842, 15, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
 size = Vector3(31.0159, 10, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_2ra8g"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.94597, -2.43187e-05, 0.515568, 0, 0, 0, 0, 0, 0, -8.2555, -2.43187e-05, 0.515568, 0, 0, 0, 0, 0, 0, -58.7318, -2.43187e-05, 0.00398064, 0, 0, 0, 0, 0, 0, -64.3593, -2.43187e-05, -1.87183, 0, 0, 0, 0, 0, 0, -68.793, -2.43187e-05, -3.74763, 0, 0, 0, 0, 0, 0, -73.3973, -2.43187e-05, -7.84031, 0, 0, 0, 0, 0, 0, -76.9784, -2.43187e-05, -12.274, 0, 0, 0, 0, 0, 0, -79.5363, -2.43187e-05, -17.5604, 0, 0, 0, 0, 0, 0, -81.5826, -2.43187e-05, -24.5521, 0, 0, 0, 0, 0, 0, -82.9468, -2.43187e-05, -31.7143, 0, 0, 0, 0, 0, 0, -83.4584, -2.43187e-05, -40.0701, 0, 0, 0, 0, 0, 0, -79.8773, -2.43187e-05, -47.4028, 0, 0, 0, 0, 0, 0, -72.033, -2.43187e-05, -53.0303, 0, 0, 0, 0, 0, 0, -64.5298, -2.43187e-05, -57.6345, 0, 0, 0, 0, 0, 0, -56.856, -2.43187e-05, -59.6809, 0, 0, 0, 0, 0, 0, -43.5548, -2.43187e-05, -61.3862, 0, 0, 0, 0, 0, 0, -16.0998, -2.43187e-05, -60.8746, 0, 0, 0, 0, 0, 0, 0.441429, -2.43187e-05, -61.0451),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 18
 
 [node name="GameCurva" type="Node3D"]
 script = ExtResource("1_2ra8g")
@@ -59,6 +66,10 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="UCurve" parent="." instance=ExtResource("5_nq3gt")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.808, 5.1, 20.089)
+curve = SubResource("Curve3D_2ra8g")
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]

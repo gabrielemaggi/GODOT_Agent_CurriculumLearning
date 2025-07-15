@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://c33nyag7qg7mo"]
+[gd_scene load_steps=9 format=3 uid="uid://c33nyag7qg7mo"]
 
 [ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_iqmiu"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_ksgi8"]
@@ -12,6 +12,13 @@ size = Vector3(42.1842, 15, 5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
 size = Vector3(31.0159, 10, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_iqmiu"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -2.59999, -2.43187e-05, 0.214678, 0, 0, 0, 0, 0, 0, -57.3166, -2.43187e-05, -0.580238, 0, 0, 0, 0, 0, 0, -63.2785, -2.43187e-05, -1.64012, 0, 0, 0, 0, 0, 0, -67.518, -2.43187e-05, -3.7599, 0, 0, 0, 0, 0, 0, -74.6722, -2.43187e-05, -7.07204, 0, 0, 0, 0, 0, 0, -78.7793, -2.43187e-05, -9.58927, 0, 0, 0, 0, 0, 0, -81.0316, -2.43187e-05, -13.6963, 0, 0, 0, 0, 0, 0, -83.2838, -2.43187e-05, -19.7907, 0, 0, 0, 0, 0, 0, -84.2112, -2.43187e-05, -27.2099, 0, 0, 0, 0, 0, 0, -84.3437, -2.43187e-05, -35.424, 0, 0, 0, 0, 0, 0, -81.959, -2.43187e-05, -43.6381, 0, 0, 0, 0, 0, 0, -77.1895, -2.43187e-05, -51.5873, 0, 0, 0, 0, 0, 0, -69.217, -2.43187e-05, -56.2491, 0, 0, 0, 0, 0, 0, -62.7267, -2.43187e-05, -59.3397, 0, 0, 0, 0, 0, 0, -52.5276, -2.43187e-05, -60.7305, 0, 0, 0, 0, 0, 0, -43.1012, -2.43187e-05, -61.9667, 0, 0, 0, 0, 0, 0, -0.141468, -2.43187e-05, -62.1213),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 17
 
 [node name="GameCurva" type="Node3D"]
 script = ExtResource("1_iqmiu")
@@ -57,6 +64,10 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
 [node name="UCurve" parent="." instance=ExtResource("5_kqpqa")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.388, 5.1, 20.707)
+curve = SubResource("Curve3D_iqmiu")
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
