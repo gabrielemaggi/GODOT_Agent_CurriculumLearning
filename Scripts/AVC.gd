@@ -106,10 +106,10 @@ enum transmission {automatic, manual} # Enum for transmission. Allows to change 
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
 
 # Spawn Point della mappa
-@onready var spawn_point: Node3D = $"../SpawnPoint"
+# @onready var spawn_point: Node3D = $"../SpawnPoint"
+var spawn_point : Node3D
 
-# @onready var Map_path : Path3D = $"../Path3D"
-
+var game_man: Node3D 
 
 # --------- Parametri macchina---------------- # 
 var acceleration : float # Controlls value of acceleration, range from -1 to 1. Note: this support controllers too!
@@ -142,27 +142,22 @@ func reset():
 func _ready() -> void: # Tipo l'init
 	if allow_color_change and veh_mesh.get_surface_override_material(material_id): # If player is allowed to change colour of this specific vehicle
 		veh_mesh.get_surface_override_material(material_id).albedo_color = veh_color # We get our material that controlls vehicle color and change its albed to our albedo value
+
+	energy = max_energy
+	engine_sound.playing = false
+	for x in all_wheels: 
+			x.wheel_friction_slip = wheel_grip
 	
-	if is_current_veh: # Sets viewport to use provided camera. Read comment on is_current_veh variable to learn more
-		# We preload our scene containing camera and instantiate it
-		# then we add it as a child node to our car but only if this is the car we want to drive
-		# otherwise camera will not be attached
-		energy = max_energy # We set vehicle energy to its max limit soo it is full
-		# self.add_child(camera_scene) # Adds preloaded and instantiated camera scene to our car
-		# self.add_child(minimap) # Adds Minimap to the vehicle we controll
-		engine_sound.playing = false
-		for x in all_wheels: # Sets the default grip for all the wheels that are in variable
-				x.wheel_friction_slip = wheel_grip
-		
-		## ------ INIZIALIZZAZIONE AGENTE ----#
-		ai_controller_3d.init(self)
-		# ai_controller_3d.set_max_step()
-		rays = ray_cast_sensor_3d.rays
+	## ------ INIZIALIZZAZIONE AGENTE ----#
+	ai_controller_3d.init(self)
+	# ai_controller_3d.set_max_step()
+	rays = ray_cast_sensor_3d.rays
+	
 
 
 # Everything that is triggered on Physical CPU Ticks
 func _physics_process(delta: float) -> void:
-	
+	maps_observations()
 	# ---- Fase di calcolo dei rewards ---- #
 	tot_ticks += 1
 	ticks += 1
@@ -414,7 +409,7 @@ func respawn_vehicle_at_spawn_point() -> void:
 		self.global_transform.origin = spawn_point.global_transform.origin
 		self.global_transform.basis = spawn_point.global_transform.basis
 		
-		print("Vehicle '%s' respawned at spawn point." % veh_name)
+		# print("Vehicle '%s' respawned at spawn point." % veh_name)
 	else:
 		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
 		
@@ -463,6 +458,10 @@ func _get_raycast_type(ray: RayCast3D):
 				return ""
 	return coll
 
+func maps_observations():
+	var game_man = get_parent().get_node("Game")
+	return (game_man.map_informations())
+	
 # func calculate_position():
 # 	var pos = find_closest_abs_pos(Map_path, self.position)
 #	print("Closest point on path:", pos)
@@ -506,14 +505,14 @@ func passed_goal():
 	ai_controller_3d.reward += Constants.REWARD_TARGET # se è la macchina assegno il reward
 	ai_controller_3d.reset()
 	# ai_controller_3d.done = true
-	# self.respawn_vehicle_at_spawn_point()
+	self.respawn_vehicle_at_spawn_point()
 	self.reset_checkpoint()
 	
 
 func passed_checkpoint(id):
 	""" Funzione che viene attivata quando si passa un checkpoint """
 	if not (id in checkpoints):
-		print("check", id)
+		# print("check", id)
 		ai_controller_3d.reward += Constants.REWARD_CHK
 		checkpoints.append(id)
 		
@@ -566,3 +565,18 @@ func reset_vehicle() -> void:
 # Plays tyre sound when car is sliding and if sound does not play already
 func play_tyre_sound() -> void:
 	pass
+	
+	
+func plot_tree():
+	var root = get_tree().get_root()
+	_dump_node(root, 0)
+	
+func _dump_node(node: Node, depth: int):
+	var indent = ""
+	for i in range(1, depth):
+		indent = indent + "	"
+	print(indent + "|– " + node.name + " (" + node.get_class() + ")")
+
+	for child in node.get_children():
+		_dump_node(child, depth + 1)	
+	

@@ -10,6 +10,7 @@ signal next_episode
 
 var last_step = 0
 
+var level_idx := 0
 # _player corrisponde alla muscle_car che sta guidando
 func reset():
 	done = true
@@ -24,14 +25,15 @@ func check_reset_condition():
 		
 	if n_steps > Constants.MAX_STEPS_AGENT:
 		reward += Constants.MAX_STEPS_REW
-		print("Reset")
+		# print("Reset")
 		reset()
 	if step_wout_preward >= Constants.STEP_WITHOUT_REWARD:
-		print("Reset")
+		# print("Reset")
 		reset()
 	
 func change_map():
-	print("Emitted")
+	# print("Emitted")
+	level_idx += 1
 	next_episode.emit()
 	
 func set_max_step(M):
@@ -76,7 +78,10 @@ func set_action(action) -> void:
 	move_action = clamp(action["move_action"][0], -1.0, 1.0)
 	accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
 
-
+func get_info() -> Dictionary:
+	if done: 
+		return {"level_index": level_idx}
+	return {}
 	
 # -----------------------------------------------------------------------------#
 #-- Methods that can be overridden if needed --#

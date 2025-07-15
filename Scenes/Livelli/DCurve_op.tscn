@@ -1,7 +1,6 @@
-[gd_scene load_steps=9 format=3 uid="uid://b32hsnsmf7xaw"]
+[gd_scene load_steps=8 format=3 uid="uid://b32hsnsmf7xaw"]
 
-[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="1_xct0e"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="2_m2cml"]
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_211fi"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_fvqyf"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_1kjtq"]
 [ext_resource type="PackedScene" uid="uid://cuk8ab8xhwtoq" path="res://Scenes/Maps/DCurve_op.tscn" id="5_xct0e"]
@@ -15,17 +14,7 @@ size = Vector3(43.3838, 15, 5)
 size = Vector3(29.0275, 10, 1)
 
 [node name="GameCurva" type="Node3D"]
-
-[node name="Player" parent="." node_paths=PackedStringArray("wheels", "all_wheels") instance=ExtResource("1_xct0e")]
-transform = Transform3D(0.0468276, 0, 0.998903, 0, 1, 0, -0.998903, 0, 0.0468276, -97.721, 5.50902, 102.81)
-veh_name = "Muscle Car"
-wheels = []
-all_wheels = []
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
-script = ExtResource("2_m2cml")
-metadata/_custom_type_script = "uid://drxp7g5halctp"
+script = ExtResource("1_211fi")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(0.0199116, 0, 3.03877, 0, 1, 0, -0.699717, 0, 0.086473, -95.873, 5.23686, 103.491)

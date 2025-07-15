@@ -12,14 +12,13 @@ config_version=5
 
 config/name="Gym"
 config/version="0.1"
-run/main_scene="uid://c2u4ptx1peaa7"
+run/main_scene="uid://brp86g4fdh6in"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Constants="*res://Scripts/Constants.gd"
-GameManager="*res://Scripts/game_manager.gd"
 
 [editor_plugins]
 

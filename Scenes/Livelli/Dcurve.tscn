@@ -1,8 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://dpnbhhpgatiuy"]
+[gd_scene load_steps=8 format=3 uid="uid://dpnbhhpgatiuy"]
 
-[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scripts/Game.gd" id="1_lwkkn"]
-[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_0f2cd"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="3_e54vg"]
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_is061"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="4_ghghb"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="5_e44jf"]
 [ext_resource type="PackedScene" uid="uid://4kgju3u5hvcr" path="res://Scenes/Maps/DCurve.tscn" id="6_lwkkn"]
@@ -16,16 +14,7 @@ size = Vector3(14.3806, 15, 5)
 size = Vector3(33.1568, 10, 1)
 
 [node name="Game" type="Node3D"]
-script = ExtResource("1_lwkkn")
-
-[node name="Player" parent="." instance=ExtResource("2_0f2cd")]
-transform = Transform3D(0.10097, 0, -0.994889, 0, 1, 0, 0.994889, 0, 0.10097, 84.692, 5.04906, 5.526)
-veh_name = "Muscle Car"
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
-script = ExtResource("3_e54vg")
-metadata/_custom_type_script = "uid://drxp7g5halctp"
+script = ExtResource("1_is061")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 86.99, 5.2, 5.071)
@@ -73,7 +62,6 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 [node name="DCurve" parent="." instance=ExtResource("6_lwkkn")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 69.057, 0, -5.463)
 
-[connection signal="body_entered" from="Traguardo/Target" to="Player" method="_on_target_body_entered"]
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch2/Checkpoint" to="Checkpoints/Ch2/Checkpoint" method="_on_body_entered"]

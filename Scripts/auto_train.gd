@@ -51,9 +51,9 @@ func spawn_level_managers(level) -> void:
 		level_managers.append(new_level)
 	
 func increment_level():
-	print("Recived")
+	# print("Recived")
 	idx += 1
-	print(idx)
+	# print(idx)
 	set_level()
 
 func clear_levels():

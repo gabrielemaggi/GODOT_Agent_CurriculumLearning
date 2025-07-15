@@ -1,8 +1,6 @@
-[gd_scene load_steps=10 format=3 uid="uid://hnsltcxvmiym"]
+[gd_scene load_steps=8 format=3 uid="uid://hnsltcxvmiym"]
 
-[ext_resource type="Script" uid="uid://b7tegplox6507" path="res://Scripts/Game.gd" id="1_jbr2v"]
-[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="2_3lpsp"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="3_3inkx"]
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_t0q3m"]
 [ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="4_45j3y"]
 [ext_resource type="PackedScene" uid="uid://bl2fyucmaj66p" path="res://Scenes/Maps/Curva_s_dx.tscn" id="6_jbr2v"]
 [ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="6_wedic"]
@@ -16,16 +14,7 @@ size = Vector3(15.6314, 15, 5)
 size = Vector3(38.0444, 10, 1)
 
 [node name="Game" type="Node3D"]
-script = ExtResource("1_jbr2v")
-
-[node name="Player" parent="." instance=ExtResource("2_3lpsp")]
-transform = Transform3D(0.10097, 0, -0.994889, 0, 1, 0, 0.994889, 0, 0.10097, 65.5736, 5.34906, 62.3256)
-veh_name = "Muscle Car"
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player"]
-transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 2.23724, -4.228)
-script = ExtResource("3_3inkx")
-metadata/_custom_type_script = "uid://drxp7g5halctp"
+script = ExtResource("1_t0q3m")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(9.17939e-08, 0, -3.04, 0, 1, 0, 0.7, 0, 3.98648e-07, 60.994, 5.08225, 62.4804)
@@ -63,6 +52,5 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 [node name="CurvaSDx" parent="." instance=ExtResource("6_jbr2v")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 45.259, 0, 50.962)
 
-[connection signal="body_entered" from="Traguardo/Target" to="Player" method="_on_target_body_entered"]
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
 [connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]

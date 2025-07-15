@@ -15,12 +15,12 @@
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ulfpl"]
 panorama = ExtResource("4_kaqnt")
 
-[sub_resource type="Sky" id="Sky_6m011"]
+[sub_resource type="Sky" id="Sky_2ux3h"]
 sky_material = SubResource("PanoramaSkyMaterial_ulfpl")
 
 [sub_resource type="Environment" id="Environment_cjjwq"]
 background_mode = 2
-sky = SubResource("Sky_6m011")
+sky = SubResource("Sky_2ux3h")
 
 [node name="AutoTrain" type="Node3D"]
 script = ExtResource("1_pqnah")
