@@ -61,18 +61,28 @@ func get_obs() -> Dictionary:
 	
 	reward_position = map_sens["pos_traguardo"]
 	# oss.append(player_position)
-	oss.append_array([reward_position.x, reward_position.z])
 	
-	oss.append(map_sens.player_progress_percent / 100.0)	
+	# Posizione player e reward
+	# oss.append_array([_player.global_position.x, _player.global_position.z])
+	# oss.append_array([reward_position.x, reward_position.z])
+	
+	# orientamento reward
+	var goal_vector = (reward_position - _player.global_position).normalized()
+	goal_vector = goal_vector.rotated(Vector3.UP, -rotation.y)
+	oss.append_array([goal_vector.x, goal_vector.y, goal_vector.z])
+	
+	oss.append(_player.veh_speed) # Velocità del veicolo
 	oss.append_array(ray_sens["Tipo"])
 	oss.append_array(ray_sens["Distanze"])
-	# oss.append(_player.veh_speed) # Velocità del veicolo
+	# oss.append(map_sens.player_progress_percent / 100.0)
 	
 	# print(oss)
 	#print(_player.veh_speed)
 	return {"obs": oss}
 
 func get_reward() -> float:	
+	# reward -= _player.global_position.distance_to(reward_position) / 100 # Test distanza euristica del goal
+	
 	if reward < 0:
 		step_wout_preward += 1
 	else:

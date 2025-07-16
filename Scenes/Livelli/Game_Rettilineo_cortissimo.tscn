@@ -1,13 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://chls27ryqt6qb"]
+[gd_scene load_steps=6 format=3 uid="uid://chls27ryqt6qb"]
 
 [ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_lmvbb"]
-[ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="2_30uv3"]
+[ext_resource type="PackedScene" uid="uid://bl6ltxa2xf20y" path="res://Scenes/Livelli/Components/traguardo.tscn" id="2_rm6cn"]
 [ext_resource type="PackedScene" uid="uid://blddntox3iflt" path="res://Scenes/Maps/Mappa_Rettilineo_s.tscn" id="3_rm6cn"]
 
 [sub_resource type="TubeTrailMesh" id="TubeTrailMesh_rm6cn"]
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0xm2m"]
-size = Vector3(20, 27, 5)
 
 [sub_resource type="Curve3D" id="Curve3D_mlju2"]
 _data = {
@@ -26,16 +23,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, -2.9, -112)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("TubeTrailMesh_rm6cn")
 
-[node name="Traguardo" type="Node3D" parent="."]
+[node name="Traguardo" parent="." instance=ExtResource("2_rm6cn")]
 transform = Transform3D(2.64, 0, 0, 0, 1, 0, 0, 0, 0.8, -20, 16, -83)
-
-[node name="Target" type="Area3D" parent="Traguardo"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -12, 0)
-script = ExtResource("2_30uv3")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
-shape = SubResource("BoxShape3D_0xm2m")
-debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Checkpoints" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, -93)
@@ -46,5 +35,3 @@ curve = SubResource("Curve3D_mlju2")
 
 [node name="Node3D" parent="." instance=ExtResource("3_rm6cn")]
 transform = Transform3D(-6.55671e-07, 0, 15, 0, 15, 0, -15, 0, -6.55671e-07, 10, -10, -181)
-
-[connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]

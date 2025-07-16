@@ -5,5 +5,5 @@ func _on_body_entered(body: Node3D) -> void:
 	if body != veich:
 	#	print("boink")
 		veich.hit_obstacle()
-		veich.reset()
+		veich.ai_controller_3d.reset_w_done()
 	# body.hit_obstacle()
