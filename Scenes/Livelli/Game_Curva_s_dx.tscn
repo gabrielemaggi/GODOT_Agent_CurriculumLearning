@@ -24,9 +24,10 @@ point_count = 12
 script = ExtResource("1_t0q3m")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3059, 5.09308, 9.83597)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.3059, 5.09308, 9.83597)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 mesh = SubResource("PlaneMesh_qsetk")
 
 [node name="Traguardo" type="Node3D" parent="."]
@@ -43,7 +44,6 @@ debug_color = Color(1, 0, 0.966667, 0.419608)
 transform = Transform3D(0.520429, 0, 0.853905, 0, 1, 0, -0.853905, 0, 0.520429, -31.7572, 9.63179, 3.14097)
 
 [node name="Ch1" type="Node3D" parent="Checkpoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
 script = ExtResource("6_wedic")

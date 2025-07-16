@@ -15,12 +15,12 @@ size = Vector3(28, 10, 1.56738)
 
 [sub_resource type="Curve3D" id="Curve3D_fdm16"]
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -14.3142, -0.39177, 0.57938, 0, 0, 0, 0, 0, 0, -33.3142, -0.39177, -0.42062, 2.6, 0, 1.6, -2.6, 0, -1.6, -51.3142, -0.39177, -6.42062, 0, 0, 0, 0, 0, 0, -59.3142, -0.39177, -14.4206, 0, 0, 0, 0, 0, 0, -64.3142, -0.39177, -23.4206, 0, 0, 0, 0, 0, 0, -63.3142, -0.39177, -64.4206),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, -3, 0, 0, 0, 0, 0, 0, 0, 0, -14.3142, -0.39177, 0.57938, 0, 0, 0, 0, 0, 0, -33.3142, -0.39177, -0.42062, 2.6, 0, 1.6, -2.6, 0, -1.6, -51.3142, -0.39177, -6.42062, 0, 0, 0, 0, 0, 0, -59.3142, -0.39177, -14.4206, 0, 0, 0, 0, 0, 0, -64.3142, -0.39177, -23.4206, 0, 0, 0, 0, 0, 0, -63.3142, -0.39177, -63.4206),
 "tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0)
 }
 point_count = 8
 
-[node name="GameCurva" type="Node3D"]
+[node name="Game" type="Node3D"]
 script = ExtResource("1_msv8x")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
@@ -41,13 +41,13 @@ debug_color = Color(1, 0, 0.966667, 0.419608)
 
 [node name="Checkpoints" type="Node3D" parent="."]
 
-[node name="Ch2" type="Node3D" parent="Checkpoints"]
+[node name="Ch1" type="Node3D" parent="Checkpoints"]
 transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, -40.8, 9, -1)
 
-[node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch2"]
+[node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
 script = ExtResource("4_q24wy")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch2/Checkpoint"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
@@ -55,8 +55,8 @@ debug_color = Color(0, 0.73098, 0.340381, 0.42)
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 
 [node name="Path3D" type="Path3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3142, 6.39177, 9.42062)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.3142, 7.39177, 9.42062)
 curve = SubResource("Curve3D_fdm16")
 
 [connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
-[connection signal="body_entered" from="Checkpoints/Ch2/Checkpoint" to="Checkpoints/Ch2/Checkpoint" method="_on_body_entered"]
+[connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]

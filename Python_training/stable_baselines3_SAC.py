@@ -12,10 +12,13 @@ from stable_baselines3.common.envs import BitFlippingEnv
 from stable_baselines3.common.callbacks import CheckpointCallback
 from stable_baselines3.common.vec_env.vec_monitor import VecMonitor
 
+from stable_baselines3.common.noise import NormalActionNoise
+
 from godot_rl.core.utils import can_import
 from godot_rl.wrappers.onnx.stable_baselines_export import export_model_as_onnx
 from godot_rl.wrappers.stable_baselines_wrapper import StableBaselinesGodotEnv
 
+import numpy as np
 # To download the env source and binary:
 # 1.  gdrl.env_from_hub -r edbeeching/godot_rl_BallChase
 # 2.  chmod +x examples/godot_rl_BallChase/bin/BallChase.x86_64
@@ -193,12 +196,18 @@ def linear_schedule(initial_value: float) -> Callable[[float], float]:
 model_class = SAC
 
 if args.resume_model_path is None:
-    learning_rate = 0.0003 if not args.linear_lr_schedule else linear_schedule(0.0003)
+    learning_rate = 0.005 if not args.linear_lr_schedule else linear_schedule(0.0003)
+    # Aggiungo un noise alla ricerca delle azioni per evitare plateau
+
+    # n_actions = env.action_space.shape[-1]
+    # action_noise = NormalActionNoise(mean=np.zeros(n_actions), sigma=0.1 * np.ones(n_actions))
 
     model = SAC(
         "MultiInputPolicy",  # or "MlpPolicy" depending on your env
         env,
         learning_rate=learning_rate,
+        # action_noise=action_noise,
+        gamma=0.95,
         tensorboard_log=args.experiment_dir,
         verbose=1
     )

@@ -26,7 +26,6 @@ func __player_percent():
 	var player_pos = player.global_position
 	# Optional: Get offset (distance along the path)
 	
-	
 	var offset = path_node.curve.get_closest_offset(inverse_transform * player_pos)
 	var position = path_node.curve.get_closest_point(inverse_transform * player_pos)
 	var path_length = path_node.curve.get_baked_length()
@@ -36,9 +35,9 @@ func __player_percent():
 	
 func map_informations() -> Dictionary:
 	var info = {
-		"pos_traguardo": inverse_transform * traguardo.global_position,
+		"pos_traguardo": traguardo.global_position,
 		"pos_checkpoint": [],
-		"pos_player": inverse_transform * player.global_position,
+		"pos_player": player.global_position,
 		"player_progress_percent": __player_percent()
 	}
 

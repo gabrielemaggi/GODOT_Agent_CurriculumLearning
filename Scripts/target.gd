@@ -1,7 +1,7 @@
 extends Area3D
 
-func _on_body_entered(body) -> void:
-	if is_instance_of(body, AVC):
+func _on_body_entered(body : Node3D) -> void:
+	if body is AVC:
 		body.passed_goal()
 	
 	

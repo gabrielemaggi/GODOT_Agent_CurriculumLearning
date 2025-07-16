@@ -20,7 +20,7 @@ _data = {
 }
 point_count = 18
 
-[node name="GameCurva" type="Node3D"]
+[node name="Game" type="Node3D"]
 script = ExtResource("1_2ra8g")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
@@ -37,7 +37,6 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 35.007
 script = ExtResource("3_uwrn5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_pfbmk")
 debug_color = Color(1, 0, 0.966667, 0.419608)
 
@@ -50,7 +49,6 @@ transform = Transform3D(-0.449397, 0, -0.893332, 0, 1, 0, 0.893332, 0, -0.449397
 script = ExtResource("4_kklsx")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_ac22q")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 

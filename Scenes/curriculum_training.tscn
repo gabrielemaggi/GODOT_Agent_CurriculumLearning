@@ -1,6 +1,7 @@
-[gd_scene load_steps=15 format=3 uid="uid://brp86g4fdh6in"]
+[gd_scene load_steps=16 format=3 uid="uid://brp86g4fdh6in"]
 
 [ext_resource type="Script" uid="uid://c34n6up6o20yp" path="res://Scripts/curriculum_training.gd" id="1_rqldb"]
+[ext_resource type="PackedScene" uid="uid://chls27ryqt6qb" path="res://Scenes/Livelli/Game_Rettilineo_cortissimo.tscn" id="2_7oyh3"]
 [ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/Game_Rettilineo.tscn" id="2_ro6mu"]
 [ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Game_Curva.tscn" id="3_70aqg"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="4_70aqg"]
@@ -24,7 +25,7 @@ sky = SubResource("Sky_6m011")
 
 [node name="CurriculumTraining" type="Node3D"]
 script = ExtResource("1_rqldb")
-levels_path = Array[PackedScene]([ExtResource("2_ro6mu"), ExtResource("3_70aqg"), ExtResource("4_t62vq"), ExtResource("5_7oyh3"), ExtResource("6_ht3f3"), ExtResource("7_wmvu2")])
+levels_path = Array[PackedScene]([ExtResource("2_7oyh3"), ExtResource("2_ro6mu"), ExtResource("3_70aqg"), ExtResource("4_t62vq"), ExtResource("5_7oyh3"), ExtResource("6_ht3f3"), ExtResource("7_wmvu2")])
 
 [node name="Player" parent="." instance=ExtResource("4_70aqg")]
 
@@ -39,10 +40,3 @@ metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_johke")
-
-[node name="Player2" parent="." instance=ExtResource("4_70aqg")]
-
-[node name="FreeLookCamera" type="Camera3D" parent="Player2"]
-transform = Transform3D(-0.998701, -0.03381, -0.0381233, -0.0475468, 0.887376, 0.458587, 0.0183249, 0.459804, -0.887831, 0.28355, 4.13154, -6.10313)
-script = ExtResource("5_1dweb")
-metadata/_custom_type_script = "uid://drxp7g5halctp"

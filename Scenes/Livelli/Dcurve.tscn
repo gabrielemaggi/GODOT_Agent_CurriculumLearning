@@ -24,7 +24,7 @@ point_count = 25
 script = ExtResource("1_is061")
 
 [node name="SpawnPoint" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6904, 5.10467, 9.31479)
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.6904, 5.10467, 9.31479)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
 mesh = SubResource("PrismMesh_lwkkn")
@@ -49,7 +49,6 @@ transform = Transform3D(0.674276, 0, -0.738479, 0, 1, 0, 0.738479, 0, 0.674276, 
 script = ExtResource("5_e44jf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_j5yw3")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
@@ -60,7 +59,6 @@ transform = Transform3D(0.725278, 0, -0.688456, 0, 1, 0, 0.688456, 0, 0.725278, 
 script = ExtResource("5_e44jf")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch2/Checkpoint"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_j5yw3")
 debug_color = Color(0, 0.73098, 0.340381, 0.42)
 
