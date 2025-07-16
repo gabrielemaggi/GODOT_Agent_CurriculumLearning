@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://brp86g4fdh6in"]
+[gd_scene load_steps=12 format=3 uid="uid://brp86g4fdh6in"]
 
 [ext_resource type="Script" uid="uid://c34n6up6o20yp" path="res://Scripts/curriculum_training.gd" id="1_rqldb"]
 [ext_resource type="PackedScene" uid="uid://chls27ryqt6qb" path="res://Scenes/Livelli/Game_Rettilineo_cortissimo.tscn" id="2_7oyh3"]
 [ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/Game_Rettilineo.tscn" id="2_ro6mu"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="4_70aqg"]
+[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Game_Curva.tscn" id="4_yr5jv"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="5_1dweb"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="5_c8424"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="7_t56eg"]
@@ -20,7 +21,7 @@ sky = SubResource("Sky_6m011")
 
 [node name="CurriculumTraining" type="Node3D"]
 script = ExtResource("1_rqldb")
-levels_path = Array[PackedScene]([ExtResource("2_ro6mu"), ExtResource("2_7oyh3")])
+levels_path = Array[PackedScene]([ExtResource("2_7oyh3"), ExtResource("2_ro6mu"), ExtResource("4_yr5jv")])
 agent_scene = ExtResource("4_70aqg")
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]

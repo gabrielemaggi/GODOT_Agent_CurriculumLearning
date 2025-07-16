@@ -66,23 +66,35 @@ func get_obs() -> Dictionary:
 	# oss.append_array([_player.global_position.x, _player.global_position.z])
 	# oss.append_array([reward_position.x, reward_position.z])
 	
-	# orientamento reward
-	var goal_vector = (reward_position - _player.global_position).normalized()
-	goal_vector = goal_vector.rotated(Vector3.UP, -rotation.y)
-	oss.append_array([goal_vector.x, goal_vector.y, goal_vector.z])
 	
-	oss.append(_player.veh_speed) # Velocità del veicolo
+	# orientamento reward
+	# var goal_vector = (reward_position - _player.global_position).normalized()
+	# goal_vector = goal_vector.rotated(Vector3.UP, -rotation.y)
+	# oss.append_array([goal_vector.x, goal_vector.y, goal_vector.z])
+	
+	# Stato agente e azione precedente
+	# oss.append(_player.veh_speed) # Velocità del veicolo
+	oss.append(clamp(_player.brake / 40.0, -1.0, 1.0))
+	oss.append(clamp(_player.engine_force / 40.0, -1.0, 1.0))
+	oss.append(clamp(_player.steering, -1.0, 1.0))
+	oss.append_array(
+		[
+			clamp(_player.linear_velocity.x / 40.0, -1.0, 1.0),
+			clamp(_player.linear_velocity.y / 40.0, -1.0, 1.0),
+			clamp(_player.linear_velocity.z / 40.0, -1.0, 1.0)
+		]
+	)
+	
 	oss.append_array(ray_sens["Tipo"])
 	oss.append_array(ray_sens["Distanze"])
-	# oss.append(map_sens.player_progress_percent / 100.0)
+	
+	oss.append(int(map_sens.player_progress_percent) / 100)
 	
 	# print(oss)
 	#print(_player.veh_speed)
 	return {"obs": oss}
 
 func get_reward() -> float:	
-	# reward -= _player.global_position.distance_to(reward_position) / 100 # Test distanza euristica del goal
-	
 	if reward < 0:
 		step_wout_preward += 1
 	else:

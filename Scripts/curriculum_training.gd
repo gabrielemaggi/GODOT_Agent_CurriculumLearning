@@ -25,25 +25,20 @@ func _ready():
 	
 	var game_inst = set_current_level()
 	
-	print(game_inst)
+
 	for player in agents:
-		
 		player.current_world = game_inst
-		print(player.current_world)
 		player.respawn_vehicle_at_spawn_point()
 		# var agent = get_node("Player").ai_controller_3d
-		player.ai_controller_3d.next_episode.connect(next_level)
+	agents[0].ai_controller_3d.next_episode.connect(next_level)
 	
 ## Set current level for every level manager
 func set_current_level():
 	clear_levels()
 	if current_level_idx < len(levels_path):
 		current_level = levels_path[current_level_idx].instantiate()
-		
 		# current_level.agents = agents
-		
 		add_child(current_level)
-		current_level_idx += 1
 		for player in agents:
 			player.spawn_point = current_level.find_child("SpawnPoint", true, false)
 		level_managers.append(current_level)
@@ -60,9 +55,11 @@ func clear_levels():
 	level_managers.clear()
 
 func next_level():
+	current_level_idx += 1
 	var game_instance = set_current_level()
 	for player in agents:
 		player.current_world = game_instance
+		player.respawn_vehicle_at_spawn_point()
 
 
 func spawn_agents():

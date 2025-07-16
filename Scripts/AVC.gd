@@ -93,7 +93,6 @@ func _physics_process(delta: float) -> void:
 	
 	
 	var map_obs = maps_observations()
-	
 	tot_ticks += 1
 	ticks += 1
 	ai_controller_3d.reward += Constants.TICK_REWARD
