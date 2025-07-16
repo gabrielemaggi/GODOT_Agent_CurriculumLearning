@@ -59,7 +59,7 @@ func _ready():
 
 
 func _initialize():
-	_get_agents()
+	get_agents()
 	args = _get_args()
 	Engine.physics_ticks_per_second = _get_speedup() * 60  # Replace with function body.
 	Engine.time_scale = _get_speedup() * 1.0
@@ -324,7 +324,9 @@ func _set_agent_mode(agent: Node):
 				agent.control_mode = agent.ControlModes.ONNX_INFERENCE
 
 
-func _get_agents():
+func get_agents():
+	agents_training = []
+	print_debug("Resetted and getted agents")
 	all_agents = get_tree().get_nodes_in_group("AGENT")
 	for agent in all_agents:
 		_set_agent_mode(agent)
@@ -523,13 +525,11 @@ func _reset_agents(agents = all_agents):
 		agent.needs_reset = true
 		#agent.reset()
 
-
 func _get_obs_from_agents(agents: Array = all_agents):
 	var obs = []
 	for agent in agents:
 		obs.append(agent.get_obs())
 	return obs
-
 
 func _get_reward_from_agents(agents: Array = agents_training):
 	var rewards = []

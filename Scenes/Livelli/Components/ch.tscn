@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://b52i7d8x36rgf"]
+
+[ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="1_yoasq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_j5yw3"]
+size = Vector3(28, 10, 1)
+
+[node name="Ch1" type="Node3D"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+
+[node name="Checkpoint" type="Area3D" parent="."]
+collision_mask = 2
+script = ExtResource("1_yoasq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoint"]
+shape = SubResource("BoxShape3D_j5yw3")
+debug_color = Color(0, 0.73098, 0.340381, 0.42)
+
+[connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]

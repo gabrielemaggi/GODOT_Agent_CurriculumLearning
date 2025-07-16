@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c8mak6p63fvav"
+path="res://.godot/imported/Track_Standard_Curve_Widening_5x6.obj-d222acbfb314ed2a110eb492ad8d0de4.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Track_Standard_Curve_Widening_5x6.obj-d222acbfb314ed2a110eb492ad8d0de4.mesh"]
+
+source_file="res://Assets/Kits/modular_racekart_track_collection_hilly_terrain/Track_Standard_Curve_Widening_5x6.obj"
+dest_files=["res://.godot/imported/Track_Standard_Curve_Widening_5x6.obj-d222acbfb314ed2a110eb492ad8d0de4.mesh", "res://.godot/imported/Track_Standard_Curve_Widening_5x6.obj-d222acbfb314ed2a110eb492ad8d0de4.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

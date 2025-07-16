@@ -1,0 +1,73 @@
+[gd_scene load_steps=9 format=3 uid="uid://c33nyag7qg7mo"]
+
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_iqmiu"]
+[ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_ksgi8"]
+[ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_jecrf"]
+[ext_resource type="PackedScene" uid="uid://bkbovuot66hpx" path="res://Scenes/Maps/UCurve_op.tscn" id="5_kqpqa"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pfbmk"]
+size = Vector3(42.1842, 15, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
+size = Vector3(31.0159, 10, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_iqmiu"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -2.59999, -2.43187e-05, 0.214678, 0, 0, 0, 0, 0, 0, -57.3166, -2.43187e-05, -0.580238, 0, 0, 0, 0, 0, 0, -63.2785, -2.43187e-05, -1.64012, 0, 0, 0, 0, 0, 0, -67.518, -2.43187e-05, -3.7599, 0, 0, 0, 0, 0, 0, -74.6722, -2.43187e-05, -7.07204, 0, 0, 0, 0, 0, 0, -78.7793, -2.43187e-05, -9.58927, 0, 0, 0, 0, 0, 0, -81.0316, -2.43187e-05, -13.6963, 0, 0, 0, 0, 0, 0, -83.2838, -2.43187e-05, -19.7907, 0, 0, 0, 0, 0, 0, -84.2112, -2.43187e-05, -27.2099, 0, 0, 0, 0, 0, 0, -84.3437, -2.43187e-05, -35.424, 0, 0, 0, 0, 0, 0, -81.959, -2.43187e-05, -43.6381, 0, 0, 0, 0, 0, 0, -77.1895, -2.43187e-05, -51.5873, 0, 0, 0, 0, 0, 0, -69.217, -2.43187e-05, -56.2491, 0, 0, 0, 0, 0, 0, -62.7267, -2.43187e-05, -59.3397, 0, 0, 0, 0, 0, 0, -52.5276, -2.43187e-05, -60.7305, 0, 0, 0, 0, 0, 0, -43.1012, -2.43187e-05, -61.9667, 0, 0, 0, 0, 0, 0, -0.141468, -2.43187e-05, -62.1213),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 17
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_iqmiu")
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(-0.00592541, 0, -3.03989, 0, 1, 0, 0.699975, 0, -0.0257332, 35.8111, 5.19183, 20.8433)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
+mesh = SubResource("PlaneMesh_fdm16")
+
+[node name="Traguardo" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 35.0064, 11.4103, -40.8124)
+
+[node name="Target" type="Area3D" parent="Traguardo"]
+script = ExtResource("3_ksgi8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
+shape = SubResource("BoxShape3D_pfbmk")
+debug_color = Color(1, 0, 0.966667, 0.419608)
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Ch1" type="Node3D" parent="Checkpoints"]
+transform = Transform3D(0.49066, 0, 0.871351, 0, 1, 0, -0.871351, 0, 0.49066, -35.047, 9.72643, 14.6399)
+
+[node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
+script = ExtResource("4_jecrf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
+shape = SubResource("BoxShape3D_ac22q")
+debug_color = Color(0, 0.73098, 0.340381, 0.42)
+
+[node name="Ch2" type="Node3D" parent="Checkpoints"]
+transform = Transform3D(0.449475, 0, -0.893293, 0, 1, 0, 0.893293, 0, 0.449475, -31.5862, 9.88895, -41.9973)
+
+[node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch2"]
+script = ExtResource("4_jecrf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch2/Checkpoint"]
+shape = SubResource("BoxShape3D_ac22q")
+debug_color = Color(0, 0.73098, 0.340381, 0.42)
+
+[node name="UCurve" parent="." instance=ExtResource("5_kqpqa")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.388, 5.1, 20.707)
+curve = SubResource("Curve3D_iqmiu")
+
+[connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
+[connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
+[connection signal="body_entered" from="Checkpoints/Ch2/Checkpoint" to="Checkpoints/Ch2/Checkpoint" method="_on_body_entered"]

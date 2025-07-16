@@ -1,0 +1,62 @@
+[gd_scene load_steps=9 format=3 uid="uid://bdeir0oaxhdll"]
+
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_vs4g3"]
+[ext_resource type="Script" uid="uid://csslxeplki226" path="res://Scripts/target.gd" id="3_83exc"]
+[ext_resource type="Script" uid="uid://ccxi5m1oc2g65" path="res://Scripts/checkpoint.gd" id="4_tasga"]
+[ext_resource type="PackedScene" uid="uid://cnejo6srix8dk" path="res://Scenes/Maps/Curva_s_sx.tscn" id="5_bly11"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pfbmk"]
+size = Vector3(42.1842, 15, 5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ac22q"]
+size = Vector3(31.5551, 10, 1)
+
+[sub_resource type="Curve3D" id="Curve3D_vs4g3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.0318069, -2.43187e-05, 1.28137, 0, 0, 0, 0, 0, 0, 0.0143013, -2.43187e-05, 38.737, 0, 0, 0, 0, 0, 0, 0.437744, -2.43187e-05, 41.4471, 0, 0, 0, 0, 0, 0, 1.19994, -2.43187e-05, 42.8868, 0, 0, 0, 0, 0, 0, 2.55496, -2.43187e-05, 44.6652, 0, 0, 0, 0, 0, 0, 3.90997, -2.43187e-05, 46.1896, 0, 0, 0, 0, 0, 0, 6.02719, -2.43187e-05, 48.0528, 0, 0, 0, 0, 0, 0, 7.72096, -2.43187e-05, 49.3231, 0, 0, 0, 0, 0, 0, 11.2779, -2.43187e-05, 50.7628, 0, 0, 0, 0, 0, 0, 13.465, -2.43187e-05, 51.849, 0, 0, 0, 0, 0, 0, 16.3454, -2.43187e-05, 52.5403, 0, 0, 0, 0, 0, 0, 20.6085, -2.43187e-05, 53.462, 0, 0, 0, 0, 0, 0, 24.6411, -2.43187e-05, 54.0381, 0, 0, 0, 0, 0, 0, 56.0956, -2.43187e-05, 54.8446),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_vs4g3")
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 3.04, -40.3821, 5.25979, -46.3658)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
+mesh = SubResource("PlaneMesh_fdm16")
+
+[node name="Traguardo" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 15.528, 13.3333, 9.81914)
+
+[node name="Target" type="Area3D" parent="Traguardo"]
+script = ExtResource("3_83exc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Traguardo/Target"]
+shape = SubResource("BoxShape3D_pfbmk")
+debug_color = Color(1, 0, 0.966667, 0.419608)
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Ch1" type="Node3D" parent="Checkpoints"]
+transform = Transform3D(0.764708, 0, 0.644377, 0, 1, 0, -0.644377, 0, 0.764708, -30.8555, 8.64748, 1.16043)
+
+[node name="Checkpoint" type="Area3D" parent="Checkpoints/Ch1"]
+script = ExtResource("4_tasga")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoints/Ch1/Checkpoint"]
+shape = SubResource("BoxShape3D_ac22q")
+debug_color = Color(0, 0.73098, 0.340381, 0.42)
+
+[node name="CurvaSSx" parent="." instance=ExtResource("5_bly11")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.419, 5.1, -44.84)
+curve = SubResource("Curve3D_vs4g3")
+
+[connection signal="body_entered" from="Traguardo/Target" to="Traguardo/Target" method="_on_body_entered"]
+[connection signal="body_entered" from="Checkpoints/Ch1/Checkpoint" to="Checkpoints/Ch1/Checkpoint" method="_on_body_entered"]
