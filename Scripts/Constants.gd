@@ -1,8 +1,8 @@
 extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
-
-const AGENT_NUMBER_TRAIN = 2
+const AGENT_NUMBER_TRAIN = 20
+const MEAN_SUCCESS = 10
 
 # costanti che definiscono il reward
 const REWARD_TARGET = 1
@@ -17,6 +17,6 @@ const MAX_STEPS_REW = -1
 const STEP_WITHOUT_REWARD = 2000
 const MAX_STEPS_AGENT = 5000
 const LEVEL_BATCH_SIZE = 1
-const WALL_DIST_PUNISHMENT = 0.80
+const WALL_DIST_PUNISHMENT = 0.75
 
-const CHANGE_MAP = 2000
+const CHANGE_MAP = 50000

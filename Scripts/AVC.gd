@@ -344,6 +344,7 @@ func computed_raysensor_reward():
 	
 func passed_goal():
 	ai_controller_3d.reward += Constants.REWARD_TARGET
+	ai_controller_3d.has_suceed()
 	ai_controller_3d.reset_w_done()
 	respawn_vehicle_at_spawn_point()
 	reset_checkpoint()

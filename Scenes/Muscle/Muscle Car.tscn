@@ -109,6 +109,8 @@ is_current_veh = true
 veh_mesh = NodePath("Muscle_Car")
 front_light = NodePath("Aggiuntive/Front_Lights")
 rare_lights = NodePath("Aggiuntive/Rare_Lights")
+shifter = true
+max_rpm = 250.0
 rpm_wheel = NodePath("LF_Wheel")
 use_energy = false
 

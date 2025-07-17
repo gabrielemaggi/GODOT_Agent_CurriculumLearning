@@ -65,7 +65,7 @@ parser.add_argument(
 )
 parser.add_argument(
     "--onnx_export_path",
-    default=None,
+    default="./Models/model.onnx",
     type=str,
     help="If included, will export onnx file after training to the path specified.",
 )
@@ -207,6 +207,7 @@ if args.inference:
     for i in range(args.timesteps):
         action, _state = model.predict(obs, deterministic=True)
         obs, reward, done, info = env.step(action)
+
 else:
     learn_arguments = dict(total_timesteps=args.timesteps, tb_log_name=args.experiment_name)
     if args.save_checkpoint_frequency:

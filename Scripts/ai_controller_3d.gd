@@ -9,14 +9,15 @@ var step_wout_preward : int = 0
 signal next_episode
 
 var last_step = 0
-var level_idx := 0
+var level_idx = 0
+
+var success_rate = 0
 
 # ---- STATO DELL'AGENTE ---- #
 var reward_position 
 var checkpoint_position # non utilizzati da implementare disattivazione
 var player_position 
 # --------------------------- #
-
 	
 # _player corrisponde alla muscle_car che sta guidando
 func reset():
@@ -48,9 +49,19 @@ func change_map():
 	level_idx += 1
 	next_episode.emit()
 
-	
 func set_max_step(M):
 	reset_after = M
+
+# ------ Funzioni per cambio mappa -----#
+func has_suceed():
+	success_rate += 1
+	
+func has_failed():
+	success_rate -= 1
+	success_rate = max(success_rate, 0)
+	
+func reset_success():
+	success_rate = 0
 	
 #-- Methods that need implementing using the "extend script" option in Godot --#
 func get_obs() -> Dictionary:

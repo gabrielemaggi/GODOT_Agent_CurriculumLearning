@@ -1,17 +1,14 @@
 extends Node3D
 class_name curriculum_training
-# Thanks to https://github.com/Ruben-2828/RL-Godot-Pedestrian-Simulation/blob/main/docs/user_guide.md
 
 ## List of levels used in curriculum
 @export var levels_path: Array[PackedScene]
-# @onready var player: AVC = $Player
-
 @export var agent_scene: PackedScene
 
 var current_level
 var current_level_idx: int = 0
 var level_managers: Array = []
-
+var ticks = 0
 
 var agents = []
 @export var speed_up = 16
@@ -24,18 +21,34 @@ func _ready():
 	spawn_agents()
 	
 	var game_inst = set_current_level()
-	
 
 	for player in agents:
 		player.current_world = game_inst
 		player.respawn_vehicle_at_spawn_point()
-		# var agent = get_node("Player").ai_controller_3d
-	agents[0].ai_controller_3d.next_episode.connect(next_level)
+		
+	# agents[0].ai_controller_3d.next_episode.connect(next_level)
+
+func _physics_process(delta: float) -> void:
+	ticks += 1
+	if ticks % 60 == 0:
+		check_map_change()
+
+func check_map_change() -> void:
+	var mean_success = 0
+	for player in agents:
+		mean_success += player.ai_controller_3d.success_rate
+	mean_success = mean_success / len(agents)
+	print(mean_success)
+	if (mean_success > Constants.MEAN_SUCCESS):
+		print("next level wooop")
+		mean_success = 0
+		for player in agents:
+			player.ai_controller_3d.reset_success()
+		next_level()
 	
-## Set current level for every level manager
 func set_current_level():
 	clear_levels()
-	if current_level_idx < len(levels_path):
+	if current_level_idx < len(levels_path)-1 :
 		current_level = levels_path[current_level_idx].instantiate()
 		# current_level.agents = agents
 		add_child(current_level)
@@ -60,7 +73,6 @@ func next_level():
 	for player in agents:
 		player.current_world = game_instance
 		player.respawn_vehicle_at_spawn_point()
-
 
 func spawn_agents():
 	for i in range(Constants.AGENT_NUMBER_TRAIN):
