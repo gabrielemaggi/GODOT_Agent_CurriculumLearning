@@ -48,7 +48,7 @@ func check_map_change() -> void:
 	
 func set_current_level():
 	clear_levels()
-	if current_level_idx < len(levels_path)-1 :
+	if current_level_idx < len(levels_path):
 		current_level = levels_path[current_level_idx].instantiate()
 		# current_level.agents = agents
 		add_child(current_level)
