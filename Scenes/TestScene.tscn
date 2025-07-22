@@ -30,7 +30,6 @@ metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("14_837su")
-speed_up = 4.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
