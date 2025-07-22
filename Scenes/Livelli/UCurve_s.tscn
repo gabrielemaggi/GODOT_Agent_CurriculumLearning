@@ -18,7 +18,7 @@ point_count = 17
 script = ExtResource("1_c8bmt")
 
 [node name="Traguardo" parent="." instance=ExtResource("2_eg70a")]
-transform = Transform3D(-1.15398e-07, 0, 0.8, 0, 1, 0, -2.64, 0, -3.49691e-08, 52, 7.8, 31)
+transform = Transform3D(-1.15398e-07, 0, 0.8, 0, 1, 0, -2.64, 0, -3.49691e-08, 52.4, 13.8, 31)
 
 [node name="SpawnPoint" type="Node3D" parent="."]
 transform = Transform3D(-0.00592541, 0, -3.03989, 0, 1, 0, 0.699975, 0, -0.0257332, 52.1111, -5.40817, -29.0567)

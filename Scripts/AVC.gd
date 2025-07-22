@@ -63,7 +63,10 @@ var energy : float
 
 var rays = []
 var ray_length = 10.0
+
 var checkpoints = []
+var n_checkpoints = 0
+
 var ticks = 0
 var tot_ticks = 0
 var current_world
@@ -343,12 +346,18 @@ func computed_raysensor_reward():
 	return reward
 	
 func passed_goal():
-	ai_controller_3d.reward += Constants.REWARD_TARGET
-	ai_controller_3d.has_suceed()
-	ai_controller_3d.reset_w_done()
-	respawn_vehicle_at_spawn_point()
-	reset_checkpoint()
-	
+	# Se la macchina non passa tutti i checkpoints non può passare il traguardo
+	if n_checkpoints == len(checkpoints):
+		ai_controller_3d.reward += Constants.REWARD_TARGET
+		ai_controller_3d.has_suceed()
+		ai_controller_3d.reset_w_done()
+		respawn_vehicle_at_spawn_point()
+		reset_checkpoint()
+	else:
+		respawn_vehicle_at_spawn_point()
+		print("Non hai ancora passato tutti i checkpoint sulla mappa")
+		
+		
 func passed_checkpoint(id):
 	if not (id in checkpoints):
 		ai_controller_3d.reward += Constants.REWARD_CHK

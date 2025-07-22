@@ -54,6 +54,8 @@ func set_current_level():
 		add_child(current_level)
 		for player in agents:
 			player.spawn_point = current_level.find_child("SpawnPoint", true, false)
+			var chs = current_level.find_child("Checkpoints", true, false)
+			player.n_checkpoints = chs.get_child_count()
 		level_managers.append(current_level)
 		
 		return current_level
@@ -68,8 +70,11 @@ func clear_levels():
 	level_managers.clear()
 
 func next_level():
+	# Incremento indice della mappa
 	current_level_idx += 1
+	# Istanzio la mappa
 	var game_instance = set_current_level()
+	# Inizializzo gli agenti
 	for player in agents:
 		player.current_world = game_instance
 		player.respawn_vehicle_at_spawn_point()

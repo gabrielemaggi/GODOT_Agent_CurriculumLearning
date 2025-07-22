@@ -221,11 +221,11 @@ omni_range = 0.16
 omni_attenuation = 0.615
 
 [node name="Car_Engine_Sound" type="AudioStreamPlayer3D" parent="Aggiuntive"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.872211, 1.07921)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.615199, 1.07921)
 stream = SubResource("AudioStreamMP3_6l346")
 
 [node name="Tyre_Squeek_Sound" type="AudioStreamPlayer3D" parent="Aggiuntive"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.245587, -1.04249)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.530914, -1.04249)
 stream = SubResource("AudioStreamMP3_d2atq")
 volume_db = -15.0
 
@@ -243,51 +243,51 @@ cone_height = 30.0
 collide_with_areas = true
 metadata/_custom_type_script = "uid://l72i7x1pa270"
 
-[node name="@RayCast3D@27945" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27400" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-9.10864, 0, 4.12707)
 collide_with_areas = true
 
-[node name="@RayCast3D@27946" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27401" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-8.3748, 0, 5.46467)
 collide_with_areas = true
 
-[node name="@RayCast3D@27947" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27402" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-7.44603, 0, 6.67508)
 collide_with_areas = true
 
-[node name="@RayCast3D@27948" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27403" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-6.34393, 0, 7.7301)
 collide_with_areas = true
 
-[node name="@RayCast3D@27949" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27404" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-5.09417, 0, 8.6052)
 collide_with_areas = true
 
-[node name="@RayCast3D@27950" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27405" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-3.72583, 0, 9.27999)
 collide_with_areas = true
 
-[node name="@RayCast3D@27951" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27406" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-2.27076, 0, 9.73877)
 collide_with_areas = true
 
-[node name="@RayCast3D@27952" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27407" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(-0.76284, 0, 9.97086)
 collide_with_areas = true
 
-[node name="@RayCast3D@27953" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27408" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(0.76284, 0, 9.97086)
 collide_with_areas = true
 
-[node name="@RayCast3D@27954" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27409" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(2.27076, 0, 9.73877)
 collide_with_areas = true
 
-[node name="@RayCast3D@27955" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27410" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(3.72583, 0, 9.27999)
 collide_with_areas = true
 
-[node name="@RayCast3D@27956" type="RayCast3D" parent="RayCastSensor3D"]
+[node name="@RayCast3D@27411" type="RayCast3D" parent="RayCastSensor3D"]
 target_position = Vector3(5.09417, 0, 8.6052)
 collide_with_areas = true
 

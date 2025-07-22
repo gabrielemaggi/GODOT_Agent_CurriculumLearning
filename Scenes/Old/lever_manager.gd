@@ -48,6 +48,7 @@ func load_level(index: int) -> bool:
 func find_player():
 	# Assuming player is directly under level root with name "Player"
 	current_player = current_level.get_node_or_null("Player")
+	
 	if current_player and current_player.has_method("connect_episode_signal"):
 		current_player.connect_episode_signal(self, "_on_episode_complete")
 	else:
