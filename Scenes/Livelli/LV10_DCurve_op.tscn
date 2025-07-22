@@ -26,10 +26,10 @@ mesh = SubResource("PlaneMesh_fdm16")
 [node name="Checkpoints" type="Node3D" parent="."]
 
 [node name="Ch2" parent="Checkpoints" instance=ExtResource("2_211fi")]
-transform = Transform3D(1, 0, -1.73205, 0, 2, 0, 1.73205, 0, 1, -27, 10, 15)
+transform = Transform3D(1.27557, 0.0183118, -1.53975, 0.0361997, 0.799069, 0.0893833, 1.54, -0.0339506, 1.27326, -28, 7.9, 15)
 
 [node name="Ch1" parent="Checkpoints" instance=ExtResource("2_211fi")]
-transform = Transform3D(1.41421, 0, -1.41421, 0, 2, 0, 1.41421, 0, 1.41421, -54, 11, 64)
+transform = Transform3D(1.14978, 0.0163437, -1.6025, 0.00466201, 0.700275, 0.0591667, 1.63274, -0.0135087, 1.12831, -49.7, 7.9, 64)
 
 [node name="DCurve" parent="." instance=ExtResource("5_xct0e")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
@@ -39,4 +39,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -105.064, 5.1, 69.987)
 curve = SubResource("Curve3D_211fi")
 
 [node name="Traguardo" parent="." instance=ExtResource("4_xct0e")]
-transform = Transform3D(-1.15398e-07, 0, 0.8, 0, 1, 0, -2.64, 0, -3.49691e-08, 15, 17, 10)
+transform = Transform3D(-8.65485e-08, 0, 0.8, 0, 0.44, 0, -1.98, 0, -3.49691e-08, 15, 14, 10)
