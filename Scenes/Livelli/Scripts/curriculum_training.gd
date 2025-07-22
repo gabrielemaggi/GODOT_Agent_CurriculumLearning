@@ -18,15 +18,10 @@ func _ready():
 	Engine.physics_ticks_per_second = speed_up * 60
 	Engine.time_scale = speed_up * 1.0
 	
-	spawn_agents()
+	init_agents()
+	spawn_multi_map()
+	# set_current_level()
 	
-	var game_inst = set_current_level()
-
-	for player in agents:
-		player.current_world = game_inst
-		player.respawn_vehicle_at_spawn_point()
-		
-	# agents[0].ai_controller_3d.next_episode.connect(next_level)
 
 func _physics_process(delta: float) -> void:
 	ticks += 1
@@ -38,7 +33,7 @@ func check_map_change() -> void:
 	for player in agents:
 		mean_success += player.ai_controller_3d.success_rate
 	mean_success = mean_success / len(agents)
-	print(mean_success)
+	# print(mean_success)
 	if (mean_success > Constants.MEAN_SUCCESS):
 		print("next level wooop")
 		mean_success = 0
@@ -50,12 +45,10 @@ func set_current_level():
 	clear_levels()
 	if current_level_idx < len(levels_path):
 		current_level = levels_path[current_level_idx].instantiate()
-		# current_level.agents = agents
+		
 		add_child(current_level)
-		for player in agents:
-			player.spawn_point = current_level.find_child("SpawnPoint", true, false)
-			var chs = current_level.find_child("Checkpoints", true, false)
-			player.n_checkpoints = chs.get_child_count()
+		agent_level_spawn(current_level, agents)
+		
 		level_managers.append(current_level)
 		
 		return current_level
@@ -74,14 +67,51 @@ func next_level():
 	current_level_idx += 1
 	# Istanzio la mappa
 	var game_instance = set_current_level()
-	# Inizializzo gli agenti
-	for player in agents:
-		player.current_world = game_instance
-		player.respawn_vehicle_at_spawn_point()
 
-func spawn_agents():
+
+func init_agents():
 	for i in range(Constants.AGENT_NUMBER_TRAIN):
 		var agent = agent_scene.instantiate()
 		add_child(agent)
 		agent.respawn_vehicle_at_spawn_point()
 		agents.append(agent)
+
+
+
+func spawn_multi_map():
+	clear_levels()
+	
+	var y_offset := Constants.LEVEL_Y_BATCH_POSITION 
+	var current_y := 0
+	
+	var num_maps := len(levels_path) - 1
+	var agents_per_map = floor(agents.size() / num_maps)
+	var agent_index := 0	
+	
+	# Istanza dalla 0 alla n mappa spostandole sull'asse y per non interagire
+	for i in range(0, len(levels_path)-1):
+		
+		current_level = levels_path[i].instantiate()
+		add_child(current_level)
+		current_level.position.y = current_y  
+		current_y += y_offset  
+		
+		var map_agents := []
+		for j in range(agents_per_map):
+			if agent_index < agents.size():
+				map_agents.append(agents[agent_index])
+				agent_index += 1
+		
+		agent_level_spawn(current_level, map_agents)
+	
+		level_managers.append(current_level)
+	# Ogni mappa ha N/num_mappe agenti
+	# Inserisci per ogni spawnpoint per ogni N agenti quello relativo alla mappa
+
+func agent_level_spawn(cl, agent_group):
+	for player in agent_group:
+		player.spawn_point = cl.find_child("SpawnPoint", true, false)
+		var chs = cl.find_child("Checkpoints", true, false)
+		player.n_checkpoints = chs.get_child_count()
+		player.current_world = cl
+		player.respawn_vehicle_at_spawn_point()
