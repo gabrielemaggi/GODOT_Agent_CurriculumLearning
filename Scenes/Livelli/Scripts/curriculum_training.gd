@@ -15,13 +15,13 @@ var agents = []
 
 
 var logfile
-## Called when the node enters the scene tree for the first time
+
 func _ready():
 	Engine.physics_ticks_per_second = speed_up * 60
 	Engine.time_scale = speed_up * 1.0
 	
-	var file_path = "res://logs/run_logs/log_game.dat"
-	self.logfile = FileAccess.open(file_path, FileAccess.WRITE_READ)
+	#var file_path = "res://logs/run_logs/log_game.dat"
+	#self.logfile = FileAccess.open(file_path, FileAccess.WRITE_READ)
 		
 	#if not FileAccess.file_exists(file_path):
 	#else:
@@ -41,17 +41,23 @@ func check_map_change() -> void:
 		mean_success += player.ai_controller_3d.success_rate
 	mean_success = mean_success / len(agents)
 	# print(mean_success)
-	if (mean_success > Constants.MEAN_SUCCESS):
-		# print("next level wooop")
-		mean_success = 0
-		for player in agents:
-			player.ai_controller_3d.reset_success()
-		var logstring = "Map Changed to: " + str(self.current_level_idx + 1) + " in " + str(self.ticks) + "\n"
-		next_level()
-		save_to_file(logstring)
+	if not current_level_idx == len(levels_path): # Rimuovi se non serve
+		if (mean_success > Constants.MEAN_SUCCESS):
+			# print("next level wooop")
+			mean_success = 0
+			for player in agents:
+				player.ai_controller_3d.reset_success()
+			var logstring = "Map Changed to: " + str(self.current_level_idx + 1) + " in " + str(self.ticks) + "\n"
+			next_level()
+			# save_to_file(logstring)
+			
+	else: # Rimuovi se non serve
+		if ticks > Constants.LAST_LEVEL_TICKS:
+			get_tree().quit()
 
-func save_to_file(content):
-	self.logfile.store_string(content)
+
+#func save_to_file(content):
+#	self.logfile.store_string(content)
 	
 func set_current_level():
 	clear_levels()

@@ -21,3 +21,6 @@ const WALL_DIST_PUNISHMENT = 0.75
 
 const CHANGE_MAP = 50000
 const LEVEL_Y_BATCH_POSITION = 60
+
+# Durata dell'ultimo livello
+const LAST_LEVEL_TICKS = 10000
