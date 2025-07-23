@@ -237,7 +237,7 @@ volume_db = -15.0
 [node name="AIController3D" type="Node3D" parent="."]
 script = ExtResource("8_d2atq")
 control_mode = 4
-expert_demo_save_path = "res://ImitationLearning/Experts_ex/"
+expert_demo_save_path = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/ImitationLearning/Experts_ex/demo_single_map.json"
 remove_last_episode_key = SubResource("InputEventKey_nocmn")
 action_repeat = 8
 metadata/_custom_type_script = "uid://damttumiofbqu"
@@ -326,5 +326,6 @@ mesh = SubResource("ArrayMesh_s33aq")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(-0.998259, -0.0106382, 0.0580088, 0.0175169, 0.885727, 0.463876, -0.0563147, 0.464085, -0.883999, 0.173308, 3.08401, -4.26275)
+current = true
 
 [connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]

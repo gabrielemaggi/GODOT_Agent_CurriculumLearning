@@ -68,9 +68,9 @@ func set_current_level():
 		level_managers.append(current_level)
 		return current_level
 		
-	elif current_level_idx == len(levels_path):
-		spawn_multi_map()
-		return
+	#elif current_level_idx == len(levels_path):
+	#	spawn_multi_map()
+	#	return
 		
 	else:
 		get_tree().quit()

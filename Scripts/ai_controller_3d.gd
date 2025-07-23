@@ -1,8 +1,12 @@
 extends AIController3D
 class_name ControllerRL
 
-var move_action : float = 0.0
-var accel_action : float = 0.0
+
+var move_action := 0.0
+var accel_action := 0.0
+
+var input_smooth_speed := 8.0
+
 
 var step_wout_preward : int = 0
 
@@ -18,7 +22,11 @@ var reward_position
 var checkpoint_position # non utilizzati da implementare disattivazione
 var player_position 
 # --------------------------- #
-	
+
+const INPUT_ACCEL := 25.0   # How fast input ramps up
+const INPUT_DECAY := 50.0   # How fast input returns to 0
+var delta := 0.0
+
 # _player corrisponde alla muscle_car che sta guidando
 func reset():
 	n_steps = 0
@@ -51,6 +59,10 @@ func change_map():
 
 func set_max_step(M):
 	reset_after = M
+
+func _physics_process(delta: float) -> void:
+	if control_mode == ControlModes.HUMAN:
+		set_action()
 
 # ------ Funzioni per cambio mappa -----#
 func has_suceed():
@@ -128,21 +140,52 @@ func get_action_space() -> Dictionary:
 		}
 		
 func get_action():
-	var actions
+	var actions_log = []
 	
-	actions.append_array(_player.movement)
-	actions.append_array(_player.accelleration)
 	
-	return actions
+	actions_log.append(_player.movement)
+	actions_log.append(_player.acceleration)
+	print(actions_log)
+	
+	return actions_log
 	
 func set_action(action = null) -> void:	
 	if not action:
-		move_action = Input.get_axis("Right", "Left")
-		accel_action = Input.get_axis("Brake", "Acceleration")
+		if self.delta > 0.0:
+			simulate_analog_input(self.delta)
 		
+		# move_action = Input.get_axis("Right", "Left")
+		# accel_action = Input.get_axis("Brake", "Acceleration")
 	else:
 		move_action = clamp(action["move_action"][0], -1.0, 1.0)
 		accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
+
+func simulate_analog_input(delta: float) -> void:
+	var right = Input.get_action_strength("Right") 
+	var left = Input.get_action_strength("Left")
+	var accell = Input.get_action_strength("Acceleration") 
+	var brk = Input.get_action_strength("Brake")
+
+
+	# --- Simulate analog for horizontal movement (Right / Left) --- #
+	if right:
+		move_action -= INPUT_ACCEL * delta
+	elif left:
+		move_action += INPUT_ACCEL * delta
+	else:
+		move_action = lerp(move_action, 0.0, INPUT_DECAY * delta)
+	move_action = clamp(move_action, -1.0, 1.0)
+
+	# --- Simulate analog for acceleration (Acceleration / Brake) --- #
+	if accell:
+		accel_action += INPUT_ACCEL * delta
+	elif brk:
+		accel_action -= INPUT_ACCEL * delta
+	else:
+		accel_action = lerp(accel_action, 0.0, INPUT_DECAY * delta)
+	accel_action = clamp(accel_action, -1.0, 1.0)
+
+
 
 func get_info() -> Dictionary:
 	if done: 

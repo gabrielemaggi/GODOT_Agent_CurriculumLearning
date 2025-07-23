@@ -73,8 +73,8 @@ var current_world
 var max_progression = 0.0
 
 # --- Variabili che controllano le azioni: 
-var movement : float
-var acceleration : float
+var movement := 0.0 
+var acceleration := 0.0 
 
 func _ready() -> void:
 	if allow_color_change and veh_mesh.get_surface_override_material(material_id):
@@ -97,7 +97,7 @@ func reset():
 
 func _physics_process(delta: float) -> void:
 	# print(ai_controller_3d.reward)
-	
+	ai_controller_3d.delta = delta
 	
 	var map_obs = maps_observations()
 	tot_ticks += 1
@@ -121,16 +121,17 @@ func _physics_process(delta: float) -> void:
 		var velocity_xz = Vector3(linear_velocity.x, 0, linear_velocity.z)
 		speed = velocity_xz.length()
 
-		if ai_controller_3d.heuristic == "human":
-			movement = Input.get_axis("Right", "Left")
-			acceleration = Input.get_axis("Brake", "Acceleration")
-		else:
-			ai_controller_3d.check_reset_condition()
-			movement = ai_controller_3d.move_action
-			acceleration = ai_controller_3d.accel_action
+		#if ai_controller_3d.heuristic == "human":
+		#	movement = Input.get_axis("Right", "Left")
+		#	acceleration = Input.get_axis("Brake", "Acceleration")
+		#else:
+		ai_controller_3d.check_reset_condition()
+		movement = ai_controller_3d.move_action
+		acceleration = ai_controller_3d.accel_action
 		
-		steering = lerp(steering, movement * 0.4, 5 * delta)
+		steering = lerp(steering, movement * 0.4, 4 * delta)
 		veh_speed = speed * speed_modifier
+		
 		rpm = rpm_wheel.get_rpm()
 		rpm_calclated = clamp(rpm, -max_rpm * gear_ratio[gear], max_rpm * gear_ratio[gear])
 		
