@@ -126,10 +126,23 @@ func get_action_space() -> Dictionary:
 				"action_type": "continuous"
 			},
 		}
+		
+func get_action():
+	var actions
 	
-func set_action(action) -> void:	
-	move_action = clamp(action["move_action"][0], -1.0, 1.0)
-	accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
+	actions.append_array(_player.movement)
+	actions.append_array(_player.accelleration)
+	
+	return actions
+	
+func set_action(action = null) -> void:	
+	if not action:
+		move_action = Input.get_axis("Right", "Left")
+		accel_action = Input.get_axis("Brake", "Acceleration")
+		
+	else:
+		move_action = clamp(action["move_action"][0], -1.0, 1.0)
+		accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
 
 func get_info() -> Dictionary:
 	if done: 

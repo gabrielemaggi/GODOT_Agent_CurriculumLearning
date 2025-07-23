@@ -54,7 +54,7 @@ enum transmission {automatic, manual}
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
 var spawn_point : Node3D
 
-var acceleration : float
+
 var veh_speed : float
 const speed_modifier : float = 2.8
 var gear : int = 0
@@ -71,6 +71,10 @@ var ticks = 0
 var tot_ticks = 0
 var current_world
 var max_progression = 0.0
+
+# --- Variabili che controllano le azioni: 
+var movement : float
+var acceleration : float
 
 func _ready() -> void:
 	if allow_color_change and veh_mesh.get_surface_override_material(material_id):
@@ -117,7 +121,6 @@ func _physics_process(delta: float) -> void:
 		var velocity_xz = Vector3(linear_velocity.x, 0, linear_velocity.z)
 		speed = velocity_xz.length()
 
-		var movement : float
 		if ai_controller_3d.heuristic == "human":
 			movement = Input.get_axis("Right", "Left")
 			acceleration = Input.get_axis("Brake", "Acceleration")

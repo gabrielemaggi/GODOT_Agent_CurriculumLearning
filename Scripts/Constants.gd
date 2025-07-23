@@ -1,7 +1,7 @@
 extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
-const AGENT_NUMBER_TRAIN = 20
+const AGENT_NUMBER_TRAIN = 1
 const MEAN_SUCCESS = 10
 
 # costanti che definiscono il reward

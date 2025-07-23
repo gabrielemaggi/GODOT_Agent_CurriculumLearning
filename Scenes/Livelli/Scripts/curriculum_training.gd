@@ -63,12 +63,9 @@ func set_current_level():
 	clear_levels()
 	if current_level_idx < len(levels_path):
 		current_level = levels_path[current_level_idx].instantiate()
-		
 		add_child(current_level)
 		agent_level_spawn(current_level, agents)
-		
 		level_managers.append(current_level)
-		
 		return current_level
 		
 	elif current_level_idx == len(levels_path):
