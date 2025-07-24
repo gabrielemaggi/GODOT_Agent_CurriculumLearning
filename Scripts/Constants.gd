@@ -4,6 +4,10 @@ extends Node
 const AGENT_NUMBER_TRAIN = 15
 const MEAN_SUCCESS = 30
 const RAY_LENGTH = 30
+const RAND_OFFSET_SPAWN = 5.0
+
+
+const LOG_SAVE_PATH = "res://general_logs/run_logs/" 
 
 # costanti che definiscono il reward
 const REWARD_TARGET = 1

@@ -26,7 +26,7 @@ func _ready():
 	var timestamp = Time.get_date_string_from_system() + "_" + Time.get_time_string_from_system()
 	timestamp = timestamp.replace(":", "-")
 
-	var file_path = "res://logs/run_logs/log_game" + timestamp + ".dat"
+	var file_path = Constants.LOG_SAVE_PATH + "training_log_" + timestamp + ".dat"
 	self.logfile = FileAccess.open(file_path, FileAccess.WRITE)
 
 	init_agents()
