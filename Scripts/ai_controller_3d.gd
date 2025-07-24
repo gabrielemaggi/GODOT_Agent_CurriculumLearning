@@ -23,8 +23,8 @@ var checkpoint_position # non utilizzati da implementare disattivazione
 var player_position 
 # --------------------------- #
 
-const INPUT_ACCEL := 25.0   # How fast input ramps up
-const INPUT_DECAY := 50.0   # How fast input returns to 0
+const INPUT_ACCEL := 25.0  
+const INPUT_DECAY := 50.0
 var delta := 0.0
 
 # _player corrisponde alla muscle_car che sta guidando

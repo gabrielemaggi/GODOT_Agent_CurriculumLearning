@@ -62,7 +62,7 @@ var can_reset : bool = true
 var energy : float
 
 var rays = []
-var ray_length = 10.0
+var ray_length = Constants.RAY_LENGTH
 
 var checkpoints = []
 var n_checkpoints = 0
@@ -276,10 +276,20 @@ func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
-		global_transform.origin = spawn_point.global_transform.origin
+		
+		var spawn_position = spawn_point.global_transform.origin
+		var random_offset = Vector3(randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN), 0.0, randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN))
+		global_transform.origin = spawn_position + random_offset
 		global_transform.basis = spawn_point.global_transform.basis
 	else:
 		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
+	#if spawn_point:
+	#	linear_velocity = Vector3.ZERO
+	#	angular_velocity = Vector3.ZERO
+	#	global_transform.origin = spawn_point.global_transform.origin
+	#	
+	#else:
+	#	push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
 		
 func get_observation() -> Dictionary:
 	return calculate_raycasts()

@@ -27,7 +27,10 @@ mesh = SubResource("PlaneMesh_fdm16")
 [node name="Checkpoints" type="Node3D" parent="."]
 
 [node name="Ch1" parent="Checkpoints" instance=ExtResource("3_i6irb")]
-transform = Transform3D(-0.933091, 0, 1.84015, 0, 1.17, 0, -1.33259, 0, -1.28849, -60.6, 10, -4.5)
+transform = Transform3D(-1.47438, 0, 0.949372, 0, 1.17, 0, -0.687511, 0, -2.03594, -69.6, 10, 4.5)
+
+[node name="Ch2" parent="Checkpoints" instance=ExtResource("3_i6irb")]
+transform = Transform3D(0.433825, -0.0284645, -3.0543, -0.00360084, 1.36855, -0.0804021, 1.3946, 0.0123882, 1.86428, -46.7113, 8.7, -11.8109)
 
 [node name="CurvaSx" parent="." instance=ExtResource("5_wwepd")]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)

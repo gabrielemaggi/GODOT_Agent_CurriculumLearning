@@ -1,8 +1,9 @@
 extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
-const AGENT_NUMBER_TRAIN = 1
-const MEAN_SUCCESS = 10
+const AGENT_NUMBER_TRAIN = 15
+const MEAN_SUCCESS = 30
+const RAY_LENGTH = 30
 
 # costanti che definiscono il reward
 const REWARD_TARGET = 1
@@ -23,4 +24,4 @@ const CHANGE_MAP = 50000
 const LEVEL_Y_BATCH_POSITION = 60
 
 # Durata dell'ultimo livello
-const LAST_LEVEL_TICKS = 10000
+const LAST_LEVEL_TICKS = 50000
