@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://xsmam5cr6sre"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mxtl3"]
+
+[node name="SpawnPoint" type="Node3D"]
+transform = Transform3D(-8.07787e-08, 0, -8.0256, 0, 1, 0, 0.56, 0, -1.06306e-07, 0, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 5.32907e-15, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_mxtl3")

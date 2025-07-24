@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://wy1ewf6l4sxr"]
+
+[ext_resource type="MeshLibrary" uid="uid://bxrdwsyoges7m" path="res://Assets/Models/Map_lib_2.tres" id="1_us2rg"]
+
+[node name="UCurve" type="Node3D"]
+
+[node name="GridMap" type="GridMap" parent="."]
+mesh_library = ExtResource("1_us2rg")
+cell_size = Vector3(1, 1, 1)
+data = {
+"cells": PackedInt32Array(3, 2, 655365, 4, 2, 655367, 2, 2, 655367, 1, 2, 655367, 0, 2, 655367, 65535, 2, 655367, 65534, 2, 655367, 3, 65534, 655364, 4, 65534, 655367, 2, 65534, 655367, 1, 65534, 655367, 0, 65534, 655367, 65535, 65534, 655367, 65534, 65534, 655367, 65533, 1, 0, 65532, 65535, 1441792)
+}

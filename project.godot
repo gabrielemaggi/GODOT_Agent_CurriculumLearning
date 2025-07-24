@@ -13,6 +13,8 @@ config_version=5
 config/name="Gym"
 config/version="0.1"
 run/main_scene="uid://brp86g4fdh6in"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="/shome/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/saves"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 

@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3 uid="uid://qwqba237rmhk"]
+
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_i6irb"]
+[ext_resource type="PackedScene" uid="uid://b52i7d8x36rgf" path="res://Scenes/Livelli/Components/ch.tscn" id="3_i6irb"]
+[ext_resource type="PackedScene" uid="uid://bl6ltxa2xf20y" path="res://Scenes/Livelli/Components/traguardo.tscn" id="4_wwepd"]
+[ext_resource type="PackedScene" uid="uid://d34i10irrovb" path="res://Scenes/Livelli/Maps/Curva_sx.tscn" id="5_wwepd"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
+
+[sub_resource type="Curve3D" id="Curve3D_8fb6w"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.348013, 5.34058e-05, 0.393647, 0, 0, 0, 0, 0, 0, -66.977, 5.34058e-05, 0.915662, 0, 0, 0, 0, 0, 0, -72.1569, 5.34058e-05, 1.81667, 0, 0, 0, 0, 0, 0, -77.4853, 5.34058e-05, 4.07717, 0, 0, 0, 0, 0, 0, -82.1677, 5.34058e-05, 6.49913, 0, 0, 0, 0, 0, 0, -85.0741, 5.34058e-05, 9.88987, 0, 0, 0, 0, 0, 0, -87.3346, 5.34058e-05, 12.1504, 0, 0, 0, 0, 0, 0, -89.4336, 5.34058e-05, 16.0255, 0, 0, 0, 0, 0, 0, -91.0482, 5.34058e-05, 21.3538, 0, 0, 0, 0, 0, 0, -91.3712, 5.34058e-05, 26.5207, 0, 0, 0, 0, 0, 0, -93.4451, 5.34058e-05, 58.4162, 0, 0, 0, 0, 0, 0, -94.1584, 5.34058e-05, 84.9817),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 12
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_i6irb")
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(-3.0598e-08, 0, -3.04, 0, 1, 0, 0.7, 0, -1.32883e-07, 26.1075, 5.03686, -9.41059)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
+transform = Transform3D(0.999999, 0, 0, 0, 1, 0, 5.32907e-15, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_fdm16")
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Ch1" parent="Checkpoints" instance=ExtResource("3_i6irb")]
+transform = Transform3D(-1.47438, 0, 0.949372, 0, 1.17, 0, -0.687511, 0, -2.03594, -69.6, 10, 4.5)
+
+[node name="Ch2" parent="Checkpoints" instance=ExtResource("3_i6irb")]
+transform = Transform3D(0.433825, -0.0284645, -3.0543, -0.00360084, 1.36855, -0.0804021, 1.3946, 0.0123882, 1.86428, -46.7113, 8.7, -11.8109)
+
+[node name="CurvaSx" parent="." instance=ExtResource("5_wwepd")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.8097, 5.63691, -9.54173)
+curve = SubResource("Curve3D_8fb6w")
+
+[node name="Traguardo" parent="." instance=ExtResource("4_wwepd")]
+transform = Transform3D(1.98, 0, 0, 0, 0.39, 0, 0, 0, 0.8, -71, 13.7, 75.1)

@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cj7x1m2reitwt"
+
+[deps]
+
+files=["res://general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.Step.translation", "res://general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.Value.translation"]
+
+source_file="res://general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.csv"
+dest_files=["res://general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.Step.translation", "res://general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.Value.translation"]
+
+[params]
+
+compress=true
+delimiter=0

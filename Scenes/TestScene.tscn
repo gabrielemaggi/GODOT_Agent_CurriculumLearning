@@ -1,0 +1,36 @@
+[gd_scene load_steps=10 format=3 uid="uid://hv2axsbsk3s0"]
+
+[ext_resource type="Script" uid="uid://c34n6up6o20yp" path="res://Scenes/Livelli/Scripts/curriculum_training.gd" id="1_lp1f3"]
+[ext_resource type="PackedScene" uid="uid://ddjeoftycuig6" path="res://Scenes/Livelli/Game_Test.tscn" id="4_iufkg"]
+[ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="12_l6hhx"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="13_kjcbk"]
+[ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="14_837su"]
+[ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="15_e2ukc"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_yr5jv"]
+panorama = ExtResource("15_e2ukc")
+
+[sub_resource type="Sky" id="Sky_6m011"]
+sky_material = SubResource("PanoramaSkyMaterial_yr5jv")
+
+[sub_resource type="Environment" id="Environment_johke"]
+background_mode = 2
+sky = SubResource("Sky_6m011")
+
+[node name="TestScene" type="Node3D"]
+script = ExtResource("1_lp1f3")
+levels_path = Array[PackedScene]([ExtResource("4_iufkg")])
+agent_scene = ExtResource("12_l6hhx")
+
+[node name="FreeLookCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.0320143, -0.998393, 0.0467673, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381232, 0.28355, 36.1315, -6.10313)
+current = true
+script = ExtResource("13_kjcbk")
+metadata/_custom_type_script = "uid://drxp7g5halctp"
+
+[node name="Sync" type="Node" parent="."]
+script = ExtResource("14_837su")
+metadata/_custom_type_script = "uid://1v5d6yyll2uo"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_johke")

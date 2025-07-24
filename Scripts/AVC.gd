@@ -54,7 +54,7 @@ enum transmission {automatic, manual}
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
 var spawn_point : Node3D
 
-var acceleration : float
+
 var veh_speed : float
 const speed_modifier : float = 2.8
 var gear : int = 0
@@ -62,12 +62,19 @@ var can_reset : bool = true
 var energy : float
 
 var rays = []
-var ray_length = 10.0
+var ray_length = Constants.RAY_LENGTH
+
 var checkpoints = []
+var n_checkpoints = 0
+
 var ticks = 0
 var tot_ticks = 0
 var current_world
 var max_progression = 0.0
+
+# --- Variabili che controllano le azioni: 
+var movement := 0.0 
+var acceleration := 0.0 
 
 func _ready() -> void:
 	if allow_color_change and veh_mesh.get_surface_override_material(material_id):
@@ -90,7 +97,7 @@ func reset():
 
 func _physics_process(delta: float) -> void:
 	# print(ai_controller_3d.reward)
-	
+	ai_controller_3d.delta = delta
 	
 	var map_obs = maps_observations()
 	tot_ticks += 1
@@ -114,17 +121,17 @@ func _physics_process(delta: float) -> void:
 		var velocity_xz = Vector3(linear_velocity.x, 0, linear_velocity.z)
 		speed = velocity_xz.length()
 
-		var movement : float
-		if ai_controller_3d.heuristic == "human":
-			movement = Input.get_axis("Right", "Left")
-			acceleration = Input.get_axis("Brake", "Acceleration")
-		else:
-			ai_controller_3d.check_reset_condition()
-			movement = ai_controller_3d.move_action
-			acceleration = ai_controller_3d.accel_action
+		#if ai_controller_3d.heuristic == "human":
+		#	movement = Input.get_axis("Right", "Left")
+		#	acceleration = Input.get_axis("Brake", "Acceleration")
+		#else:
+		ai_controller_3d.check_reset_condition()
+		movement = ai_controller_3d.move_action
+		acceleration = ai_controller_3d.accel_action
 		
-		steering = lerp(steering, movement * 0.4, 5 * delta)
+		steering = lerp(steering, movement * 0.4, 4 * delta)
 		veh_speed = speed * speed_modifier
+		
 		rpm = rpm_wheel.get_rpm()
 		rpm_calclated = clamp(rpm, -max_rpm * gear_ratio[gear], max_rpm * gear_ratio[gear])
 		
@@ -269,10 +276,20 @@ func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
-		global_transform.origin = spawn_point.global_transform.origin
+		
+		var spawn_position = spawn_point.global_transform.origin
+		var random_offset = Vector3(randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN), 0.0, randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN))
+		global_transform.origin = spawn_position + random_offset
 		global_transform.basis = spawn_point.global_transform.basis
 	else:
 		push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
+	#if spawn_point:
+	#	linear_velocity = Vector3.ZERO
+	#	angular_velocity = Vector3.ZERO
+	#	global_transform.origin = spawn_point.global_transform.origin
+	#	
+	#else:
+	#	push_warning("SpawnPoint not set for vehicle %s! Cannot respawn." % veh_name)
 		
 func get_observation() -> Dictionary:
 	return calculate_raycasts()
@@ -343,11 +360,18 @@ func computed_raysensor_reward():
 	return reward
 	
 func passed_goal():
-	ai_controller_3d.reward += Constants.REWARD_TARGET
-	ai_controller_3d.reset_w_done()
-	respawn_vehicle_at_spawn_point()
-	reset_checkpoint()
-	
+	# Se la macchina non passa tutti i checkpoints non può passare il traguardo
+	if n_checkpoints == len(checkpoints):
+		ai_controller_3d.reward += Constants.REWARD_TARGET
+		ai_controller_3d.has_suceed()
+		ai_controller_3d.reset_w_done()
+		respawn_vehicle_at_spawn_point()
+		reset_checkpoint()
+	else:
+		respawn_vehicle_at_spawn_point()
+		print("Non hai ancora passato tutti i checkpoint sulla mappa")
+		
+		
 func passed_checkpoint(id):
 	if not (id in checkpoints):
 		ai_controller_3d.reward += Constants.REWARD_CHK
