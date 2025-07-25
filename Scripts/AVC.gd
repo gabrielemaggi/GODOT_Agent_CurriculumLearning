@@ -9,16 +9,6 @@ class_name AVC
 @export var rare_lights : Node3D
 @export var decal_markers : Array = [Decal]
 
-@export_subgroup("Sounds settings")
-@export var engine_pitch_modifier : float = 50
-@export var engine_sound : AudioStreamPlayer3D
-@export var tyre_sound : AudioStreamPlayer3D
-
-@export_subgroup("Colour settings")
-@export var allow_color_change : bool = true
-@export var material_id : int = 1
-@export_color_no_alpha var veh_color : Color = "#ffffff"
-
 @export_group("Transmission settings")
 enum transmission {automatic, manual}
 @export var gearbox_transmission : transmission
@@ -50,8 +40,13 @@ enum transmission {automatic, manual}
 @export var hand_brake_action: String = "ui_action_2"
 @export var reset_action: String = "ui_action_3"
 
+@export var activate_camera: bool = false
+
 @onready var ai_controller_3d: Node3D = $AIController3D
 @onready var ray_cast_sensor_3d: RayCastSensor3D = $RayCastSensor3D
+
+var camera_scene : = preload("res://Scenes/Muscle/cam_holder.tscn").instantiate()
+
 var spawn_point : Node3D
 
 
@@ -77,14 +72,18 @@ var movement := 0.0
 var acceleration := 0.0 
 
 func _ready() -> void:
-	if allow_color_change and veh_mesh.get_surface_override_material(material_id):
-		veh_mesh.get_surface_override_material(material_id).albedo_color = veh_color
-
+	if activate_camera:
+		add_child(camera_scene)
+		
 	energy = max_energy
 	for x in all_wheels: 
 		x.wheel_friction_slip = wheel_grip
 	
+	
 	ai_controller_3d.init(self)
+
+	ai_controller_3d.expert_demo_save_path = "res://ImitationLearning/Experts_ex/demo_" + Library.get_timestamps() + ".json" 
+	
 	rays = ray_cast_sensor_3d.rays
 
 func reset():
@@ -129,7 +128,7 @@ func _physics_process(delta: float) -> void:
 		movement = ai_controller_3d.move_action
 		acceleration = ai_controller_3d.accel_action
 		
-		steering = lerp(steering, movement * 0.4, 4 * delta)
+		steering = movement # lerp(steering, movement * 0.4, 4 * delta)
 		veh_speed = speed * speed_modifier
 		
 		rpm = rpm_wheel.get_rpm()
@@ -178,9 +177,6 @@ func _physics_process(delta: float) -> void:
 					gear = -1
 					
 			transmission.manual:
-				if gear == 0 and acceleration != 0:
-					engine_sound.pitch_scale = abs(acceleration)
-					
 				match shifter:
 					false:
 						if Input.is_action_just_pressed("shift_up"):
@@ -276,7 +272,7 @@ func respawn_vehicle_at_spawn_point() -> void:
 	if spawn_point:
 		linear_velocity = Vector3.ZERO
 		angular_velocity = Vector3.ZERO
-		
+		steering = 0.0
 		var spawn_position = spawn_point.global_transform.origin
 		var random_offset = Vector3(randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN), 0.0, randf_range(-Constants.RAND_OFFSET_SPAWN, Constants.RAND_OFFSET_SPAWN))
 		global_transform.origin = spawn_position + random_offset
@@ -414,6 +410,3 @@ func reset_vehicle() -> void:
 		rotation = Vector3(0, Y_rot, 0)
 		await get_tree().create_timer(10).timeout
 		can_reset = !can_reset 
-
-func play_tyre_sound() -> void:
-	pass

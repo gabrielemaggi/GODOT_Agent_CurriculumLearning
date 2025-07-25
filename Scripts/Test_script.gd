@@ -1,5 +1,5 @@
 extends Node3D
-class_name CurriculumTraining
+class_name Test_Script
 
 ## List of levels used in curriculum
 @export var levels_path: Array[PackedScene]
@@ -67,10 +67,10 @@ func set_current_level():
 		add_child(current_level)
 		agent_level_spawn(current_level, agents)
 		level_managers = [current_level]
-	elif current_level_idx == len(levels_path):
-		print("Last level refresh")
+	#elif current_level_idx == len(levels_path):
+	#	print("Last level refresh")
 		# Spawn all levels together
-		spawn_multi_map()
+	#	spawn_multi_map()
 	else:
 		print("No more maps left. Exiting.")
 		get_tree().quit()
