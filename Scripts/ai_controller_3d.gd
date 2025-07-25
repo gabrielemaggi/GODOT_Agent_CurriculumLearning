@@ -143,7 +143,7 @@ func get_action():
 	
 	actions_log.append(_player.movement)
 	actions_log.append(_player.acceleration)
-	print(actions_log)
+	# print(actions_log)
 	
 	return actions_log
 	

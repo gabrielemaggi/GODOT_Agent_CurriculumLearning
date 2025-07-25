@@ -82,7 +82,7 @@ func _ready() -> void:
 	
 	ai_controller_3d.init(self)
 
-	ai_controller_3d.expert_demo_save_path = "res://ImitationLearning/Experts_ex/demo_" + Library.get_timestamps() + ".json" 
+	ai_controller_3d.expert_demo_save_path = "res://ImitationLearning/Experts_ex/demo_gheb_" + Library.get_timestamps() + ".json" 
 	
 	rays = ray_cast_sensor_3d.rays
 
@@ -124,6 +124,7 @@ func _physics_process(delta: float) -> void:
 		#	movement = Input.get_axis("Right", "Left")
 		#	acceleration = Input.get_axis("Brake", "Acceleration")
 		#else:
+		
 		ai_controller_3d.check_reset_condition()
 		movement = ai_controller_3d.move_action
 		acceleration = ai_controller_3d.accel_action

@@ -4,7 +4,7 @@ extends Node
 const AGENT_NUMBER_TRAIN = 15
 const TEST_AGENTS = 1
 
-const MEAN_SUCCESS = 10
+const MEAN_SUCCESS = 30
 const RAY_LENGTH = 30
 const RAND_OFFSET_SPAWN = 5.0
 
