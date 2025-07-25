@@ -21,17 +21,14 @@ sky = SubResource("Sky_6m011")
 script = ExtResource("1_iufkg")
 levels_path = Array[PackedScene]([ExtResource("4_iufkg")])
 agent_scene = ExtResource("12_l6hhx")
-agent_number = 20
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.0320143, -0.998393, 0.0467673, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381232, 0.28355, 36.1315, -6.10313)
-current = true
 script = ExtResource("13_kjcbk")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("14_837su")
-speed_up = 16.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

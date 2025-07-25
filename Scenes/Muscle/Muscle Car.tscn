@@ -116,6 +116,7 @@ front_light = NodePath("Aggiuntive/Front_Lights")
 rare_lights = NodePath("Aggiuntive/Rare_Lights")
 rpm_wheel = NodePath("LF_Wheel")
 use_energy = false
+activate_camera = true
 
 [node name="Area3D" type="Area3D" parent="."]
 transform = Transform3D(1.073, 0, 0, 0, 1.073, 0, 0, 0, 1.073, 0, 0.586597, 1.7552)
@@ -235,6 +236,7 @@ volume_db = -15.0
 
 [node name="AIController3D" type="Node3D" parent="."]
 script = ExtResource("8_d2atq")
+control_mode = 4
 expert_demo_save_path = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/ImitationLearning/Experts_ex/demo_curricula.json"
 remove_last_episode_key = SubResource("InputEventKey_nocmn")
 action_repeat = 8
