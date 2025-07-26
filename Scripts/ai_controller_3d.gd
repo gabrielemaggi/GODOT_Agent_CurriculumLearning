@@ -168,12 +168,12 @@ func get_info() -> Dictionary:
 # -----------------------------------------------------------------------------#
 #-- Methods that can be overridden if needed --#
 
-#func get_obs_space() -> Dictionary:
+func get_obs_space() -> Dictionary:
 # May need overriding if the obs space is complex
-#	var obs = get_obs()
-#	return {
-#		"obs": {
-#			"size": [len(obs["obs"])],
-#			"space": "box"
-#		},
-#	}
+	var obs = get_obs()
+	return {
+		"obs": {
+			"size": [len(obs["obs"])],
+			"space": "box"
+		},
+	}

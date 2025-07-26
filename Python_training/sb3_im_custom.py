@@ -27,8 +27,7 @@ parser.add_argument("--viz", action="store_true", default=False)
 parser.add_argument("--speedup", default=1, type=int)
 parser.add_argument("--n_parallel", default=1, type=int)
 parser.add_argument("--bc_epochs", default=0, type=int)
-parser.add_argument("--dagger_epochs", default=0, type=int)
-parser.add_argument("--expert_path", default=None, type=str)
+
 parser.add_argument("--rl_timesteps", default=0, type=int)
 parser.add_argument("--eval_episode_count", default=0, type=int)
 
@@ -101,33 +100,6 @@ try:
             device="auto",
         )
         bc_trainer.train(n_epochs=args.bc_epochs)
-
-    # DAgger Training
-    if args.dagger_epochs > 0:
-        # expert = load_policy("PPO", venv=env)
-        expert = load_policy("ppo", venv=env, path=args.expert_path)
-
-        #expert.observation_space = expert.observation_space["obs"]
-
-        print(expert.observation_space["obs"])
-        print(env.observation_space)
-
-        bc_trainer = bc.BC(
-            observation_space=env.observation_space,
-            action_space=env.action_space,
-            rng=np.random.default_rng(),
-        )
-
-        print("Starting DAgger Training:")
-        dagger_trainer = SimpleDAggerTrainer(
-            venv=env,
-            expert_policy=expert,
-            expert_trajs=trajectories,
-            rng=np.random.default_rng(args.seed),
-            bc_trainer=bc_trainer,
-            scratch_dir=f"logs/{args.experiment_name}/dagger",
-        )
-        dagger_trainer.train(args.dagger_epochs)
 
     # RL Fine-tuning
     if args.rl_timesteps > 0:
