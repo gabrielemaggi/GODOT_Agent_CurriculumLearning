@@ -32,7 +32,6 @@ script = ExtResource("1_rqldb")
 levels_path = Array[PackedScene]([ExtResource("2_7oyh3"), ExtResource("2_ro6mu"), ExtResource("4_yr5jv"), ExtResource("4_oaw58"), ExtResource("5_6166k"), ExtResource("7_go4rw"), ExtResource("10_766qm"), ExtResource("11_wavcl"), ExtResource("10_6166k"), ExtResource("8_t3pqw"), ExtResource("9_duh3h")])
 agent_scene = ExtResource("4_70aqg")
 agent_number = 20
-speed_up = 1
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.0320143, -0.998393, 0.0467673, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381232, 0.28355, 36.1315, -6.10313)

@@ -2,9 +2,9 @@ extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
 const AGENT_NUMBER_TRAIN = 15
-const TEST_AGENTS = 1
+const TEST_AGENTS = 20
 
-const MEAN_SUCCESS = 30
+const MEAN_SUCCESS = 40
 const RAY_LENGTH = 30
 const RAND_OFFSET_SPAWN = 5.0
 
