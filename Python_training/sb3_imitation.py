@@ -214,12 +214,12 @@ learner = PPO(
     ent_coef=0.007,
     learning_rate=0.0002,
     n_steps=64,
-    # target_kl=0.02,
+    target_kl=0.02,
     n_epochs=5,
     policy_kwargs=policy_kwargs,
     verbose=2,
     tensorboard_log=f"logs/{args.experiment_name}",
-    device="cpu",
+    device="auto",
     # seed=args.seed // Not currently supported as stable_baselines_wrapper.py seed() method is not yet implemented.
 )
 
@@ -233,7 +233,7 @@ try:
             rng=rng,
             policy=learner.policy,
             custom_logger=logger,
-            device="cpu",
+            device="auto",
         )
         print("Starting Imitation Learning Training using BC:")
         bc_trainer.train(n_epochs=args.bc_epochs)
