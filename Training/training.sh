@@ -37,3 +37,4 @@ python ../Python_training/stable_baselines3_example.py \
     --n_parallel=8 \
     --save_checkpoint_frequency=50000 \
     --viz
+python ../Python_training/sb3_rl.py --save_model_path=./ModelsCurriculum/Curr_2025-07-27_10-02-57.zip --experiment_name=curriculum_2025-07-27_10-02-57_new_sensors --experiment_dir=./log_dir_curr_training_2 --speedup 16 --save_checkpoint_frequency=50_000 --onnx-export-path ./Models/model2025-07-27_10-02-57.onnx --seed 4242 --timesteps 5_000_000

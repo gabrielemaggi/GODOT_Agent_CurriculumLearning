@@ -113,6 +113,7 @@ func get_obs() -> Dictionary:
 	
 	# print(oss)
 	#print(_player.veh_speed)
+	
 	return {"obs": oss}
 
 func get_reward() -> float:	
@@ -161,19 +162,18 @@ func set_action(action = null) -> void:
 
 
 func get_info() -> Dictionary:
-	if done: 
-		return {"level_index": level_idx}
-	return {}
-	
+	if done:
+		return {"terminal_observation": true}
+	return  {"terminal_observation": false}
 # -----------------------------------------------------------------------------#
 #-- Methods that can be overridden if needed --#
 
-func get_obs_space() -> Dictionary:
+#func get_obs_space() -> Dictionary:
 # May need overriding if the obs space is complex
-	var obs = get_obs()
-	return {
-		"obs": {
-			"size": [len(obs["obs"])],
-			"space": "box"
-		},
-	}
+#	var obs = get_obs()
+#	return {
+#		"obs": {
+#			"size": [len(obs["obs"])],
+#			"space": "box"
+#		},
+#	}

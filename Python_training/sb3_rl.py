@@ -67,8 +67,15 @@ if args.resume_model_path:
 else:
     lr = linear_schedule(0.0003) if args.linear_lr_schedule else 0.0003
     model = PPO(
-        "MultiInputPolicy", env, ent_coef=0.0001, verbose=2, n_steps=32,
-        tensorboard_log=args.experiment_dir, learning_rate=lr, device='auto'
+        # policy="MlpPolicy",
+        policy="MultiInputPolicy", # "MultiInputPolicy",
+        env=env,
+        ent_coef=0.0001,
+        verbose=2,
+        n_steps=64,
+        tensorboard_log=args.experiment_dir,
+        learning_rate=lr,
+        device='auto'
     )
 
 
