@@ -14,6 +14,9 @@ from stable_baselines3.common.vec_env.vec_monitor import VecMonitor
 from imitation.policies.serialize import load_policy
 from imitation.data import rollout
 
+import torch
+import torch.optim as optim
+
 from godot_rl.wrappers.onnx.stable_baselines_export import export_model_as_onnx
 from godot_rl.wrappers.sbg_single_obs_wrapper import SBGSingleObsEnv
 from godot_rl.wrappers.stable_baselines_wrapper import StableBaselinesGodotEnv
@@ -51,51 +54,51 @@ policy_kwargs = dict(log_std_init=log(1.0))
 
 learning_rate = 0.0003
 
-learner = PPO(
+"""learner = PPO(
         policy="MlpPolicy",
         # policy="MultiInputPolicy",
         env=env,
-        ent_coef=0.0001,
         verbose=2,
-        n_steps=32,
+        n_steps=16,
         tensorboard_log=args.experiment_name,
         learning_rate=learning_rate,
         device='auto'
-    )
-
+    )"""
+learner = PPO(
+    policy="MlpPolicy",
+    env=env,
+    verbose=2,
+    n_steps=64,                  # much larger batch for better gradient estimate
+    batch_size=64,                 # typical minibatch size
+    n_epochs=10,                   # PPO update epochs per batch
+    gamma=0.99,                    # typical discount factor
+    gae_lambda=0.95,               # for GAE advantage calculation
+    clip_range=0.2,                # PPO clipping range
+    ent_coef=0.01,                 # encourage exploration
+    vf_coef=0.5,                   # balance value/policy losses
+    max_grad_norm=0.5,             # gradient clipping
+    learning_rate=learning_rate,   # can be constant or a schedule
+    tensorboard_log=args.experiment_name,
+    device='auto'
+)
 
 # Load trajectories
 trajectories = []
-if args.demo_files:
-    for file_path in args.demo_files:
-        with open(file_path, "r") as file:
-            data = json.load(file)
-        for traj in data:
-            if len(traj) >= 2:
-                observations, actions = traj[0], traj[1]
-                if actions and len(actions) > 0:
-                    trajectories.append(
-                        imitation.data.rollout.types.Trajectory(
-                            obs=np.array(observations),
-                            acts=np.array(actions),
-                            infos=None,
-                            terminal=True,
-                        )
+for file_path in args.demo_files:
+    with open(file_path, "r") as file:
+        data = json.load(file)
+    for traj in data:
+        if len(traj) >= 2:
+            observations, actions = traj[0], traj[1]
+            if actions and len(actions) > 0:
+                trajectories.append(
+                    imitation.data.rollout.types.Trajectory(
+                        obs=np.array(observations),
+                        acts=np.array(actions),
+                        infos=None,
+                        terminal=True,
                     )
-else:
-    # TODO implement this
-    path_zip = pathlib.Path(args.expert)
-    expert = PPO.load(path_zip, env=env)
-
-    rng = np.random.default_rng(args.seed)
-    rollouts = rollout.rollout(
-        expert,
-        env,
-        rollout.make_sample_until(min_timesteps=None, min_episodes=50),
-        rng = rng
-    )
-    print(rollouts)
-    # trajectories = rollout.flatten_trajectories(rollouts)
+                )
 
 
 # Training
@@ -108,39 +111,15 @@ try:
             observation_space=env.observation_space,
             action_space=env.action_space,
             demonstrations=trajectories,
+            batch_size=64,
             rng=rng,
+            optimizer_cls=optim.Adam,
+            l2_weight=0.005,
             policy=learner.policy,
             device="auto",
         )
         bc_trainer.train(n_epochs=args.bc_epochs)
 
-    # DAgger Training
-    if args.dagger_epochs > 0:
-        # expert = load_policy("PPO", venv=env)
-        path_zip = pathlib.Path(args.expert)
-        expert = load_policy("ppo", venv=env, path=path_zip)
-
-        #expert.observation_space = expert.observation_space["obs"]
-
-        #print(expert.observation_space["obs"])
-        #print(env.observation_space)
-
-        bc_trainer = bc.BC(
-            observation_space=env.observation_space,
-            action_space=env.action_space,
-            rng=np.random.default_rng(),
-        )
-
-        print("Starting DAgger Training:")
-        dagger_trainer = SimpleDAggerTrainer(
-            venv=env,
-            expert_policy=expert,
-            expert_trajs=trajectories,
-            rng=np.random.default_rng(args.seed),
-            bc_trainer=bc_trainer,
-            scratch_dir=f"logs/{args.experiment_name}/dagger",
-        )
-        dagger_trainer.train(args.dagger_epochs)
     # RL Fine-tuning
     if args.rl_timesteps > 0:
         print("Starting RL Fine-tuning:")
@@ -172,3 +151,52 @@ if args.onnx_export_path:
     path_onnx = pathlib.Path(args.onnx_export_path).with_suffix(".onnx")
     print(f"Exporting ONNX to: {os.path.abspath(path_onnx)}")
     export_model_as_onnx(learner, str(path_onnx), use_obs_array=True)
+
+
+
+
+"""
+else:
+    # TODO implement this
+    path_zip = pathlib.Path(args.expert)
+    expert = PPO.load(path_zip, env=env)
+
+    rng = np.random.default_rng(args.seed)
+    rollouts = rollout.rollout(
+        expert,
+        env,
+        rollout.make_sample_until(min_timesteps=None, min_episodes=50),
+        rng = rng
+    )
+    print(rollouts)
+    # trajectories = rollout.flatten_trajectories(rollouts)
+
+
+    # DAgger Training
+    if args.dagger_epochs > 0:
+        # expert = load_policy("PPO", venv=env)
+        path_zip = pathlib.Path(args.expert)
+        expert = load_policy("ppo", venv=env, path=path_zip)
+
+        #expert.observation_space = expert.observation_space["obs"]
+
+        #print(expert.observation_space["obs"])
+        #print(env.observation_space)
+
+        bc_trainer = bc.BC(
+            observation_space=env.observation_space,
+            action_space=env.action_space,
+            rng=np.random.default_rng(),
+        )
+
+        print("Starting DAgger Training:")
+        dagger_trainer = SimpleDAggerTrainer(
+            venv=env,
+            expert_policy=expert,
+            expert_trajs=trajectories,
+            rng=np.random.default_rng(args.seed),
+            bc_trainer=bc_trainer,
+            scratch_dir=f"logs/{args.experiment_name}/dagger",
+        )
+        dagger_trainer.train(args.dagger_epochs)
+"""

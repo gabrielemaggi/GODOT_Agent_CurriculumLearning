@@ -230,6 +230,8 @@ try:
             observation_space=env.observation_space,
             action_space=env.action_space,
             demonstrations=trajectories,
+            batch_size=64,
+            l2_weight=0.005,
             rng=rng,
             policy=learner.policy,
             custom_logger=logger,

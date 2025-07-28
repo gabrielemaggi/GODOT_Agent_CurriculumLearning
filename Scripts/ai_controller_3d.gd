@@ -130,7 +130,7 @@ func get_action_space() -> Dictionary:
 	return {
 			"move_action" : {
 				"size": 1,
-				"action_type": "continuous"
+				"action_type": "discrete"
 			},
 			"accel_action" : {
 				"size": 1,
@@ -142,22 +142,24 @@ func get_action():
 	var actions_log = []
 	
 	
-	actions_log.append(_player.movement)
-	actions_log.append(_player.acceleration)
-	# print(actions_log)
+	actions_log.append(move_action)
+	actions_log.append(accel_action)
 	
+	print(actions_log)
 	return actions_log
 	
 func set_action(action = null) -> void:	
 	if not action:
-		if self.delta > 0.0:
-			move_action = lerp(move_action, Input.get_axis("Right", "Left") * 0.4, 5 * delta) 
-			accel_action = Input.get_axis("Brake", "Acceleration") 
-		# move_action = Input.get_axis("Right", "Left")
-		# accel_action = Input.get_axis("Brake", "Acceleration")
+		#if self.delta > 0.0:
+		#	move_action = lerp(move_action, Input.get_axis("Right", "Left") * 0.4, 5 * delta) 
+		#	accel_action = Input.get_axis("Brake", "Acceleration") 
+		move_action = Input.get_axis("Right", "Left")
+		accel_action = Input.get_axis("Brake", "Acceleration")
 	else:
 		move_action = clamp(action["move_action"][0], -1.0, 1.0)
 		accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
+		
+	
 
 
 

@@ -124,9 +124,10 @@ func _physics_process(delta: float) -> void:
 		#	movement = Input.get_axis("Right", "Left")
 		#	acceleration = Input.get_axis("Brake", "Acceleration")
 		#else:
-		
 		ai_controller_3d.check_reset_condition()
-		movement = ai_controller_3d.move_action
+		
+		movement = lerp(movement, ai_controller_3d.move_action * 0.4, 5 * delta) 
+		# movement = ai_controller_3d.move_action
 		acceleration = ai_controller_3d.accel_action
 		
 		steering = movement # lerp(steering, movement * 0.4, 4 * delta)
