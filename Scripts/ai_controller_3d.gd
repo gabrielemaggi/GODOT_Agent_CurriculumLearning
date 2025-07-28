@@ -129,12 +129,12 @@ func get_reward() -> float:
 func get_action_space() -> Dictionary:
 	return {
 			"move_action" : {
-				"size": 1,
+				"size": 3,
 				"action_type": "discrete"
 			},
 			"accel_action" : {
-				"size": 1,
-				"action_type": "continuous"
+				"size": 3,
+				"action_type": "discrete"
 			},
 		}
 		
@@ -142,8 +142,8 @@ func get_action():
 	var actions_log = []
 	
 	
-	actions_log.append(move_action)
-	actions_log.append(accel_action)
+	actions_log.append(move_action + 1)
+	actions_log.append(accel_action + 1)
 	
 	print(actions_log)
 	return actions_log
@@ -156,8 +156,9 @@ func set_action(action = null) -> void:
 		move_action = Input.get_axis("Right", "Left")
 		accel_action = Input.get_axis("Brake", "Acceleration")
 	else:
-		move_action = clamp(action["move_action"][0], -1.0, 1.0)
-		accel_action = clamp(action["accel_action"][0], -1.0, 1.0)
+		# print(action)
+		move_action = action["move_action"] - 1
+		accel_action = action["accel_action"] - 1
 		
 	
 
