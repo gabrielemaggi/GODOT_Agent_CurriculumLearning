@@ -83,6 +83,7 @@ if args.demo_files:
                         )
                     )
 else:
+    # TODO implement this
     path_zip = pathlib.Path(args.expert)
     expert = PPO.load(path_zip, env=env)
 

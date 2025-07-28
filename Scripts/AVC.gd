@@ -82,8 +82,8 @@ func _ready() -> void:
 	
 	ai_controller_3d.init(self)
 
-	ai_controller_3d.expert_demo_save_path = "res://ImitationLearning/Experts_ex/demo_gheb_" + Library.get_timestamps() + ".json" 
-	
+	ai_controller_3d.expert_demo_save_path = "./demo_gheb_" + Library.get_timestamps() + ".json" 
+ 	# 	res://ImitationLearning/Experts_ex
 	rays = ray_cast_sensor_3d.rays
 
 func reset():
