@@ -23,10 +23,7 @@ func _ready():
 	Engine.physics_ticks_per_second = speed_up * 60
 	Engine.time_scale = speed_up * 1.0
 
-	var timestamp = Time.get_date_string_from_system() + "_" + Time.get_time_string_from_system()
-	timestamp = timestamp.replace(":", "-")
-
-	var file_path = Constants.LOG_SAVE_PATH + "training_log_" + timestamp + ".dat"
+	var file_path = Constants.LOG_SAVE_PATH + "training_log_" +Library.get_timestamps() + ".dat"
 	self.logfile = FileAccess.open(file_path, FileAccess.WRITE)
 
 	init_agents()
@@ -69,7 +66,6 @@ func set_current_level():
 		level_managers = [current_level]
 	elif current_level_idx == len(levels_path):
 		print("Last level refresh")
-		# Spawn all levels together
 		spawn_multi_map()
 	else:
 		print("No more maps left. Exiting.")

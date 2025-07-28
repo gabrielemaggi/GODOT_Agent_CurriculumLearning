@@ -196,6 +196,7 @@ if args.resume_model_path is None:
         n_steps=32,
         tensorboard_log=args.experiment_dir,
         learning_rate=learning_rate,
+        device='auto'
     )
 else:
     path_zip = pathlib.Path(args.resume_model_path)

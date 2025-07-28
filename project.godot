@@ -21,6 +21,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Constants="*res://Scripts/Constants.gd"
+Library="*res://Scripts/Library.gd"
 
 [editor_plugins]
 
@@ -123,3 +124,8 @@ lights={
 , Object(InputEventJoypadButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"button_index":4,"pressure":0.0,"pressed":true,"script":null)
 ]
 }
+
+[physics]
+
+3d/run_on_separate_thread=true
+3d/physics_engine="GodotPhysics3D"

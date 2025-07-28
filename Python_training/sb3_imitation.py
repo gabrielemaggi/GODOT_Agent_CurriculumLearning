@@ -132,18 +132,60 @@ for file_path in args.demo_files:
     with open(file_path, "r") as file:
         data = json.load(file)
 
+    valid_trajectories = 0
+    skipped_trajectories = 0
+
     for traj in data:
+        # Check if trajectory has the expected structure
+        if len(traj) < 2:
+            print(f"Skipping trajectory: insufficient data structure")
+            skipped_trajectories += 1
+            continue
+
+        observations = traj[0]
+        actions = traj[1]
+
+        # Skip if no actions
+        if not actions or len(actions) == 0:
+            print(f"Skipping trajectory: no actions found")
+            skipped_trajectories += 1
+            continue
+
+        # Validate actions and cut if necessary
+        valid_actions = []
+        valid_observations = [observations[0]]  # Always include first observation
+
+        for i, action in enumerate(actions):
+            # Check if action is valid
+            if isinstance(action, (list, tuple)) and len(action) > 0:
+                valid_actions.append(action)
+                # Add corresponding observation (next one in sequence)
+                if i + 1 < len(observations):
+                    valid_observations.append(observations[i + 1])
+            else:
+                print(f"Cutting trajectory at index {i}: invalid action format")
+                break
+
+        # Only proceed if we have valid actions
+        if len(valid_actions) == 0:
+            print("Skipping trajectory: no valid actions after filtering")
+            skipped_trajectories += 1
+            continue
+
+        # Create trajectory with validated data
         trajectories.append(
             imitation.data.rollout.types.Trajectory(
-                obs=np.array(traj[0]),
-                acts=np.array(traj[1]),
+                obs=np.array(valid_observations),
+                acts=np.array(valid_actions),
                 infos=None,
                 terminal=True,
             )
         )
+        valid_trajectories += 1
+
     print(
-        f"Loaded trajectories from {file_path}, found {len(data)} recorded trajectories (GDRL plugin records 1 "
-        f"episode as 1 trajectory)."
+        f"Loaded trajectories from {file_path}: {valid_trajectories} valid, {skipped_trajectories} skipped. "
+        f"Total recorded trajectories: {len(data)} (GDRL plugin records 1 episode as 1 trajectory)."
     )
 
 env = SBGSingleObsEnv(
@@ -177,7 +219,7 @@ learner = PPO(
     policy_kwargs=policy_kwargs,
     verbose=2,
     tensorboard_log=f"logs/{args.experiment_name}",
-    device="cpu",
+    device="auto",
     # seed=args.seed // Not currently supported as stable_baselines_wrapper.py seed() method is not yet implemented.
 )
 
@@ -188,10 +230,12 @@ try:
             observation_space=env.observation_space,
             action_space=env.action_space,
             demonstrations=trajectories,
+            batch_size=64,
+            l2_weight=0.005,
             rng=rng,
             policy=learner.policy,
             custom_logger=logger,
-            device="cpu",
+            device="auto",
         )
         print("Starting Imitation Learning Training using BC:")
         bc_trainer.train(n_epochs=args.bc_epochs)
