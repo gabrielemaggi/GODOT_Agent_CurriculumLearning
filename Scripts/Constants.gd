@@ -9,7 +9,7 @@ const RAY_LENGTH = 30
 const RAND_OFFSET_SPAWN = 5.0
 
 
-const LOG_SAVE_PATH = "res://general_logs/run_logs/" 
+const LOG_SAVE_PATH = "./general_logs/run_logs/" 
 
 # costanti che definiscono il reward
 const REWARD_TARGET = 1
