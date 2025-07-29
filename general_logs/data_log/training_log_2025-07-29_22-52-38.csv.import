@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://16rc3cp4hffo"
+
+[deps]
+
+files=["res://general_logs/data_log/training_log_2025-07-29_22-52-38.Step.translation", "res://general_logs/data_log/training_log_2025-07-29_22-52-38.Value.translation"]
+
+source_file="res://general_logs/data_log/training_log_2025-07-29_22-52-38.csv"
+dest_files=["res://general_logs/data_log/training_log_2025-07-29_22-52-38.Step.translation", "res://general_logs/data_log/training_log_2025-07-29_22-52-38.Value.translation"]
+
+[params]
+
+compress=true
+delimiter=0
