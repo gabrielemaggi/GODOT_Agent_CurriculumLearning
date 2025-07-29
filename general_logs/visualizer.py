@@ -129,6 +129,7 @@ def plot_tensorboard_with_marks(csv_path, dat_path, time_column='Step', value_co
     # Customize the plot
     plt.xlabel(time_label)
     plt.ylabel(value_column)
+    plt.yscale("log")
     plt.title('TensorBoard Metric with Map Completion Marks')
     plt.grid(True, alpha=0.3)
     plt.legend()
@@ -147,8 +148,8 @@ def plot_tensorboard_with_marks(csv_path, dat_path, time_column='Step', value_co
 # Example usage
 if __name__ == "__main__":
     # Specify your file paths
-    csv_file = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/general_logs/data_log/curriculum_2025-07-24_21-40-07_new_sensors_1.csv"
-    dat_file = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/general_logs/run_logs/log_game2025-07-24_21-40-11.dat"
+    csv_file = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/general_logs/data_log/training_log_2025-07-29_22-52-38.csv"
+    dat_file = "/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/general_logs/run_logs/training_log_2025-07-29_22-52-38.dat"
 
     # Plot the data with completion marks
     plot_tensorboard_with_marks(
