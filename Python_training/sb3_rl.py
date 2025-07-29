@@ -81,12 +81,6 @@ else:
 
 # Helper functions
 def cleanup():
-    # Export ONNX
-    if args.onnx_export_path:
-        path_onnx = pathlib.Path(args.onnx_export_path).with_suffix(".onnx")
-        print(f"Exporting onnx to: {os.path.abspath(path_onnx)}")
-        export_model_as_onnx(model, str(path_onnx))
-
     # Save model
     if args.save_model_path:
         zip_save_path = pathlib.Path(args.save_model_path).with_suffix(".zip")

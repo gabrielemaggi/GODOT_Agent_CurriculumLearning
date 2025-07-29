@@ -55,7 +55,7 @@ func set_current_level():
 		add_child(current_level)
 		agent_level_spawn(current_level, agents)
 		level_managers = [current_level]
-	elif current_level_idx >= len(levels_path):
+	elif current_level_idx == len(levels_path):
 		print("Last level refresh")
 		spawn_multi_map()
 	else:

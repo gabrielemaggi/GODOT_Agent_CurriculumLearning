@@ -1,7 +1,7 @@
 #!/bin/bash
 
 BASE_EXPERIMENT_NAME="Curriculum"
-BASE_SAVE_PATH="./Models/" + ${BASE_EXPERIMENT_NAME} + "/"
+BASE_SAVE_PATH="./Models/${BASE_EXPERIMENT_NAME}/"
 LOG_DIR="./logs/curriculum_training/"
 
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
@@ -17,13 +17,12 @@ echo "  Log Directory:   $EXPERIMENT_DIR"
 
 # Launch the Python script with the calculated names
 python ../Python_training/sb3_rl.py \
-   --env_path=./Exe/Gym_Curr_Training.x86_64 \
-   --timesteps=5000000 \
+   --timesteps=5_000_000 \
    --save_model_path="$SAVE_PATH" \
    --experiment_name="$EXPERIMENT_NAME" \
    --experiment_dir="$EXPERIMENT_DIR" \
-   --speedup=16 \
-   --n_parallel=8 \
+   --speedup=30 \
+   --n_parallel=1 \
    --save_checkpoint_frequency=50000 \
-   --seed=4242 \
    --viz
+   # --env_path=./Exe/Gym_Curr_Training.x86_64 \
