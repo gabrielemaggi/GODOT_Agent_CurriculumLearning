@@ -1,8 +1,8 @@
 #!/bin/bash
 
-BASE_EXPERIMENT_NAME="Curriculum"
+BASE_EXPERIMENT_NAME="Reinforcement"
 BASE_SAVE_PATH="./Models/${BASE_EXPERIMENT_NAME}/"
-LOG_DIR="./logs/curriculum_training/"
+LOG_DIR="./logs/rl_vanilla/"
 
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 

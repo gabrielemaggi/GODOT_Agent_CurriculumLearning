@@ -1,16 +1,16 @@
 [gd_scene load_steps=15 format=3 uid="uid://c2u4ptx1peaa7"]
 
 [ext_resource type="Script" uid="uid://cv63v2ok7uh5h" path="res://Scripts/auto_train.gd" id="1_pqnah"]
-[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/LV1_Game_Rettilineo.tscn" id="2_kaqnt"]
-[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/LV2_Game_Curva.tscn" id="2_la4i0"]
-[ext_resource type="PackedScene" uid="uid://qwqba237rmhk" path="res://Scenes/Livelli/LV3_Game_Curva_sx.tscn" id="3_kaqnt"]
+[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/Curriculum/LV1_Game_Rettilineo.tscn" id="2_kaqnt"]
+[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Curriculum/LV2_Game_Curva.tscn" id="2_la4i0"]
+[ext_resource type="PackedScene" uid="uid://qwqba237rmhk" path="res://Scenes/Livelli/Curriculum/LV3_Game_Curva_sx.tscn" id="3_kaqnt"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="3_ljerc"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="4_kaqnt"]
-[ext_resource type="PackedScene" uid="uid://hnsltcxvmiym" path="res://Scenes/Livelli/LV5_Game_Curva_s_dx.tscn" id="5_2ux3h"]
+[ext_resource type="PackedScene" uid="uid://hnsltcxvmiym" path="res://Scenes/Livelli/Curriculum/LV5_Game_Curva_s_dx.tscn" id="5_2ux3h"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="5_o0180"]
-[ext_resource type="PackedScene" uid="uid://bdeir0oaxhdll" path="res://Scenes/Livelli/LV4_Game_Curva_s_sx.tscn" id="6_da1f7"]
-[ext_resource type="PackedScene" uid="uid://dpnbhhpgatiuy" path="res://Scenes/Livelli/LV9_Dcurve.tscn" id="7_u7ucv"]
-[ext_resource type="PackedScene" uid="uid://cuk8ab8xhwtoq" path="res://Scenes/Livelli/Maps/DCurve_op.tscn" id="8_8hcbp"]
+[ext_resource type="PackedScene" uid="uid://bdeir0oaxhdll" path="res://Scenes/Livelli/Curriculum/LV4_Game_Curva_s_sx.tscn" id="6_da1f7"]
+[ext_resource type="PackedScene" uid="uid://dpnbhhpgatiuy" path="res://Scenes/Livelli/Curriculum/LV9_Dcurve.tscn" id="7_u7ucv"]
+[ext_resource type="PackedScene" uid="uid://cuk8ab8xhwtoq" path="res://Scenes/Livelli/Maps/Curriculum_Maps/DCurve_op.tscn" id="8_8hcbp"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ulfpl"]
 panorama = ExtResource("4_kaqnt")

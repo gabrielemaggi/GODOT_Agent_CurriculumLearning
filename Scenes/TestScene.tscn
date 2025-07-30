@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://hv2axsbsk3s0"]
 
 [ext_resource type="Script" uid="uid://gu4ncgo0nrsv" path="res://Scripts/Test_script.gd" id="1_iufkg"]
-[ext_resource type="PackedScene" uid="uid://bdtbhym5ssyqd" path="res://Scenes/Livelli/Game_Test_diff.tscn" id="3_c264a"]
-[ext_resource type="PackedScene" uid="uid://ddjeoftycuig6" path="res://Scenes/Livelli/Game_Test.tscn" id="4_iufkg"]
+[ext_resource type="PackedScene" uid="uid://bdtbhym5ssyqd" path="res://Scenes/Livelli/Test/Game_Test_diff.tscn" id="3_c264a"]
+[ext_resource type="PackedScene" uid="uid://ddjeoftycuig6" path="res://Scenes/Livelli/Test/Game_Test.tscn" id="4_iufkg"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="12_l6hhx"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="13_kjcbk"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="14_837su"]

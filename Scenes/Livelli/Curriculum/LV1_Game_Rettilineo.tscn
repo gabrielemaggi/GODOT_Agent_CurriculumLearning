@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_kch3g"]
 [ext_resource type="PackedScene" uid="uid://bl6ltxa2xf20y" path="res://Scenes/Livelli/Components/traguardo.tscn" id="2_kch3g"]
 [ext_resource type="PackedScene" uid="uid://b52i7d8x36rgf" path="res://Scenes/Livelli/Components/ch.tscn" id="3_kch3g"]
-[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Livelli/Maps/Mappa_Rettilineo.tscn" id="4_fgofq"]
+[ext_resource type="PackedScene" uid="uid://b41yyexu8we7x" path="res://Scenes/Livelli/Maps/Curriculum_Maps/Mappa_Rettilineo.tscn" id="4_fgofq"]
 [ext_resource type="PackedScene" uid="uid://xsmam5cr6sre" path="res://Scenes/Livelli/Components/spawn_point.tscn" id="5_bko6k"]
 
 [sub_resource type="Curve3D" id="Curve3D_mlju2"]
