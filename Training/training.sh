@@ -2,7 +2,7 @@
 
 BASE_EXPERIMENT_NAME="Reinforcement"
 BASE_SAVE_PATH="./Models/${BASE_EXPERIMENT_NAME}/"
-LOG_DIR="./logs/rl_vanilla/"
+LOG_DIR="./logs/rl_3maps/"
 
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 

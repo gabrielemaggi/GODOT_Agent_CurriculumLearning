@@ -1,0 +1,102 @@
+[gd_scene load_steps=7 format=3 uid="uid://degvflfyk8pcn"]
+
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_wp8bo"]
+[ext_resource type="PackedScene" uid="uid://xsmam5cr6sre" path="res://Scenes/Livelli/Components/spawn_point.tscn" id="2_fq4dc"]
+[ext_resource type="PackedScene" uid="uid://bl6ltxa2xf20y" path="res://Scenes/Livelli/Components/traguardo.tscn" id="3_paklf"]
+[ext_resource type="PackedScene" uid="uid://b52i7d8x36rgf" path="res://Scenes/Livelli/Components/ch.tscn" id="4_c3yu0"]
+[ext_resource type="PackedScene" uid="uid://bgmfkk5u0plfb" path="res://Scenes/Livelli/Maps/Test_CompleteMaps/Test_Mappa_3.tscn" id="5_wp8bo"]
+
+[sub_resource type="Curve3D" id="Curve3D_wp8bo"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -0.611429, 0, 0.0334682, 0, 0, 0, 0, 0, 0, -14.3375, 0, -0.0402345, 0, 0, 0, 0, 0, 0, -16.1253, 0, -1.00116, 0, 0, 0, 0, 0, 0, -16.7846, 0, -2.52077, 0, 0, 0, 0, 0, 0, -16.6616, 0, -4.2415, 0, 0, 0, 0, 0, 0, -15.4102, 0, -4.84488, 0, 0, 0, 0, 0, 0, -14.4269, 0, -4.86722, 0, 0, 0, 0, 0, 0, -12.952, 0, -4.30854, 0, 0, 0, 0, 0, 0, -11.6559, 0, -3.85043, 0, 0, 0, 0, 0, 0, -10.1474, 0, -4.64375, 0, 0, 0, 0, 0, 0, -9.153, 0, -5.79463, 0, 0, 0, 0, 0, 0, -9.02054, 0, -7.99538, 0, 0, 0, 0, 0, 0, -9.02346, 0, -15.8659, 0, 0, 0, 0, 0, 0, -8.38657, 0, -16.8715, 0, 0, 0, 0, 0, 0, -7.20217, 0, -17.7989, 0, 0, 0, 0, 0, 0, -5.90603, 0, -17.9442, 0, 0, 0, 0, 0, 0, -4.38642, 0, -17.352, 0, 0, 0, 0, 0, 0, -3.82775, 0, -16.2793, 0, 0, 0, 0, 0, 0, -3.86127, 0, -15.2402, 0, 0, 0, 0, 0, 0, -4.63224, 0, -14.3351, 0, 0, 0, 0, 0, 0, -4.93393, 0, -13.3854, 0, 0, 0, 0, 0, 0, -5.11271, 0, -6.73709, 0, 0, 0, 0, 0, 0, -4.41728, 0, -5.363, 0, 0, 0, 0, 0, 0, -3.74686, 0, -4.70376, 0, 0, 0, 0, 0, 0, -2.2496, 0, -4.02217, 0, 0, 0, 0, 0, 0, 9.31506, 0, -3.83222, 0, 0, 0, 0, 0, 0, 10.6471, 0, -4.84447, 0, 0, 0, 0, 0, 0, 10.9823, 0, -6.07357, 0, 0, 0, 0, 0, 0, 10.3565, 0, -7.57083, 0, 0, 0, 0, 0, 0, 8.66933, 0, -8.0066, 0, 0, 0, 0, 0, 0, 0.736085, 0, -8.16303, 0, 0, 0, 0, 0, 0, -0.381273, 0, -8.69936, 0, 0, 0, 0, 0, 0, -0.850563, 0, -9.45916, 0, 0, 0, 0, 0, 0, -0.939952, 0, -10.2301, 0, 0, 0, 0, 0, 0, -0.548876, 0, -11.124, 0, 0, 0, 0, 0, 0, 0.34501, 0, -11.6604, 0, 0, 0, 0, 0, 0, 1.52941, 0, -11.7609, 0, 0, 0, 0, 0, 0, 10.7923, 0, -12.0626, 0, 0, 0, 0, 0, 0, 12.1943, 0, -13.0849, 0, 0, 0, 0, 0, 0, 12.8647, 0, -14.6939, 0, 0, 0, 0, 0, 0, 13.0993, 0, -16.3252, 0, 0, 0, 0, 0, 0, 14.0938, 0, -17.3085, 0, 0, 0, 0, 0, 0, 16.4626, 0, -17.9454, 0, 0, 0, 0, 0, 0, 18.6973, 0, -16.7833, 0, 0, 0, 0, 0, 0, 19.1107, 0, -15.2525, 0, 0, 0, 0, 0, 0, 18.6973, 0, -13.6882, 0, 0, 0, 0, 0, 0, 18.2392, 0, -12.4368, 0, 0, 0, 0, 0, 0, 17.8481, 0, -11.1965, 0, 0, 0, 0, 0, 0, 17.457, 0, -9.91157, 0, 0, 0, 0, 0, 0, 17.0995, 0, -8.72717, 0, 0, 0, 0, 0, 0, 17.6358, 0, -7.47573, 0, 0, 0, 0, 0, 0, 18.4403, 0, -6.32485, 0, 0, 0, 0, 0, 0, 19.6806, 0, -5.85556, 0, 0, 0, 0, 0, 0, 21.3342, 0, -5.52035, 0, 0, 0, 0, 0, 0, 22.7756, 0, -4.9058, 0, 0, 0, 0, 0, 0, 25.2732, 0, -3.68487, 0, 0, 0, 0, 0, 0, 26.2118, 0, -2.2323, 0, 0, 0, 0, 0, 0, 25.9324, 0, -0.612131, 0, 0, 0, 0, 0, 0, 24.6028, 0, 0.427012, 0, 0, 0, 0, 0, 0, 22.9379, 0, 1.14212, 0, 0, 0, 0, 0, 0, 20.5579, 0, 1.07396, 0, 0, 0, 0, 0, 0, 18.7925, 0, 0.59574, 0, 0, 0, 0, 0, 0, 17.0606, 0, 0.146923, 0, 0, 0, 0, 0, 0, 14.2173, 0, 0.0903048, 0, 0, 0, 0, 0, 0, 12.3677, 0, 0.103353, 0, 0, 0, 0, 0, 0, 3.43288, 0, 0.00632982),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 66
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_wp8bo")
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 9, 0)
+curve = SubResource("Curve3D_wp8bo")
+
+[node name="SpawnPoint" parent="." instance=ExtResource("2_fq4dc")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.67599, 7.63686, -0.0285034)
+
+[node name="Traguardo" parent="." instance=ExtResource("3_paklf")]
+transform = Transform3D(-1.15398e-07, 2.18557e-08, 1.2, -1.15398e-07, 0.5, -5.24537e-08, -2.64, -2.18557e-08, -5.24537e-08, 52.5, 19.3, -0.700001)
+
+[node name="Checkpoints" type="Node3D" parent="."]
+transform = Transform3D(1, 0, -1.73205, 0, 2, 0, 1.73205, 0, 1, -103, 10, 21)
+
+[node name="Ch1" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736122, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -13.103, 0, 1.09522)
+
+[node name="Ch2" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736122, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -45.0672, 0, 48.4587)
+
+[node name="Ch3" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736122, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -72.646, 0, 30.2266)
+
+[node name="Ch4" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.850001, -6.70178e-15, 2.38419e-07, -8.88178e-15, 1, 3.55271e-15, -1.19209e-07, 4.53586e-14, 1, -52.2489, 0, 3.89779)
+
+[node name="Ch5" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(-0.425, -7.57103e-08, -0.866026, -3.21769e-08, 1, -6.55671e-08, 0.736123, -5.32907e-14, -0.5, -84.7201, 0, -29.8606)
+
+[node name="Ch6" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736122, 5.85624e-09, 0.500001, -1.35996e-08, 1, 1.59995e-08, -0.425001, -2.18556e-08, 0.866026, -121.959, 0, -51.3606)
+
+[node name="Ch7" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(-0.425, -7.57103e-08, -0.866026, -3.21769e-08, 1, -6.55671e-08, 0.736123, -4.9738e-14, -0.5, -103.709, 0, -82.9705)
+
+[node name="Ch8" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(-0.425, -7.57103e-08, -0.866026, -3.21769e-08, 1, -6.55671e-08, 0.736123, -4.9738e-14, -0.5, -69.2201, 0, -56.7074)
+
+[node name="Ch9" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.425001, -3.78552e-08, -0.866026, 5.32907e-15, 1, -4.37114e-08, 0.736123, 2.18557e-08, 0.500001, -26.2783, 0, -42.8846)
+
+[node name="Ch10" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, 2.45373, 0, -88.65)
+
+[node name="Ch11" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.425, 4.79616e-14, 0.866026, -3.21769e-08, 1, 2.18557e-08, -0.736123, -4.37113e-08, 0.5, 19.1954, 0, -143.647)
+
+[node name="Ch12" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -14.4289, 0, -113.408)
+
+[node name="Ch13" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(-0.425, -7.57103e-08, -0.866026, -3.21769e-08, 1, -6.55671e-08, 0.736123, -4.9738e-14, -0.5, -50.3524, 0, -82.1873)
+
+[node name="Ch14" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -39.1418, 0, -134.605)
+
+[node name="Ch15" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.821038, 4.36679e-09, 0.258819, -5.90459e-09, 1, 9.05292e-09, -0.219997, -1.05423e-08, 0.965926, -22.1549, 0, -175.027)
+
+[node name="Ch16" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -40.7469, 0, -219.825)
+
+[node name="Ch17" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(-0.425, -7.57103e-08, -0.866026, -3.21769e-08, 1, -6.55671e-08, 0.736123, -4.9738e-14, -0.5, 3.74225, 0, -210.882)
+
+[node name="Ch18" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.601042, -2.65419e-08, -0.707107, 3.71177e-09, 1, -3.3169e-08, 0.601042, 2.03663e-08, 0.707107, 45.1644, 0, -195.627)
+
+[node name="Ch19" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.601042, -2.65419e-08, -0.707107, 3.71177e-09, 1, -3.3169e-08, 0.601042, 2.03663e-08, 0.707107, 67.3917, 0, -215.126)
+
+[node name="Ch20" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, 107.662, 0, -191.876)
+
+[node name="Ch21" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.601042, -2.65419e-08, -0.707107, 3.71177e-09, 1, -3.3169e-08, 0.601042, 2.03663e-08, 0.707107, 83.0997, 0, -163.333)
+
+[node name="Ch23" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.736123, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, 54.8497, 0, -114.403)
+
+[node name="Ch22" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
+transform = Transform3D(0.425, 4.79616e-14, 0.866026, -3.21769e-08, 1, 2.18557e-08, -0.736123, -4.37113e-08, 0.5, 104.707, 0, -224.759)
+
+[node name="Node3D" parent="." instance=ExtResource("5_wp8bo")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)

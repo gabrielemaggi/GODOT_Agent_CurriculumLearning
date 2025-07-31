@@ -69,6 +69,7 @@ func set_current_level():
 	#	spawn_multi_map()
 	else:
 		print("No more maps left. Exiting.")
+		$Sync.disconnect_from_server()
 		get_tree().quit()
 
 func clear_levels():

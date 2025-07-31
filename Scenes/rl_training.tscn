@@ -1,7 +1,9 @@
-[gd_scene load_steps=10 format=3 uid="uid://bmlff5eathfco"]
+[gd_scene load_steps=12 format=3 uid="uid://bmlff5eathfco"]
 
-[ext_resource type="Script" uid="uid://c34n6up6o20yp" path="res://Scenes/Livelli/Scripts/curriculum_training.gd" id="1_ra0n3"]
+[ext_resource type="Script" uid="uid://v7ysxq74mya" path="res://Scripts/rl_training.gd" id="1_crnhs"]
 [ext_resource type="PackedScene" uid="uid://ddjeoftycuig6" path="res://Scenes/Livelli/RL/Game_Lev0.tscn" id="2_b00rx"]
+[ext_resource type="PackedScene" uid="uid://d1clupqewnsbf" path="res://Scenes/Livelli/RL/Game_Lev1.tscn" id="3_7ypvw"]
+[ext_resource type="PackedScene" uid="uid://7xbersav10mw" path="res://Scenes/Livelli/RL/Game_Lev2.tscn" id="4_kuk5n"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="13_iuqn2"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="14_hbs1l"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="15_nm7yj"]
@@ -18,14 +20,13 @@ background_mode = 2
 sky = SubResource("Sky_6m011")
 
 [node name="RlTraining" type="Node3D"]
-script = ExtResource("1_ra0n3")
-levels_path = Array[PackedScene]([ExtResource("2_b00rx")])
+script = ExtResource("1_crnhs")
+levels_path = Array[PackedScene]([ExtResource("2_b00rx"), ExtResource("3_7ypvw"), ExtResource("4_kuk5n")])
 agent_scene = ExtResource("13_iuqn2")
-agent_number = 20
+agent_number = 1
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.0320143, -0.998393, 0.0467672, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381233, 0, 40, 0)
-current = true
 script = ExtResource("14_hbs1l")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
 
