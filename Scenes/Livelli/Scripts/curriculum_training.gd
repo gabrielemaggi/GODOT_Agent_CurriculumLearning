@@ -3,7 +3,6 @@ class_name CurriculumTraining
 
 @export var levels_path: Array[PackedScene]
 
-@export var last_levels: Array[PackedScene]
 
 @export var agent_scene: PackedScene
 @export var agent_number: int = Constants.AGENT_NUMBER_TRAIN
@@ -51,6 +50,7 @@ func check_map_change() -> void:
 		for player in agents:
 			player.ai_controller_3d.reset_success()
 		next_level()
+		
 	# elif map_ticks > Constants.LAST_LEVEL_TICKS:
 	#	print("No more maps left. Exiting.")
 	#	get_tree().quit()
@@ -103,7 +103,7 @@ func spawn_multi_map():
 	var y_offset := Constants.LEVEL_Y_BATCH_POSITION
 	var current_y := 0
 	
-	var num_maps := len(last_levels)
+	var num_maps := len(levels_path)
 	if num_maps == 0:
 		return
 		
@@ -116,7 +116,7 @@ func spawn_multi_map():
 	var agent_index := 0
 	
 	for i in range(num_maps):
-		var current_level = last_levels[i].instantiate()
+		var current_level = levels_path[i].instantiate()
 		add_child(current_level)
 		current_level.position.y = current_y
 		current_y += y_offset

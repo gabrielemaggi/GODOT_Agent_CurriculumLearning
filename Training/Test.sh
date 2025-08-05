@@ -3,12 +3,12 @@
 # =============================
 # CONFIGURATION
 # =============================
-MODEL_DIR="/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/Training/Models/Curriculum_NLastMap/"
-LOG_FILE="test_logs/evaluation_results.csv"
+MODEL_DIR="./Models/Curriculum_NLastMap/"
+LOG_FILE="test_logs/evaluation_results_map2.csv"
 N_EPISODES=100
 SPEEDUP=16
 SEED=4242
-ENV_PATH="/home/gabriele/Documents/UNI/Magistrale/ModelliSimulazione/Progetto/gym/Training/Exe/Gym_Test_Scene2.x86_64"
+ENV_PATH="./Exe/Gym_Test_Scene1.x86_64"
 # =============================
 # CREATE LOG FILE HEADER IF MISSING
 # =============================
