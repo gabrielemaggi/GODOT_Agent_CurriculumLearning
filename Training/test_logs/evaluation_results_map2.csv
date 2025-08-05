@@ -17,3 +17,4 @@ model_path,n_episodes,speedup,seed,mean_reward,std_reward
 ./Models/Curriculum//_20250801_150639.zip,100,16,4242,ERROR,ERROR
 ./Models/Curriculum_NLastMap//_20250805_172449.zip,100,16,4242,ERROR,ERROR
 ./Models/Curriculum_NLastMap//_20250805_172602.zip,100,16,4242,0.87,0.80
+./Models/Curriculum_NLastMap//_20250805_181955.zip,100,16,4242,1.33,0.72

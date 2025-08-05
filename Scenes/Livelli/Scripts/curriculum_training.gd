@@ -45,15 +45,15 @@ func check_map_change() -> void:
 		mean_success += player.ai_controller_3d.success_rate
 	mean_success /= max(1, agents.size())
 
-	if mean_success > Constants.MEAN_SUCCESS:
+	if mean_success > Constants.MEAN_SUCCESS and current_level_idx != len(levels_path):
 		print("Level complete! Advancing to next level.")
 		for player in agents:
 			player.ai_controller_3d.reset_success()
 		next_level()
 		
-	# elif map_ticks > Constants.LAST_LEVEL_TICKS:
-	#	print("No more maps left. Exiting.")
-	#	get_tree().quit()
+	elif map_ticks > Constants.LAST_LEVEL_TICKS:
+		print("No more maps left. Exiting.")
+		get_tree().quit()
 	
 		
 
