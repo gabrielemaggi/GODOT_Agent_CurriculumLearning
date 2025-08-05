@@ -1,0 +1,17 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://dhkhk1m0c8uqn"
+
+[deps]
+
+files=["res://Training/test_logs/evaluation_results.n.translation", "res://Training/test_logs/evaluation_results.speedup.translation", "res://Training/test_logs/evaluation_results.seed.translation", "res://Training/test_logs/evaluation_results.mean.translation", "res://Training/test_logs/evaluation_results.std.translation"]
+
+source_file="res://Training/test_logs/evaluation_results.csv"
+dest_files=["res://Training/test_logs/evaluation_results.n.translation", "res://Training/test_logs/evaluation_results.speedup.translation", "res://Training/test_logs/evaluation_results.seed.translation", "res://Training/test_logs/evaluation_results.mean.translation", "res://Training/test_logs/evaluation_results.std.translation"]
+
+[params]
+
+compress=true
+delimiter=0

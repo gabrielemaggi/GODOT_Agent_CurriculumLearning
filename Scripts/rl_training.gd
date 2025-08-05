@@ -3,7 +3,7 @@ class_name RlTraining
 
 @export var levels_path: Array[PackedScene]
 @export var agent_scene: PackedScene
-@export var agent_number: int = Constants.AGENT_NUMBER_TRAIN
+@export var agent_number: int = 45 # Constants.AGENT_NUMBER_TRAIN
 
 var current_level: Node3D
 var current_level_idx: int = 0
@@ -27,7 +27,8 @@ func _ready():
 
 	
 	init_agents()
-	set_current_level()
+	spawn_multi_map()
+	# set_current_level()
 
 func _physics_process(delta: float) -> void:
 	ticks += 1
@@ -44,7 +45,11 @@ func check_map_change() -> void:
 		print("Level complete! Advancing to next level.")
 		for player in agents:
 			player.ai_controller_3d.reset_success()
-		next_level()
+		
+		print("No more maps left. Exiting.")
+		get_tree().quit()
+		
+		# next_level()
 
 func set_current_level():
 	clear_levels()

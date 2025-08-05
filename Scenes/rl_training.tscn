@@ -23,7 +23,7 @@ sky = SubResource("Sky_6m011")
 script = ExtResource("1_crnhs")
 levels_path = Array[PackedScene]([ExtResource("2_b00rx"), ExtResource("3_7ypvw"), ExtResource("4_kuk5n")])
 agent_scene = ExtResource("13_iuqn2")
-agent_number = 1
+agent_number = 20
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.0320143, -0.998393, 0.0467672, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381233, 0, 40, 0)

@@ -18,16 +18,20 @@ script = ExtResource("1_wp8bo")
 
 [node name="Path3D" type="Path3D" parent="."]
 transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 9, 0)
+visible = false
 curve = SubResource("Curve3D_wp8bo")
 
 [node name="SpawnPoint" parent="." instance=ExtResource("2_fq4dc")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -9.67599, 7.63686, -0.0285034)
+visible = false
 
 [node name="Traguardo" parent="." instance=ExtResource("3_paklf")]
 transform = Transform3D(-1.15398e-07, 2.18557e-08, 1.2, -1.15398e-07, 0.5, -5.24537e-08, -2.64, -2.18557e-08, -5.24537e-08, 52.5, 19.3, -0.700001)
+visible = false
 
 [node name="Checkpoints" type="Node3D" parent="."]
 transform = Transform3D(1, 0, -1.73205, 0, 2, 0, 1.73205, 0, 1, -103, 10, 21)
+visible = false
 
 [node name="Ch1" parent="Checkpoints" instance=ExtResource("4_c3yu0")]
 transform = Transform3D(0.736122, -1.59995e-08, -0.5, 4.97779e-09, 1, -2.18557e-08, 0.425, 1.59995e-08, 0.866026, -13.103, 0, 1.09522)

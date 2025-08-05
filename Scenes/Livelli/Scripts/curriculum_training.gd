@@ -2,6 +2,9 @@ extends Node3D
 class_name CurriculumTraining
 
 @export var levels_path: Array[PackedScene]
+
+@export var last_levels: Array[PackedScene]
+
 @export var agent_scene: PackedScene
 @export var agent_number: int = Constants.AGENT_NUMBER_TRAIN
 
@@ -9,7 +12,7 @@ var current_level: Node3D
 var current_level_idx: int = 0
 var level_managers: Array[Node3D] = []
 var ticks: int = 0
-
+var map_ticks: int = 0
 var agents: Array[Node3D] = []
 @export var speed_up: int = 16
 
@@ -31,6 +34,9 @@ func _ready():
 
 func _physics_process(delta: float) -> void:
 	ticks += 1
+	if current_level_idx == len(levels_path):
+		map_ticks += 1
+	
 	if ticks % 60 == 0:
 		check_map_change()
 
@@ -45,6 +51,11 @@ func check_map_change() -> void:
 		for player in agents:
 			player.ai_controller_3d.reset_success()
 		next_level()
+	# elif map_ticks > Constants.LAST_LEVEL_TICKS:
+	#	print("No more maps left. Exiting.")
+	#	get_tree().quit()
+	
+		
 
 func set_current_level():
 	clear_levels()
@@ -92,7 +103,7 @@ func spawn_multi_map():
 	var y_offset := Constants.LEVEL_Y_BATCH_POSITION
 	var current_y := 0
 	
-	var num_maps := len(levels_path)
+	var num_maps := len(last_levels)
 	if num_maps == 0:
 		return
 		
@@ -105,7 +116,7 @@ func spawn_multi_map():
 	var agent_index := 0
 	
 	for i in range(num_maps):
-		var current_level = levels_path[i].instantiate()
+		var current_level = last_levels[i].instantiate()
 		add_child(current_level)
 		current_level.position.y = current_y
 		current_y += y_offset

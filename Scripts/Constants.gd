@@ -1,7 +1,7 @@
 extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
-const AGENT_NUMBER_TRAIN = 15
+const AGENT_NUMBER_TRAIN = 20
 const TEST_AGENTS = 20
 
 const MEAN_SUCCESS = 30
@@ -28,9 +28,10 @@ const STEP_WITHOUT_REWARD = 5000
 const MAX_STEPS_AGENT = 8000
 
 
+const TEST_TICKS = 51000
 
 const CHANGE_MAP = 50000
 const LEVEL_Y_BATCH_POSITION = 60
 
 # Durata dell'ultimo livello
-const LAST_LEVEL_TICKS = 50000
+const LAST_LEVEL_TICKS = 80000

@@ -1,8 +1,8 @@
 #!/bin/bash
 
-BASE_EXPERIMENT_NAME="Reinforcement"
+BASE_EXPERIMENT_NAME="Curriculum_NLastMap"
 BASE_SAVE_PATH="./Models/${BASE_EXPERIMENT_NAME}/"
-LOG_DIR="./logs/rl_3maps/"
+LOG_DIR="./logs/${BASE_EXPERIMENT_NAME}/"
 
 TIMESTAMP=$(date +%Y%m%d_%H%M%S)
 
@@ -16,7 +16,7 @@ echo "  Save Model Path: $SAVE_PATH"
 echo "  Log Directory:   $EXPERIMENT_DIR"
 
 # Launch the Python script with the calculated names
-python ../Python_training/sb3_rl.py \
+python ./Python_training/sb3_rl.py \
    --timesteps=5_000_000 \
    --save_model_path="$SAVE_PATH" \
    --experiment_name="$EXPERIMENT_NAME" \
