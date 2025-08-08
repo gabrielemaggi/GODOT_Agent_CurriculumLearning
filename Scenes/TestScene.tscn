@@ -1,7 +1,7 @@
 [gd_scene load_steps=10 format=3 uid="uid://hv2axsbsk3s0"]
 
 [ext_resource type="Script" uid="uid://gu4ncgo0nrsv" path="res://Scripts/Test_script.gd" id="1_iufkg"]
-[ext_resource type="PackedScene" uid="uid://degvflfyk8pcn" path="res://Scenes/Livelli/Test/Game_Test_diff_2.tscn" id="3_6xh1p"]
+[ext_resource type="PackedScene" uid="uid://degvflfyk8pcn" path="res://Scenes/Livelli/Test/Game_Test_diff_2.tscn" id="2_qsjrb"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="12_l6hhx"]
 [ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="13_kjcbk"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="14_837su"]
@@ -19,8 +19,9 @@ sky = SubResource("Sky_6m011")
 
 [node name="TestScene" type="Node3D"]
 script = ExtResource("1_iufkg")
-levels_path = Array[PackedScene]([ExtResource("3_6xh1p")])
+levels_path = Array[PackedScene]([ExtResource("2_qsjrb")])
 agent_scene = ExtResource("12_l6hhx")
+agent_number = 1
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
 transform = Transform3D(0.0320143, -0.998393, 0.0467673, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381232, 0.28355, 36.1315, -6.10313)
@@ -30,7 +31,7 @@ metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("14_837su")
-speed_up = 16.0
+speed_up = 5.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

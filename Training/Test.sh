@@ -3,8 +3,8 @@
 # =============================
 # CONFIGURATION
 # =============================
-MODEL_DIR="./Models/Curriculum_NLastMap/"
-LOG_FILE="test_logs/evaluation_results_map2.csv"
+MODEL_DIR="./Models/Selected/"
+LOG_FILE="test_logs/Test_CL-RL-IL_map1_1.csv"
 N_EPISODES=100
 SPEEDUP=16
 SEED=4242

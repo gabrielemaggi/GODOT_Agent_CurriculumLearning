@@ -43,7 +43,7 @@ def main():
     # Create environment
     env = SBGSingleObsEnv(
         env_path=args.env_path,
-        show_window=True,  # Always visualize during evaluation
+        show_window=True,
         seed=args.seed,
         n_parallel=1,
         speedup=args.speedup,
@@ -68,7 +68,7 @@ def main():
         model,
         env,
         n_eval_episodes=args.n_episodes,
-        deterministic=False
+        deterministic=True
     )
 
     print(f"Mean reward = {mean_reward:.2f} +/- {std_reward:.2f}")

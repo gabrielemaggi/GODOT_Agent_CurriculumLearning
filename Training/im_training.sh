@@ -17,13 +17,15 @@ echo "  Log Directory:   $EXPERIMENT_DIR"
 
 # Launch the Python script with the calculated names
 python ./Python_training/sb3_imitation.py \
-  --demo_files ../ImitationLearning/CurDemo/* \
+  --demo_files ../ImitationLearning/RL_Maps/* ../ImitationLearning/CurDemo/* \
   --bc_epochs 200 \
   --rl_timesteps 5_000_000 \
   --speedup 16 \
   --experiment_name="$EXPERIMENT_NAME" \
   --save_model_path="$SAVE_PATH" \
-# demo per mappe curriculum
+
+
+  # demo per mappe curriculum
   # --demo_files ../ImitationLearning/demo_gheb_2025-07-28_15-29-33.json \
   #             ../ImitationLearning/demo_gheb_2025-07-28_15-34-15.json \
   #             ../ImitationLearning/demo_verdi_2025-07-28_15-36-39.json \

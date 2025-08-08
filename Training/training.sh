@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BASE_EXPERIMENT_NAME="Curriculum_NLastMap"
+BASE_EXPERIMENT_NAME="Curriculum_RL"
 BASE_SAVE_PATH="./Models/${BASE_EXPERIMENT_NAME}/"
 LOG_DIR="./logs/${BASE_EXPERIMENT_NAME}/"
 

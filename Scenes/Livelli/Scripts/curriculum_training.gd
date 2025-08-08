@@ -2,7 +2,7 @@ extends Node3D
 class_name CurriculumTraining
 
 @export var levels_path: Array[PackedScene]
-
+@export var last_levels: Array[PackedScene]
 
 @export var agent_scene: PackedScene
 @export var agent_number: int = Constants.AGENT_NUMBER_TRAIN
@@ -45,16 +45,15 @@ func check_map_change() -> void:
 		mean_success += player.ai_controller_3d.success_rate
 	mean_success /= max(1, agents.size())
 
-	if mean_success > Constants.MEAN_SUCCESS and current_level_idx != len(levels_path):
+	if mean_success > Constants.MEAN_SUCCESS: # and len(levels_path) != current_level_idx:
 		print("Level complete! Advancing to next level.")
 		for player in agents:
 			player.ai_controller_3d.reset_success()
 		next_level()
+	#elif map_ticks > Constants.LAST_LEVEL_TICKS:
+	#	print("No more maps left. Exiting.")
+	#	get_tree().quit()
 		
-	elif map_ticks > Constants.LAST_LEVEL_TICKS:
-		print("No more maps left. Exiting.")
-		get_tree().quit()
-	
 		
 
 func set_current_level():
@@ -103,7 +102,7 @@ func spawn_multi_map():
 	var y_offset := Constants.LEVEL_Y_BATCH_POSITION
 	var current_y := 0
 	
-	var num_maps := len(levels_path)
+	var num_maps := len(last_levels)
 	if num_maps == 0:
 		return
 		
@@ -116,7 +115,7 @@ func spawn_multi_map():
 	var agent_index := 0
 	
 	for i in range(num_maps):
-		var current_level = levels_path[i].instantiate()
+		var current_level = last_levels[i].instantiate()
 		add_child(current_level)
 		current_level.position.y = current_y
 		current_y += y_offset
