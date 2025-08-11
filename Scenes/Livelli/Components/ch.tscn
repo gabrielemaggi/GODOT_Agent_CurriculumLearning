@@ -14,6 +14,6 @@ script = ExtResource("1_yoasq")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Checkpoint"]
 shape = SubResource("BoxShape3D_j5yw3")
-debug_color = Color(0, 0.73098, 0.340381, 0.42)
+debug_color = Color(0, 0.73, 0.340667, 1)
 
 [connection signal="body_entered" from="Checkpoint" to="Checkpoint" method="_on_body_entered"]

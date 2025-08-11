@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="4_70aqg"]
 [ext_resource type="PackedScene" uid="uid://hnsltcxvmiym" path="res://Scenes/Livelli/Curriculum/LV5_Game_Curva_s_dx.tscn" id="4_oaw58"]
 [ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Curriculum/LV2_Game_Curva.tscn" id="4_yr5jv"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="5_1dweb"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://Scripts/camera.gd" id="5_1dweb"]
 [ext_resource type="PackedScene" uid="uid://bdeir0oaxhdll" path="res://Scenes/Livelli/Curriculum/LV4_Game_Curva_s_sx.tscn" id="5_6166k"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="5_c8424"]
 [ext_resource type="PackedScene" uid="uid://qwqba237rmhk" path="res://Scenes/Livelli/Curriculum/LV3_Game_Curva_sx.tscn" id="7_go4rw"]

@@ -14,7 +14,7 @@ func _process(delta):
 	var curve : Curve3D
 	var points = []
 	for p in path: 
-		point = Curve3DPoint.create(p)
+		var point = curve.create(p)
 		points.append(point)
 	curve.points = points
 	path_node.curve = curve

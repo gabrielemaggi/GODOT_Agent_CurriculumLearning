@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://d1clupqewnsbf" path="res://Scenes/Livelli/RL/Game_Lev1.tscn" id="3_7ypvw"]
 [ext_resource type="PackedScene" uid="uid://7xbersav10mw" path="res://Scenes/Livelli/RL/Game_Lev2.tscn" id="4_kuk5n"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="13_iuqn2"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="14_hbs1l"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://Scripts/camera.gd" id="14_hbs1l"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="15_nm7yj"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="16_xa8gl"]
 

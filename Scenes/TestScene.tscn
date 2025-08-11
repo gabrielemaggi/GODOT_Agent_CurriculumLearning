@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://gu4ncgo0nrsv" path="res://Scripts/Test_script.gd" id="1_iufkg"]
 [ext_resource type="PackedScene" uid="uid://degvflfyk8pcn" path="res://Scenes/Livelli/Test/Game_Test_diff_2.tscn" id="2_qsjrb"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="12_l6hhx"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="13_kjcbk"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://Scripts/camera.gd" id="13_kjcbk"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="14_837su"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="15_e2ukc"]
 
@@ -31,6 +31,7 @@ metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("14_837su")
+control_mode = 0
 speed_up = 5.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
