@@ -7,7 +7,6 @@ from stable_baselines3.common.vec_env.vec_monitor import VecMonitor
 from stable_baselines3.common.evaluation import evaluate_policy
 from godot_rl.wrappers.sbg_single_obs_wrapper import SBGSingleObsEnv
 
-# === Configuration ===
 MODEL_DIR = "./Models/Imitation/"
 LOG_FILE = "test_logs/evaluation_results_Im_map_2.json"
 N_EPISODES = 100
@@ -19,13 +18,11 @@ N_RUNS = 10
 os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
 
 def initialize_log_file():
-    """Initialize the log file with empty structure if it doesn't exist"""
     if not os.path.isfile(LOG_FILE):
         with open(LOG_FILE, "w") as f:
             json.dump({"models": []}, f)
 
 def load_existing_results():
-    """Load existing results from log file"""
     if os.path.isfile(LOG_FILE):
         try:
             with open(LOG_FILE, "r") as f:
@@ -36,7 +33,6 @@ def load_existing_results():
     return []
 
 def save_results(results):
-    """Save results to log file"""
     with open(LOG_FILE, "w") as f:
         json.dump({"models": results}, f, indent=4)
 
@@ -73,7 +69,7 @@ def evaluate_model(model_path, n_episodes, speedup, seed, env_path):
         print(f"Failed to evaluate model {model_path} with seed {seed}: {e}")
         return None
 
-# === Main Evaluation Loop ===
+
 initialize_log_file()
 all_models_data = load_existing_results()
 
@@ -94,8 +90,8 @@ else:
             mean_reward, std_reward = result
             runs.append({
                 "seed": seed,
-                "mean_reward": float(mean_reward),  # Ensure float serialization
-                "std_reward": float(std_reward)     # Ensure float serialization
+                "mean_reward": float(mean_reward),
+                "std_reward": float(std_reward)
             })
             mean_rewards.append(float(mean_reward))
 

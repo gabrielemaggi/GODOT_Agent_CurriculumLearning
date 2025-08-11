@@ -15,7 +15,6 @@ echo "  Experiment Name: $EXPERIMENT_NAME"
 echo "  Save Model Path: $SAVE_PATH"
 echo "  Log Directory:   $EXPERIMENT_DIR"
 
-# Launch the Python script with the calculated names
 python ./Python_training/sb3_rl.py \
    --timesteps=5_000_000 \
    --save_model_path="$SAVE_PATH" \
