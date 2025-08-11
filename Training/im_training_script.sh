@@ -1,1 +1,0 @@
-python ../Python_training/sb3_im_custom.py --demo_files ../ImitationLearning/demo_verdi_2025-07-28_09-49-39.json ../ImitationLearning/demo_gheb_2025-07-28_09-48-32.json  --bc_epochs 100 --rl_timesteps 1_000_000 --viz

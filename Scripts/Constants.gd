@@ -1,10 +1,10 @@
 extends Node
 
 # File contenente le costanti del progetto per migliorarne il controllo
-const AGENT_NUMBER_TRAIN = 15
+const AGENT_NUMBER_TRAIN = 20
 const TEST_AGENTS = 20
 
-const MEAN_SUCCESS = 10
+const MEAN_SUCCESS = 30
 const RAY_LENGTH = 30
 const RAND_OFFSET_SPAWN = 5.0
 
@@ -20,14 +20,18 @@ const REWARD_HIT_OBS = -0.5
 const PROGRESS_DOPA = 0.005
 const MAX_STEPS_REW = -1
 
-# Costanti di settaggio
-const STEP_WITHOUT_REWARD = 2000
-const MAX_STEPS_AGENT = 5000
-const LEVEL_BATCH_SIZE = 1
 const WALL_DIST_PUNISHMENT = 0.75
+
+
+# Costanti di settaggio
+const STEP_WITHOUT_REWARD = 5000
+const MAX_STEPS_AGENT = 8000
+
+
+const TEST_TICKS = 51000
 
 const CHANGE_MAP = 50000
 const LEVEL_Y_BATCH_POSITION = 60
 
 # Durata dell'ultimo livello
-const LAST_LEVEL_TICKS = 50000
+const LAST_LEVEL_TICKS = 80000

@@ -26,8 +26,8 @@ func _ready():
 	var timestamp = Time.get_date_string_from_system() + "_" + Time.get_time_string_from_system()
 	timestamp = timestamp.replace(":", "-")
 
-	var file_path = Constants.LOG_SAVE_PATH + "training_log_" + timestamp + ".dat"
-	self.logfile = FileAccess.open(file_path, FileAccess.WRITE)
+	# var file_path = Constants.LOG_SAVE_PATH + "testing_log_" + timestamp + ".dat"
+	# self.logfile = FileAccess.open(file_path, FileAccess.WRITE)
 
 	init_agents()
 	set_current_level()
@@ -39,30 +39,26 @@ func _physics_process(delta: float) -> void:
 
 func check_map_change() -> void:
 	if current_level_idx >= len(levels_path):
-		# All levels done; just run multi-map mode
 		return
-
+		
 	var mean_success := 0.0
 	for player in agents:
 		mean_success += player.ai_controller_3d.success_rate
 	mean_success /= max(1, agents.size())
-
-	if mean_success > Constants.MEAN_SUCCESS:
-		print("Level complete! Advancing to next level.")
-		for player in agents:
-			player.ai_controller_3d.reset_success()
-		
-		next_level()
-
-	elif current_level_idx == len(levels_path) - 1 && ticks > Constants.LAST_LEVEL_TICKS:
-		# Special handling for last level timeout
+	
+	#if mean_success > Constants.MEAN_SUCCESS:
+	#	print("Level complete! Advancing to next level.")
+	#	for player in agents:
+	#		player.ai_controller_3d.reset_success()
+	#	next_level()
+	if ticks > Constants.TEST_TICKS:
 		get_tree().quit()
 
 func set_current_level():
 	clear_levels()
 	level_start_time = Time.get_ticks_msec() / 1000.0
+	
 	if current_level_idx < len(levels_path):
-		# Load single level
 		current_level = levels_path[current_level_idx].instantiate()
 		add_child(current_level)
 		agent_level_spawn(current_level, agents)
@@ -73,6 +69,7 @@ func set_current_level():
 	#	spawn_multi_map()
 	else:
 		print("No more maps left. Exiting.")
+		$Sync.disconnect_from_server()
 		get_tree().quit()
 
 func clear_levels():
@@ -84,7 +81,6 @@ func clear_levels():
 func next_level():
 	var time_elapsed = (Time.get_ticks_msec() / 1000.0) - level_start_time
 	
-	# Optional: Write to file
 	if logfile:
 		print("Map %d completed in %.2f seconds." % [current_level_idx, time_elapsed])
 		logfile.store_line("Map %d completed in %.2f seconds." % [current_level_idx, time_elapsed])

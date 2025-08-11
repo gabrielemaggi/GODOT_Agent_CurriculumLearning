@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://bdeir0oaxhdll"]
+
+[ext_resource type="Script" uid="uid://h5k5sar6dg0h" path="res://Scenes/Livelli/Scripts/GameManager.gd" id="1_vs4g3"]
+[ext_resource type="PackedScene" uid="uid://b52i7d8x36rgf" path="res://Scenes/Livelli/Components/ch.tscn" id="2_hqpsj"]
+[ext_resource type="PackedScene" uid="uid://bl6ltxa2xf20y" path="res://Scenes/Livelli/Components/traguardo.tscn" id="4_vs4g3"]
+[ext_resource type="PackedScene" uid="uid://cnejo6srix8dk" path="res://Scenes/Livelli/Maps/Curriculum_Maps/Curva_s_sx.tscn" id="5_bly11"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fdm16"]
+
+[sub_resource type="Curve3D" id="Curve3D_vs4g3"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0.0318069, -2.43187e-05, 1.28137, 0, 0, 0, 0, 0, 0, 0.0143013, -2.43187e-05, 38.737, 0, 0, 0, 0, 0, 0, 0.437744, -2.43187e-05, 41.4471, 0, 0, 0, 0, 0, 0, 1.19994, -2.43187e-05, 42.8868, 0, 0, 0, 0, 0, 0, 2.55496, -2.43187e-05, 44.6652, 0, 0, 0, 0, 0, 0, 3.90997, -2.43187e-05, 46.1896, 0, 0, 0, 0, 0, 0, 6.02719, -2.43187e-05, 48.0528, 0, 0, 0, 0, 0, 0, 7.72096, -2.43187e-05, 49.3231, 0, 0, 0, 0, 0, 0, 11.2779, -2.43187e-05, 50.7628, 0, 0, 0, 0, 0, 0, 13.465, -2.43187e-05, 51.849, 0, 0, 0, 0, 0, 0, 16.3454, -2.43187e-05, 52.5403, 0, 0, 0, 0, 0, 0, 20.6085, -2.43187e-05, 53.462, 0, 0, 0, 0, 0, 0, 24.6411, -2.43187e-05, 54.0381, 0, 0, 0, 0, 0, 0, 56.0956, -2.43187e-05, 54.8446),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+point_count = 14
+
+[node name="Game" type="Node3D"]
+script = ExtResource("1_vs4g3")
+
+[node name="SpawnPoint" type="Node3D" parent="."]
+transform = Transform3D(0.7, 0, 0, 0, 1, 0, 0, 0, 3.04, -40.3821, 5.25979, -46.3658)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SpawnPoint"]
+mesh = SubResource("PlaneMesh_fdm16")
+
+[node name="Checkpoints" type="Node3D" parent="."]
+
+[node name="Ch1" parent="Checkpoints" instance=ExtResource("2_hqpsj")]
+transform = Transform3D(1.41421, 0, 1.41421, 0, 1, 0, -1.41421, 0, 1.41421, -35, 9.6962, 3)
+
+[node name="CurvaSSx" parent="." instance=ExtResource("5_bly11")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.419, 5.1, -44.84)
+curve = SubResource("Curve3D_vs4g3")
+
+[node name="Traguardo" parent="." instance=ExtResource("4_vs4g3")]
+transform = Transform3D(-1.15398e-07, 0, 0.8, 0, 0.4875, 0, -2.64, 0, -3.49691e-08, 15, 16.3, 14)

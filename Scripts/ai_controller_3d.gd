@@ -159,15 +159,14 @@ func set_action(action = null) -> void:
 		# print(action)
 		move_action = action["move_action"] - 1
 		accel_action = action["accel_action"] - 1
-		
-	
-
 
 
 func get_info() -> Dictionary:
 	if done:
 		return {"terminal_observation": true}
 	return  {"terminal_observation": false}
+
+
 # -----------------------------------------------------------------------------#
 #-- Methods that can be overridden if needed --#
 

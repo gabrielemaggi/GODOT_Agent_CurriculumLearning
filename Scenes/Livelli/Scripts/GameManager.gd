@@ -22,8 +22,6 @@ func _ready():
 	inverse_transform = path_node.transform.affine_inverse()
 
 func __player_percent(global_player_position):
-	# Optional: Get offset (distance along the path)
-	
 	var offset = path_node.curve.get_closest_offset(inverse_transform * global_player_position)
 	var position = path_node.curve.get_closest_point(inverse_transform * global_player_position)
 	var path_length = path_node.curve.get_baked_length()

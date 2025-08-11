@@ -1,21 +1,24 @@
-[gd_scene load_steps=20 format=3 uid="uid://brp86g4fdh6in"]
+[gd_scene load_steps=23 format=3 uid="uid://brp86g4fdh6in"]
 
 [ext_resource type="Script" uid="uid://c34n6up6o20yp" path="res://Scenes/Livelli/Scripts/curriculum_training.gd" id="1_rqldb"]
-[ext_resource type="PackedScene" uid="uid://chls27ryqt6qb" path="res://Scenes/Livelli/LV0_Game_Rettilineo_cortissimo.tscn" id="2_7oyh3"]
-[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/LV1_Game_Rettilineo.tscn" id="2_ro6mu"]
+[ext_resource type="PackedScene" uid="uid://chls27ryqt6qb" path="res://Scenes/Livelli/Curriculum/LV0_Game_Rettilineo_cortissimo.tscn" id="2_7oyh3"]
+[ext_resource type="PackedScene" uid="uid://c1gjxgl47xcnm" path="res://Scenes/Livelli/Curriculum/LV1_Game_Rettilineo.tscn" id="2_ro6mu"]
 [ext_resource type="PackedScene" uid="uid://d1d0adnny67ho" path="res://Scenes/Muscle/Muscle Car.tscn" id="4_70aqg"]
-[ext_resource type="PackedScene" uid="uid://hnsltcxvmiym" path="res://Scenes/Livelli/LV5_Game_Curva_s_dx.tscn" id="4_oaw58"]
-[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/LV2_Game_Curva.tscn" id="4_yr5jv"]
-[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://camera.gd" id="5_1dweb"]
-[ext_resource type="PackedScene" uid="uid://bdeir0oaxhdll" path="res://Scenes/Livelli/LV4_Game_Curva_s_sx.tscn" id="5_6166k"]
+[ext_resource type="PackedScene" uid="uid://hnsltcxvmiym" path="res://Scenes/Livelli/Curriculum/LV5_Game_Curva_s_dx.tscn" id="4_oaw58"]
+[ext_resource type="PackedScene" uid="uid://bakr3usams8m7" path="res://Scenes/Livelli/Curriculum/LV2_Game_Curva.tscn" id="4_yr5jv"]
+[ext_resource type="Script" uid="uid://drxp7g5halctp" path="res://Scripts/camera.gd" id="5_1dweb"]
+[ext_resource type="PackedScene" uid="uid://bdeir0oaxhdll" path="res://Scenes/Livelli/Curriculum/LV4_Game_Curva_s_sx.tscn" id="5_6166k"]
 [ext_resource type="Script" uid="uid://1v5d6yyll2uo" path="res://addons/godot_rl_agents/sync.gd" id="5_c8424"]
-[ext_resource type="PackedScene" uid="uid://qwqba237rmhk" path="res://Scenes/Livelli/LV3_Game_Curva_sx.tscn" id="7_go4rw"]
+[ext_resource type="PackedScene" uid="uid://qwqba237rmhk" path="res://Scenes/Livelli/Curriculum/LV3_Game_Curva_sx.tscn" id="7_go4rw"]
 [ext_resource type="Texture2D" uid="uid://bpkcn2fq6gu3l" path="res://Assets/Kits/kloppenheim_06_puresky_2k.hdr" id="7_t56eg"]
-[ext_resource type="PackedScene" uid="uid://dpnbhhpgatiuy" path="res://Scenes/Livelli/LV9_Dcurve.tscn" id="8_t3pqw"]
-[ext_resource type="PackedScene" uid="uid://b32hsnsmf7xaw" path="res://Scenes/Livelli/LV10_DCurve_op.tscn" id="9_duh3h"]
-[ext_resource type="PackedScene" uid="uid://c33nyag7qg7mo" path="res://Scenes/Livelli/LV6_Game_UCurve.tscn" id="10_766qm"]
-[ext_resource type="PackedScene" uid="uid://vd8kdi3fvthj" path="res://Scenes/Livelli/LV8_UCurve_s.tscn" id="10_6166k"]
-[ext_resource type="PackedScene" uid="uid://bptxps5hrr3rm" path="res://Scenes/Livelli/LV7_Game_UCurve_op.tscn" id="11_wavcl"]
+[ext_resource type="PackedScene" uid="uid://dpnbhhpgatiuy" path="res://Scenes/Livelli/Curriculum/LV9_Dcurve.tscn" id="8_t3pqw"]
+[ext_resource type="PackedScene" uid="uid://b32hsnsmf7xaw" path="res://Scenes/Livelli/Curriculum/LV10_DCurve_op.tscn" id="9_duh3h"]
+[ext_resource type="PackedScene" uid="uid://c33nyag7qg7mo" path="res://Scenes/Livelli/Curriculum/LV6_Game_UCurve.tscn" id="10_766qm"]
+[ext_resource type="PackedScene" uid="uid://vd8kdi3fvthj" path="res://Scenes/Livelli/Curriculum/LV8_UCurve_s.tscn" id="10_6166k"]
+[ext_resource type="PackedScene" uid="uid://bptxps5hrr3rm" path="res://Scenes/Livelli/Curriculum/LV7_Game_UCurve_op.tscn" id="11_wavcl"]
+[ext_resource type="PackedScene" uid="uid://ddjeoftycuig6" path="res://Scenes/Livelli/RL/Game_Lev0.tscn" id="13_duh3h"]
+[ext_resource type="PackedScene" uid="uid://d1clupqewnsbf" path="res://Scenes/Livelli/RL/Game_Lev1.tscn" id="14_766qm"]
+[ext_resource type="PackedScene" uid="uid://7xbersav10mw" path="res://Scenes/Livelli/RL/Game_Lev2.tscn" id="15_wavcl"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_yr5jv"]
 panorama = ExtResource("7_t56eg")
@@ -30,17 +33,18 @@ sky = SubResource("Sky_6m011")
 [node name="CurriculumTraining" type="Node3D"]
 script = ExtResource("1_rqldb")
 levels_path = Array[PackedScene]([ExtResource("2_7oyh3"), ExtResource("2_ro6mu"), ExtResource("4_yr5jv"), ExtResource("4_oaw58"), ExtResource("5_6166k"), ExtResource("7_go4rw"), ExtResource("10_766qm"), ExtResource("11_wavcl"), ExtResource("10_6166k"), ExtResource("8_t3pqw"), ExtResource("9_duh3h")])
+last_levels = Array[PackedScene]([ExtResource("13_duh3h"), ExtResource("14_766qm"), ExtResource("15_wavcl")])
 agent_scene = ExtResource("4_70aqg")
-agent_number = 1
 
 [node name="FreeLookCamera" type="Camera3D" parent="."]
-transform = Transform3D(0.0320143, -0.998393, 0.0467673, -0.0396432, 0.045486, 0.998178, -0.998701, -0.03381, -0.0381232, 0.28355, 36.1315, -6.10313)
+transform = Transform3D(-4.37114e-08, -1, 0, -4.37114e-08, 1.91069e-15, 1, -1, 4.37114e-08, -4.37114e-08, 0, 150, 0)
 current = true
 script = ExtResource("5_1dweb")
 metadata/_custom_type_script = "uid://drxp7g5halctp"
 
 [node name="Sync" type="Node" parent="."]
 script = ExtResource("5_c8424")
+speed_up = 20.0
 metadata/_custom_type_script = "uid://1v5d6yyll2uo"
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

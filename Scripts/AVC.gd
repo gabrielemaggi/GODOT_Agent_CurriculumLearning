@@ -82,7 +82,7 @@ func _ready() -> void:
 	
 	ai_controller_3d.init(self)
 
-	ai_controller_3d.expert_demo_save_path = "./demo_gheb_" + Library.get_timestamps() + ".json" 
+	ai_controller_3d.expert_demo_save_path = "./demo_verdi_rl_" + Library.get_timestamps() + ".json" 
  	# 	res://ImitationLearning/Experts_ex
 	rays = ray_cast_sensor_3d.rays
 
@@ -126,7 +126,7 @@ func _physics_process(delta: float) -> void:
 		#else:
 		ai_controller_3d.check_reset_condition()
 		
-		movement = lerp(movement, ai_controller_3d.move_action * 0.4, 5 * delta) 
+		movement = lerp(movement, ai_controller_3d.move_action * 0.3, 5 * delta) 
 		# movement = ai_controller_3d.move_action
 		acceleration = ai_controller_3d.accel_action
 		

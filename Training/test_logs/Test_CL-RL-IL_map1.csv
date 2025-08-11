@@ -1,0 +1,7 @@
+model_path,n_episodes,speedup,seed,mean_reward,std_reward
+./Models/Selected//CL_V1.zip,100,16,4242,1.48,0.69
+./Models/Selected//CL_V2.zip,100,16,4242,1.33,0.73
+./Models/Selected//IM_V1.zip,100,16,4242,0.96,0.85
+./Models/Selected//IM_V2.zip,100,16,4242,0.95,0.78
+./Models/Selected//IM_V3.zip,100,16,4242,1.31,0.85
+./Models/Selected//RL.zip,100,16,4242,1.44,0.78
