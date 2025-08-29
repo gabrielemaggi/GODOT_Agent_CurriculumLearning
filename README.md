@@ -1,6 +1,3 @@
-
----
-
 # Progetto di Sistemi Complessi: Modelli e Simulazione
 
 **Apprendimento della guida autonoma in Godot: confronto tra Curriculum Learning e Imitation Learning**
