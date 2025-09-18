@@ -1,18 +1,69 @@
+# Progetto di Sistemi Complessi: Modelli e Simulazione
 
-# Godot RL Agents
+**Apprendimento della guida autonoma in Godot: confronto tra Curriculum Learning e Imitation Learning**
 
-This repository contains the Godot 4 asset / plugin for the Godot RL Agents library, you can find out more about the library on its Github page [here](https://github.com/edbeeching/godot_rl_agents).
+## Abstract
 
-The Godot RL Agents is a fully Open Source package that allows video game creators, AI researchers and hobbyists the opportunity to learn complex behaviors for their Non Player Characters or agents. 
-This libary provided this following functionaly:
-* An interface between games created in the [Godot Engine](https://godotengine.org/) and Machine Learning algorithms running in Python
-* Wrappers for three well known rl frameworks: StableBaselines3, Sample Factory and [Ray RLLib](https://docs.ray.io/en/latest/rllib-algorithms.html)
-* Support for memory-based agents, with LSTM or attention based interfaces
-* Support for 2D and 3D games
-* A suite of AI sensors to augment your agent's capacity to observe the game world
-* Godot and Godot RL Agents are completely free and open source under the very permissive MIT license. No strings attached, no royalties, nothing. 
+L’obiettivo del progetto è sviluppare un *vehicle game* in **Godot**, ambiente open source, per simulare scenari di guida autonoma.
+I veicoli agiscono come agenti autonomi in grado di apprendere comportamenti di guida tramite l’interazione con l’ambiente.
 
-You can find out more about Godot RL agents in our AAAI-2022 Workshop [paper](https://arxiv.org/abs/2112.03636).
+L’addestramento avviene secondo due approcci principali:
 
-Plot dei grafici: tensorboard --logdir ./logs/sb3/<Experiment>
-Run dello script: python Python_training/stable_baselines3_example.py --timesteps=100_000  --resume_model_path=./Models/model.zip --save_model_path=./Models/model.zip
+* **Curriculum Learning (CL):** aumenta gradualmente la difficoltà degli scenari, migliorando la capacità di generalizzazione dell’agente.
+* **Imitation Learning (IL):** sfrutta dimostrazioni esperte tramite algoritmi di *Behavioural Cloning*.
+
+Gli agenti percepiscono informazioni come velocità, distanza da ostacoli e traguardo, e utilizzano tali osservazioni per migliorare il comportamento con episodi ripetuti. L’obiettivo finale è completare autonomamente un giro del circuito.
+
+Il progetto sviluppa un sistema complesso, che richiede conoscenze ampie e specialistiche, ma in cui le relazioni causa-effetto rimangono chiare e determinabili.
+
+---
+
+## Implementazione
+
+Per l’implementazione del **reinforcement learning** è stata impiegata l’estensione **GodotRL**, interfacciata con la libreria **Stable Baselines3** per l’esecuzione degli algoritmi.
+
+---
+
+## Training Agenti
+
+### Curriculum Learning
+
+Per il Curriculum Learning è stata creata la scena `curriculum_training.tscn`, responsabile della gestione del training direttamente in Godot.
+In questa struttura si inseriscono:
+
+* le scene da mostrare agli agenti
+* il numero di agenti per parallelizzare l’apprendimento
+
+**Esecuzione training:**
+
+```bash
+cd ./Training
+./training.sh
+```
+
+---
+
+### Imitation Learning
+
+Per l’Imitation Learning è stato scelto l’algoritmo di **Behavioural Cloning**, che apprende la policy dell’agente in modo supervisionato a partire dalle esperienze di un esperto.
+
+Le dimostrazioni devono essere registrate in Godot e salvate in file `.json`.
+
+**Esecuzione training:**
+> la path alle demo sono da inserire all'interno del file 'im_training.sh'
+```bash
+cd ./Training
+./im_training.sh
+```
+
+---
+
+## Contatti
+
+Autori:
+- Alessandro Verdi, 886134
+- Chiara Santoro, 933546
+- Gabriele Maggi, 886197
+
+> Contatti:
+> {a.verdi2, c.santoro21, g.maggi24}@campus.unimib.it
